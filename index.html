@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lions de l'Atlas - Équipe Nationale du Maroc</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">⚽</span>
+                <span class="logo-text">LIONS DE L'ATLAS</span>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Accueil</a></li>
+                <li><a href="#histoire" class="nav-link">Histoire</a></li>
+                <li><a href="#joueurs" class="nav-link">Joueurs</a></li>
+                <li><a href="#palmares" class="nav-link">Palmarès</a></li>
+                <li><a href="#galerie" class="nav-link">Galerie</a></li>
+                <li><a href="#actualites" class="nav-link">Actualités</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="hero-subtitle">Bienvenue chez les</span>
+                <span class="hero-main-title">LIONS DE L'ATLAS</span>
+            </h1>
+            <p class="hero-description">Fierté du Maroc, champions d'Afrique, légende du football mondial</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">1957</div>
+                    <div class="stat-label">Année de création</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Coupes du Monde</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Champion d'Afrique</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4ème</div>
+                    <div class="stat-label">Mondial 2022</div>
+                </div>
+            </div>
+            <a href="#histoire" class="cta-button">Découvrir l'histoire</a>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Histoire Section -->
+    <section id="histoire" class="histoire">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="section-subtitle">Notre parcours</span>
+                <span class="section-main-title">L'Histoire des Lions</span>
+            </h2>
+            <div class="timeline">
+                <div class="timeline-item" data-year="1957">
+                    <div class="timeline-content">
+                        <h3>Naissance d'une légende</h3>
+                        <p>Création de la Fédération Royale Marocaine de Football (FRMF) et premiers pas sur la scène internationale.</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-year="1970">
+                    <div class="timeline-content">
+                        <h3>Première Coupe du Monde</h3>
+                        <p>Le Maroc participe à sa première Coupe du Monde au Mexique, marquant l'histoire du football africain.</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-year="1986">
+                    <div class="timeline-content">
+                        <h3>Exploit historique</h3>
+                        <p>Première équipe africaine à atteindre les huitièmes de finale d'une Coupe du Monde au Mexique.</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-year="2022">
+                    <div class="timeline-content">
+                        <h3>Le rêve devenu réalité</h3>
+                        <p>Premier pays africain et arabe à atteindre les demi-finales d'une Coupe du Monde au Qatar. Une performance historique qui a uni tout un continent.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Joueurs Section -->
+    <section id="joueurs" class="joueurs">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="section-subtitle">Nos héros</span>
+                <span class="section-main-title">Les Joueurs Stars</span>
+            </h2>
+            <div class="players-grid">
+                <div class="player-card">
+                    <div class="player-image">
+                        <div class="player-number">1</div>
+                        <div class="player-overlay">
+                            <button class="player-btn">Voir profil</button>
+                        </div>
+                    </div>
+                    <div class="player-info">
+                        <h3>Yassine Bounou</h3>
+                        <p class="player-position">Gardien</p>
+                        <p class="player-club">Al-Hilal</p>
+                    </div>
+                </div>
+                <div class="player-card">
+                    <div class="player-image">
+                        <div class="player-number">5</div>
+                        <div class="player-overlay">
+                            <button class="player-btn">Voir profil</button>
+                        </div>
+                    </div>
+                    <div class="player-info">
+                        <h3>Achraf Hakimi</h3>
+                        <p class="player-position">Défenseur</p>
+                        <p class="player-club">Paris Saint-Germain</p>
+                    </div>
+                </div>
+                <div class="player-card">
+                    <div class="player-image">
+                        <div class="player-number">8</div>
+                        <div class="player-overlay">
+                            <button class="player-btn">Voir profil</button>
+                        </div>
+                    </div>
+                    <div class="player-info">
+                        <h3>Azzedine Ounahi</h3>
+                        <p class="player-position">Milieu</p>
+                        <p class="player-club">Olympique Marseille</p>
+                    </div>
+                </div>
+                <div class="player-card">
+                    <div class="player-image">
+                        <div class="player-number">7</div>
+                        <div class="player-overlay">
+                            <button class="player-btn">Voir profil</button>
+                        </div>
+                    </div>
+                    <div class="player-info">
+                        <h3>Hakim Ziyech</h3>
+                        <p class="player-position">Attaquant</p>
+                        <p class="player-club">Galatasaray</p>
+                    </div>
+                </div>
+                <div class="player-card">
+                    <div class="player-image">
+                        <div class="player-number">19</div>
+                        <div class="player-overlay">
+                            <button class="player-btn">Voir profil</button>
+                        </div>
+                    </div>
+                    <div class="player-info">
+                        <h3>Youssef En-Nesyri</h3>
+                        <p class="player-position">Attaquant</p>
+                        <p class="player-club">Fenerbahçe</p>
+                    </div>
+                </div>
+                <div class="player-card">
+                    <div class="player-image">
+                        <div class="player-number">4</div>
+                        <div class="player-overlay">
+                            <button class="player-btn">Voir profil</button>
+                        </div>
+                    </div>
+                    <div class="player-info">
+                        <h3>Sofyan Amrabat</h3>
+                        <p class="player-position">Milieu</p>
+                        <p class="player-club">Fiorentina</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Palmarès Section -->
+    <section id="palmares" class="palmares">
+        <div class="container">
+            <h2 class="section-title light">
+                <span class="section-subtitle">Nos victoires</span>
+                <span class="section-main-title">Palmarès</span>
+            </h2>
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <div class="achievement-icon">🏆</div>
+                    <h3>Coupe du Monde 2022</h3>
+                    <p>4ème place - Qatar</p>
+                    <span class="achievement-badge">Historique</span>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-icon">🥇</div>
+                    <h3>CAN 1976</h3>
+                    <p>Champions d'Afrique</p>
+                    <span class="achievement-badge">Champion</span>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-icon">🥈</div>
+                    <h3>CAN 2004</h3>
+                    <p>Finaliste</p>
+                    <span class="achievement-badge">Finaliste</span>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-icon">⭐</div>
+                    <h3>Championnat d'Afrique</h3>
+                    <p>Champions 2018, 2020</p>
+                    <span class="achievement-badge">Champions</span>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-icon">🎖️</div>
+                    <h3>Coupe Arabe 2021</h3>
+                    <p>Vainqueur</p>
+                    <span class="achievement-badge">Champion</span>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-icon">🌟</div>
+                    <h3>Jeux Méditerranéens</h3>
+                    <p>Or 1983, Argent 2001</p>
+                    <span class="achievement-badge">Médaillés</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galerie Section -->
+    <section id="galerie" class="galerie">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="section-subtitle">Moments inoubliables</span>
+                <span class="section-main-title">Galerie Photo</span>
+            </h2>
+            <div class="gallery-grid">
+                <div class="gallery-item large">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #C1272D 0%, #006233 100%);">
+                        <div class="gallery-overlay">
+                            <h3>Qatar 2022</h3>
+                            <p>La célébration historique</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #006233 0%, #C1272D 100%);">
+                        <div class="gallery-overlay">
+                            <h3>Les supporters</h3>
+                            <p>Le 12ème homme</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #FFD700 0%, #C1272D 100%);">
+                        <div class="gallery-overlay">
+                            <h3>Trophée CAN 1976</h3>
+                            <p>Champions d'Afrique</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #C1272D 0%, #FFD700 100%);">
+                        <div class="gallery-overlay">
+                            <h3>L'équipe légendaire</h3>
+                            <p>Fierté nationale</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item wide">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #006233 0%, #FFD700 100%);">
+                        <div class="gallery-overlay">
+                            <h3>Stade de Rabat</h3>
+                            <p>Notre forteresse</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Actualités Section -->
+    <section id="actualites" class="actualites">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="section-subtitle">Restez informés</span>
+                <span class="section-main-title">Dernières Actualités</span>
+            </h2>
+            <div class="news-grid">
+                <article class="news-card featured">
+                    <div class="news-image" style="background: linear-gradient(135deg, rgba(193,39,45,0.8), rgba(0,98,51,0.8));">
+                        <span class="news-badge">À la une</span>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-date">21 Oct 2025</span>
+                            <span class="news-category">Compétition</span>
+                        </div>
+                        <h3>Préparation intensive pour la prochaine CAN</h3>
+                        <p>Les Lions de l'Atlas entament leur préparation pour la Coupe d'Afrique des Nations avec un stage de haut niveau.</p>
+                        <a href="#" class="news-link">Lire la suite →</a>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <div class="news-image" style="background: linear-gradient(135deg, rgba(0,98,51,0.8), rgba(193,39,45,0.8));">
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-date">18 Oct 2025</span>
+                            <span class="news-category">Transfert</span>
+                        </div>
+                        <h3>Nouvelles recrues talentueuses</h3>
+                        <p>Plusieurs jeunes talents rejoignent la sélection nationale pour renforcer l'équipe.</p>
+                        <a href="#" class="news-link">Lire la suite →</a>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <div class="news-image" style="background: linear-gradient(135deg, rgba(255,215,0,0.8), rgba(193,39,45,0.8));">
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-date">15 Oct 2025</span>
+                            <span class="news-category">Performance</span>
+                        </div>
+                        <h3>Hakimi meilleur joueur du mois</h3>
+                        <p>Achraf Hakimi est élu meilleur joueur du mois grâce à ses performances exceptionnelles.</p>
+                        <a href="#" class="news-link">Lire la suite →</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Restez connectés avec les Lions</h2>
+                <p>Recevez les dernières nouvelles, résultats et informations exclusives directement dans votre boîte mail</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Votre adresse email" required>
+                    <button type="submit" class="submit-btn">S'abonner</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Lions de l'Atlas</h3>
+                    <p>Site non officiel dédié aux supporters de l'équipe nationale du Maroc</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="YouTube">📺</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="#home">Accueil</a></li>
+                        <li><a href="#histoire">Histoire</a></li>
+                        <li><a href="#joueurs">Joueurs</a></li>
+                        <li><a href="#palmares">Palmarès</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Suivez-nous</h4>
+                    <ul>
+                        <li><a href="#">Actualités</a></li>
+                        <li><a href="#">Calendrier</a></li>
+                        <li><a href="#">Résultats</a></li>
+                        <li><a href="#">Galerie</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="#">À propos</a></li>
+                        <li><a href="#">Nous contacter</a></li>
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Politique de confidentialité</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Lions de l'Atlas - Fan Site. Tous droits réservés. Site non officiel créé avec passion pour les supporters marocains.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -207,6 +207,9 @@ function initMobileMenu() {
       if (link.dataset.action === 'game') {
         navigateTo('quiz');
         if (typeof startPayoffGame === 'function') startPayoffGame();
+      } else if (link.dataset.action === 'mock') {
+        navigateTo('interview');
+        if (typeof startMockInterview === 'function') startMockInterview();
       } else if (link.dataset.action === 'flashcards') {
         navigateTo('resources');
         setTimeout(() => document.getElementById('flashcard')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
@@ -218,7 +221,8 @@ function initMobileMenu() {
   const counts = {
     products: PRODUCTS.length,
     instruments: typeof INSTRUMENTS !== 'undefined' ? INSTRUMENTS.length : 0,
-    quiz: QUIZ_QUESTIONS.length
+    quiz: QUIZ_QUESTIONS.length,
+    interview: typeof INTERVIEW_QUESTIONS !== 'undefined' ? INTERVIEW_QUESTIONS.length : 0
   };
   document.querySelectorAll('[data-side-count]').forEach(el => { el.textContent = counts[el.dataset.sideCount]; });
 
@@ -230,7 +234,48 @@ function initMobileMenu() {
     }
   });
 
-  document.addEventListener('pagechange', (e) => updateNavCurrent(e.detail || {}));
+  initSidebarGroups();
+  document.addEventListener('pagechange', (e) => {
+    updateNavCurrent(e.detail || {});
+    openActiveSidebarGroup();
+  });
+}
+
+// Collapsible groups: only the groups you open stay open (remembered),
+// plus the group of the page you are on.
+const SIDEBAR_GROUPS_KEY = 'sp-sidebar-groups';
+
+function getOpenGroups() {
+  try { return JSON.parse(localStorage.getItem(SIDEBAR_GROUPS_KEY)) || []; } catch (e) { return []; }
+}
+
+function setGroupOpen(group, open, remember = true) {
+  group.classList.toggle('open', open);
+  group.querySelector('.side-group-title').setAttribute('aria-expanded', String(open));
+  if (!remember) return;
+  const name = group.dataset.group;
+  const saved = getOpenGroups().filter(g => g !== name);
+  if (open) saved.push(name);
+  try { localStorage.setItem(SIDEBAR_GROUPS_KEY, JSON.stringify(saved)); } catch (e) { /* private mode */ }
+}
+
+function initSidebarGroups() {
+  const saved = getOpenGroups();
+  document.querySelectorAll('#sidebarNav .side-group').forEach(group => {
+    setGroupOpen(group, saved.includes(group.dataset.group), false);
+    group.querySelector('.side-group-title').addEventListener('click', () => {
+      setGroupOpen(group, !group.classList.contains('open'));
+    });
+  });
+}
+
+function openActiveSidebarGroup() {
+  const active = document.querySelector('#sidebarNav .side-link.active');
+  const group = active && active.closest('.side-group');
+  if (group && !group.classList.contains('open')) setGroupOpen(group, true, false);
+  document.querySelectorAll('#sidebarNav .side-group').forEach(g => {
+    g.classList.toggle('has-active', g === group);
+  });
 }
 
 function openSidebar() {
@@ -254,6 +299,7 @@ const closeMobileMenu = closeSidebar;
 function renderSidebarSearch(query) {
   const q = query.trim().toLowerCase();
   const nav = document.getElementById('sidebarNav');
+  nav.classList.toggle('searching', !!q);
   nav.querySelectorAll('.side-link').forEach(link => {
     link.classList.toggle('hidden', q && !link.textContent.toLowerCase().includes(q));
   });

@@ -63,27 +63,42 @@
     <div class="sidebar-results" id="sidebarResults"></div>
 
     <div class="sidebar-body" id="sidebarNav">
-      <div class="side-group">
-        <div class="side-group-title">Start</div>
-        <a href="#home" class="nav-link side-link active" data-page="home"><span class="side-icon"><i data-lucide="house"></i></span><span class="side-label">Home</span></a>
-        <a href="#about" class="nav-link side-link" data-page="about"><span class="side-icon"><i data-lucide="user-round"></i></span><span class="side-label">About me</span></a>
+      <div class="side-group" data-group="start">
+        <button class="side-group-title" aria-expanded="false">Start<i data-lucide="chevron-down"></i></button>
+        <div class="side-group-items"><div>
+          <a href="#home" class="nav-link side-link active" data-page="home"><span class="side-icon"><i data-lucide="house"></i></span><span class="side-label">Home</span></a>
+          <a href="#about" class="nav-link side-link" data-page="about"><span class="side-icon"><i data-lucide="user-round"></i></span><span class="side-label">About me</span></a>
+        </div></div>
       </div>
-      <div class="side-group">
-        <div class="side-group-title">Learn</div>
-        <a href="#learn" class="nav-link side-link" data-page="learn"><span class="side-icon"><i data-lucide="book-open"></i></span><span class="side-label">Products 101</span><span class="side-count" id="sideLessons"></span></a>
-        <a href="#options-bonds" class="nav-link side-link" data-page="options-bonds"><span class="side-icon"><i data-lucide="blocks"></i></span><span class="side-label">Options &amp; Bonds</span><span class="side-count" data-side-count="instruments"></span></a>
-        <a href="#products" class="nav-link side-link" data-page="products"><span class="side-icon"><i data-lucide="library"></i></span><span class="side-label">Products Library</span><span class="side-count" data-side-count="products"></span></a>
+      <div class="side-group" data-group="learn">
+        <button class="side-group-title" aria-expanded="false">Learn<i data-lucide="chevron-down"></i></button>
+        <div class="side-group-items"><div>
+          <a href="#learn" class="nav-link side-link" data-page="learn"><span class="side-icon"><i data-lucide="book-open"></i></span><span class="side-label">Products 101</span><span class="side-count" id="sideLessons"></span></a>
+          <a href="#options-bonds" class="nav-link side-link" data-page="options-bonds"><span class="side-icon"><i data-lucide="blocks"></i></span><span class="side-label">Options &amp; Bonds</span><span class="side-count" data-side-count="instruments"></span></a>
+          <a href="#products" class="nav-link side-link" data-page="products"><span class="side-icon"><i data-lucide="library"></i></span><span class="side-label">Products Library</span><span class="side-count" data-side-count="products"></span></a>
+        </div></div>
       </div>
-      <div class="side-group">
-        <div class="side-group-title">Practice</div>
-        <a href="#quiz" class="nav-link side-link" data-page="quiz"><span class="side-icon"><i data-lucide="gamepad-2"></i></span><span class="side-label">Quiz</span><span class="side-count" data-side-count="quiz"></span></a>
-        <a href="#quiz" class="side-link" data-action="game"><span class="side-icon"><i data-lucide="chart-spline"></i></span><span class="side-label">Guess the Payoff</span><span class="side-new">Game</span></a>
-        <a href="#resources" class="side-link" data-action="flashcards"><span class="side-icon"><i data-lucide="layers"></i></span><span class="side-label">Flashcards</span></a>
+      <div class="side-group" data-group="practice">
+        <button class="side-group-title" aria-expanded="false">Practice<i data-lucide="chevron-down"></i></button>
+        <div class="side-group-items"><div>
+          <a href="#quiz" class="nav-link side-link" data-page="quiz"><span class="side-icon"><i data-lucide="gamepad-2"></i></span><span class="side-label">Quiz</span><span class="side-count" data-side-count="quiz"></span></a>
+          <a href="#quiz" class="side-link" data-action="game"><span class="side-icon"><i data-lucide="chart-spline"></i></span><span class="side-label">Guess the Payoff</span><span class="side-new">Game</span></a>
+          <a href="#resources" class="side-link" data-action="flashcards"><span class="side-icon"><i data-lucide="layers"></i></span><span class="side-label">Flashcards</span></a>
+        </div></div>
       </div>
-      <div class="side-group">
-        <div class="side-group-title">Reference</div>
-        <a href="#resources" class="nav-link side-link" data-page="resources"><span class="side-icon"><i data-lucide="book-a"></i></span><span class="side-label">Resources</span></a>
-        <a href="#compliance" class="nav-link side-link" data-page="compliance"><span class="side-icon"><i data-lucide="shield-check"></i></span><span class="side-label">Compliance</span></a>
+      <div class="side-group" data-group="career">
+        <button class="side-group-title" aria-expanded="false">Career<i data-lucide="chevron-down"></i></button>
+        <div class="side-group-items"><div>
+          <a href="#interview" class="nav-link side-link" data-page="interview"><span class="side-icon"><i data-lucide="messages-square"></i></span><span class="side-label">Interview Prep</span><span class="side-count" data-side-count="interview"></span></a>
+          <a href="#interview" class="side-link" data-action="mock"><span class="side-icon"><i data-lucide="timer"></i></span><span class="side-label">Mock interview</span><span class="side-new">New</span></a>
+        </div></div>
+      </div>
+      <div class="side-group" data-group="reference">
+        <button class="side-group-title" aria-expanded="false">Reference<i data-lucide="chevron-down"></i></button>
+        <div class="side-group-items"><div>
+          <a href="#resources" class="nav-link side-link" data-page="resources"><span class="side-icon"><i data-lucide="book-a"></i></span><span class="side-label">Resources</span></a>
+          <a href="#compliance" class="nav-link side-link" data-page="compliance"><span class="side-icon"><i data-lucide="shield-check"></i></span><span class="side-label">Compliance</span></a>
+        </div></div>
       </div>
     </div>
 
@@ -1247,6 +1262,82 @@
       </div>
     </section>
 
+    <!-- INTERVIEW PREP PAGE -->
+    <section class="page" id="page-interview">
+      <div class="page-header">
+        <span class="eyebrow"><i data-lucide="messages-square"></i> Career</span>
+        <h1>Interview <span class="gradient-text">Prep</span></h1>
+        <p>Technical questions that candidates report from structuring and derivatives interviews, with model answers and a link to the right fiche. Practise them one by one or in a timed mock interview.</p>
+      </div>
+
+      <div class="interview-wrap">
+        <div class="quiz-hud">
+          <div class="hud-item"><span class="hud-icon" style="color:#4f46e5"><i data-lucide="list-checks"></i></span><div><strong id="ivTotal">0</strong><span>Questions</span></div></div>
+          <div class="hud-item"><span class="hud-icon" style="color:#0d9488"><i data-lucide="circle-check"></i></span><div><strong id="ivKnown">0</strong><span>I knew it</span></div></div>
+          <div class="hud-item"><span class="hud-icon" style="color:#f59e0b"><i data-lucide="bookmark"></i></span><div><strong id="ivReview">0</strong><span>To review</span></div></div>
+          <div class="hud-item"><span class="hud-icon" style="color:#ec4899"><i data-lucide="mic"></i></span><div><strong id="ivBestMock">–</strong><span>Best mock</span></div></div>
+        </div>
+
+        <div class="quiz-mode-card featured iv-mock-card">
+          <span class="mode-icon"><i data-lucide="timer"></i></span>
+          <div>
+            <h4>Mock interview</h4>
+            <p>5 random questions, 2 minutes each. Answer out loud, reveal the model answer, then grade yourself honestly.</p>
+          </div>
+          <div class="iv-mock-start">
+            <select id="ivMockTopic" class="filter-select"><option value="">All topics</option></select>
+            <button class="btn btn-secondary btn-sm" id="ivMockBtn">Start <i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Mock interview panel -->
+        <div class="game-panel hidden" id="ivMockPanel">
+          <div class="game-header">
+            <h3><i data-lucide="mic"></i> Mock interview</h3>
+            <div class="quiz-progress" style="margin:0;flex:1;max-width:380px">
+              <div class="progress-bar"><div class="progress-fill" id="ivMockProgress"></div></div>
+              <span class="progress-text" id="ivMockRound">1 / 5</span>
+              <span class="iv-timer" id="ivTimer"><i data-lucide="timer"></i> <span>2:00</span></span>
+            </div>
+          </div>
+          <div id="ivMockBody"></div>
+          <div class="quiz-controls mt-3" id="ivMockControls">
+            <button class="btn btn-secondary" id="ivMockQuit">Quit</button>
+            <button class="btn btn-primary" id="ivMockReveal">Reveal the answer</button>
+          </div>
+        </div>
+
+        <div id="ivBrowse">
+          <div class="iv-toolbar">
+            <div class="search-container">
+              <input type="text" id="ivSearch" class="search-input" placeholder="Search questions and answers...">
+              <span class="search-icon"><i data-lucide="search"></i></span>
+            </div>
+            <select id="ivLevel" class="filter-select">
+              <option value="">All levels</option>
+              <option value="1">Level 1 · Basics</option>
+              <option value="2">Level 2 · Core desk</option>
+              <option value="3">Level 3 · Advanced</option>
+            </select>
+            <select id="ivStatus" class="filter-select">
+              <option value="">All questions</option>
+              <option value="new">Not seen yet</option>
+              <option value="review">To review</option>
+              <option value="known">I knew it</option>
+            </select>
+          </div>
+          <div class="topic-chips iv-topics" id="ivTopics"></div>
+          <div class="iv-list" id="ivList"></div>
+        </div>
+
+        <div class="resource-section mt-4">
+          <h2><i data-lucide="link"></i> Where these questions come from</h2>
+          <p class="text-muted mb-2">Questions are paraphrased from what candidates report online and from standard desk questions. The answers are written for this site: check them against your own course notes.</p>
+          <ul class="credits-list" id="ivSources"></ul>
+        </div>
+      </div>
+    </section>
+
     <!-- ABOUT PAGE -->
     <section class="page" id="page-about">
       <div class="about-hero">
@@ -1659,6 +1750,8 @@
   <script src="fundamentals.js"></script>
   <script src="script.js"></script>
   <script src="experience.js"></script>
+  <script src="data/interview.js"></script>
+  <script src="interview.js"></script>
   <script src="data/about-data.js"></script>
   <script src="about.js"></script>
 

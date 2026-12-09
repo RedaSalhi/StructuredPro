@@ -12,11 +12,12 @@ A premium, client-ready onboarding and marketing website for Structured Products
 - **Product Detail**: Comprehensive product pages with payoff charts, scenarios, risks, FAQs, and downloads
 - **Compare**: Side-by-side comparison of up to 4 products
 - **Quiz**: Interactive learning with 98 questions across difficulty levels and topics, including options and bonds
+- **Interview Prep**: 70 structuring interview questions (paraphrased from candidate reports on Glassdoor, QuantVault, Quantt and CISI) with model answers, filters by topic and level, "I knew it / Review later" tracking, and a timed 5-question mock interview
 - **Resources**: Glossary, downloadable PDFs, and quick reference guides
 - **Compliance**: Full risk disclosures and suitability information
 
 ### Key Features
-- **Sidebar navigation**: a menu button opens a drawer with every page grouped by section, a search that also finds products and instruments (press `/`), and your level
+- **Sidebar navigation**: a menu button opens a drawer with every page grouped in collapsible sections (open state is remembered, the current page's section opens automatically), a search that also finds products and instruments (press `/`), and your level
 - **Light theme** with scroll animations, an animated hero chart and Lucide icons
 - **Gamification**: XP, levels, 10 badges, quiz streaks, a "Guess the Payoff" game, flashcards and a quick check at the end of each Products 101 lesson. Progress is kept in localStorage (`sp-progress-v1`)
 - **Interactive lessons**: capital-protected note builder, path simulator with a knock-in barrier, volatility smile
@@ -47,13 +48,15 @@ python -m http.server 8000
 ├── charts.js               # Payoff plots of structured products
 ├── fundamentals.js         # Options & Bonds library: pricing, plots, KaTeX
 ├── experience.js           # Icons, animations, XP/badges, quick checks, games, flashcards
+├── interview.js            # Interview Prep: question browser, tracking, mock interview
 ├── about.js                # About me page: project charts, filters
 ├── assets/                 # favicon.svg and img/ (Wikimedia Commons images)
 ├── data/
 │   ├── products.js         # 20 structured products data model
 │   ├── about-data.js       # Chart data of my projects (copied from site-reda/data.js)
 │   ├── instruments.js      # 44 options, strategies, exotics and bonds
-│   └── quiz.js             # 98 quiz questions
+│   ├── quiz.js             # 98 quiz questions
+│   └── interview.js        # 70 interview questions, topics and sources
 └── README.md               # This file
 ```
 

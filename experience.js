@@ -90,7 +90,8 @@
     { id: 'on-fire', icon: 'flame', name: 'On Fire', desc: '5 correct answers in a row', test: () => P.bestStreak >= 5 },
     { id: 'perfect', icon: 'crown', name: 'Perfect 10', desc: 'Score 10/10 in a quiz', test: () => P.perfect >= 1 },
     { id: 'chartist', icon: 'chart-spline', name: 'Chartist', desc: 'Score 800+ in Guess the Payoff', test: () => P.gameBest >= 800 },
-    { id: 'memory', icon: 'brain', name: 'Memory Master', desc: 'Know 15 flashcards', test: () => P.flashKnown.length >= 15 }
+    { id: 'memory', icon: 'brain', name: 'Memory Master', desc: 'Know 15 flashcards', test: () => P.flashKnown.length >= 15 },
+    { id: 'interview-ready', icon: 'messages-square', name: 'Interview Ready', desc: 'Know 30 interview questions', test: () => typeof getInterviewProgress === 'function' && getInterviewProgress().known >= 30 }
   ];
 
   function checkBadges() {

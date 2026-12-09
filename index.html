@@ -1,413 +1,1667 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lions de l'Atlas - Équipe Nationale du Maroc</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StructuredPro | Learn Structured Products, Options &amp; Bonds</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <div class="logo">
-                <span class="logo-icon">⚽</span>
-                <span class="logo-text">LIONS DE L'ATLAS</span>
-            </div>
-            <button class="nav-toggle" id="navToggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="#home" class="nav-link active">Accueil</a></li>
-                <li><a href="#histoire" class="nav-link">Histoire</a></li>
-                <li><a href="#joueurs" class="nav-link">Joueurs</a></li>
-                <li><a href="#palmares" class="nav-link">Palmarès</a></li>
-                <li><a href="#galerie" class="nav-link">Galerie</a></li>
-                <li><a href="#actualites" class="nav-link">Actualités</a></li>
-            </ul>
+  <!-- Top Bar -->
+  <nav class="main-nav">
+    <div class="nav-container">
+      <div class="nav-left">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="nav-brand" onclick="navigateTo('home')">
+          <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+            <defs><linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="0.6" stop-color="#7c3aed"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+            <rect width="64" height="64" rx="16" fill="url(#brandGrad)"/>
+            <path d="M12 42 H30 L50 18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="50" cy="18" r="4.5" fill="#fde68a"/>
+          </svg>
+          <span class="brand-text">Structured<span class="brand-highlight">Pro</span></span>
         </div>
-    </nav>
+        <span class="nav-current" id="navCurrent">Home</span>
+      </div>
+      <div class="nav-controls">
+        <span class="xp-pill" id="xpPill" title="Your learning XP" onclick="navigateTo('home'); setTimeout(() => document.getElementById('journey')?.scrollIntoView({behavior:'smooth', block:'center'}), 150)"><i data-lucide="star"></i> <span id="xpValue">0</span> XP</span>
+      </div>
+    </div>
+  </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-background"></div>
-        <div class="hero-content">
-            <h1 class="hero-title">
-                <span class="hero-subtitle">Bienvenue chez les</span>
-                <span class="hero-main-title">LIONS DE L'ATLAS</span>
-            </h1>
-            <p class="hero-description">Fierté du Maroc, champions d'Afrique, légende du football mondial</p>
-            <div class="hero-stats">
-                <div class="stat-item">
-                    <div class="stat-number">1957</div>
-                    <div class="stat-label">Année de création</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">6</div>
-                    <div class="stat-label">Coupes du Monde</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">1</div>
-                    <div class="stat-label">Champion d'Afrique</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">4ème</div>
-                    <div class="stat-label">Mondial 2022</div>
-                </div>
+  <!-- Sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Main menu" aria-hidden="true">
+    <div class="sidebar-head">
+      <div class="nav-brand" onclick="navigateTo('home'); closeSidebar()">
+        <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="url(#brandGrad)"/>
+          <path d="M12 42 H30 L50 18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="50" cy="18" r="4.5" fill="#fde68a"/>
+        </svg>
+        <span class="brand-text">Structured<span class="brand-highlight">Pro</span></span>
+      </div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close menu"><i data-lucide="x"></i></button>
+    </div>
+
+    <div class="sidebar-search">
+      <i data-lucide="search"></i>
+      <input type="text" id="sidebarSearch" placeholder="Search pages, products, options..." autocomplete="off">
+      <kbd>/</kbd>
+    </div>
+    <div class="sidebar-results" id="sidebarResults"></div>
+
+    <div class="sidebar-body" id="sidebarNav">
+      <div class="side-group">
+        <div class="side-group-title">Start</div>
+        <a href="#home" class="nav-link side-link active" data-page="home"><span class="side-icon"><i data-lucide="house"></i></span><span class="side-label">Home</span></a>
+        <a href="#about" class="nav-link side-link" data-page="about"><span class="side-icon"><i data-lucide="user-round"></i></span><span class="side-label">About me</span></a>
+      </div>
+      <div class="side-group">
+        <div class="side-group-title">Learn</div>
+        <a href="#learn" class="nav-link side-link" data-page="learn"><span class="side-icon"><i data-lucide="book-open"></i></span><span class="side-label">Products 101</span><span class="side-count" id="sideLessons"></span></a>
+        <a href="#options-bonds" class="nav-link side-link" data-page="options-bonds"><span class="side-icon"><i data-lucide="blocks"></i></span><span class="side-label">Options &amp; Bonds</span><span class="side-count" data-side-count="instruments"></span></a>
+        <a href="#products" class="nav-link side-link" data-page="products"><span class="side-icon"><i data-lucide="library"></i></span><span class="side-label">Products Library</span><span class="side-count" data-side-count="products"></span></a>
+      </div>
+      <div class="side-group">
+        <div class="side-group-title">Practice</div>
+        <a href="#quiz" class="nav-link side-link" data-page="quiz"><span class="side-icon"><i data-lucide="gamepad-2"></i></span><span class="side-label">Quiz</span><span class="side-count" data-side-count="quiz"></span></a>
+        <a href="#quiz" class="side-link" data-action="game"><span class="side-icon"><i data-lucide="chart-spline"></i></span><span class="side-label">Guess the Payoff</span><span class="side-new">Game</span></a>
+        <a href="#resources" class="side-link" data-action="flashcards"><span class="side-icon"><i data-lucide="layers"></i></span><span class="side-label">Flashcards</span></a>
+      </div>
+      <div class="side-group">
+        <div class="side-group-title">Reference</div>
+        <a href="#resources" class="nav-link side-link" data-page="resources"><span class="side-icon"><i data-lucide="book-a"></i></span><span class="side-label">Resources</span></a>
+        <a href="#compliance" class="nav-link side-link" data-page="compliance"><span class="side-icon"><i data-lucide="shield-check"></i></span><span class="side-label">Compliance</span></a>
+      </div>
+    </div>
+
+    <div class="sidebar-foot">
+      <div class="side-level">
+        <span class="side-level-icon"><i data-lucide="trophy"></i></span>
+        <div>
+          <strong id="sideLevel">Level 1 · Rookie</strong>
+          <span id="sideXpText">0 XP</span>
+        </div>
+      </div>
+      <div class="bar"><div class="bar-fill" id="sideLevelBar"></div></div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- HOME PAGE -->
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="hero-inner">
+          <div class="hero-content">
+            <span class="eyebrow"><i data-lucide="sparkles"></i> Interactive learning platform</span>
+            <h1 class="hero-title">Understand <span class="gradient-text">structured products</span>, one building block at a time.</h1>
+            <p class="hero-subtitle">Bonds, options and exotic payoffs explained with live charts, simulations, LaTeX formulas, quizzes and games. Learn by playing with the numbers.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="navigateTo('learn')">Start learning →</button>
+              <button class="btn btn-secondary" onclick="navigateTo('products')">Explore products</button>
+              <button class="btn btn-secondary" onclick="navigateTo('quiz')"><i data-lucide="gamepad-2"></i> Play the quiz</button>
             </div>
-            <a href="#histoire" class="cta-button">Découvrir l'histoire</a>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-chart-card">
+              <div class="hero-chart-header">
+                <div><strong>Phoenix Autocall</strong><br>3 simulated paths of the underlying</div>
+              </div>
+              <svg class="hero-chart-svg" viewBox="0 0 400 230" role="img" aria-label="Simulated price paths with an autocall level and a barrier">
+                <defs>
+                  <linearGradient id="heroGrad" x1="0" x2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="0.6" stop-color="#7c3aed"/><stop offset="1" stop-color="#ec4899"/></linearGradient>
+                  <linearGradient id="heroArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7c3aed" stop-opacity="0.22"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></linearGradient>
+                </defs>
+                <g class="grid">
+                  <line x1="20" y1="40" x2="390" y2="40"/><line x1="20" y1="90" x2="390" y2="90"/>
+                  <line x1="20" y1="140" x2="390" y2="140"/><line x1="20" y1="190" x2="390" y2="190"/>
+                </g>
+                <line class="axis" x1="20" y1="210" x2="390" y2="210"/>
+                <line class="autocall" x1="20" y1="75" x2="390" y2="75"/>
+                <text class="autocall-label" x="322" y="68">Autocall 100%</text>
+                <line class="barrier" x1="20" y1="165" x2="390" y2="165"/>
+                <text class="barrier-label" x="330" y="182">Barrier 60%</text>
+                <path class="area" d="M20 110 L50 102 L80 118 L110 96 L140 104 L170 88 L200 98 L230 80 L260 86 L290 70 L320 60 L350 66 L380 50 L380 210 L20 210 Z"/>
+                <path class="path path-2" d="M20 110 L50 120 L80 112 L110 130 L140 124 L170 140 L200 134 L230 146 L260 138 L290 128 L320 136 L350 122 L380 118"/>
+                <path class="path path-3" d="M20 110 L50 124 L80 136 L110 132 L140 150 L170 158 L200 170 L230 162 L260 176 L290 168 L320 180 L350 172 L380 186"/>
+                <path class="path path-1" d="M20 110 L50 102 L80 118 L110 96 L140 104 L170 88 L200 98 L230 80 L260 86 L290 70 L320 60 L350 66 L380 50"/>
+              </svg>
+            </div>
+            <div class="float-chip chip-1"><span class="chip-icon" style="background:#0d9488"><i data-lucide="check"></i></span><div><strong>Autocalled</strong>Year 4 · +32%</div></div>
+            <div class="float-chip chip-2"><span class="chip-icon" style="background:#4f46e5">Δ</span><div><strong>0.54</strong>Call delta</div></div>
+            <div class="float-chip chip-3"><span class="chip-icon" style="background:#ec4899">%</span><div><strong>8.0% p.a.</strong>Conditional coupon</div></div>
+          </div>
         </div>
-        <div class="hero-scroll">
-            <span>Scroll</span>
-            <div class="scroll-line"></div>
+        <div class="hero-stats">
+          <div class="stat-card reveal">
+            <span class="stat-number" data-stat="products" data-count>19</span>
+            <span class="stat-label">Structured Products</span>
+          </div>
+          <div class="stat-card reveal">
+            <span class="stat-number" data-stat="instruments" data-count>45</span>
+            <span class="stat-label">Options &amp; Bonds</span>
+          </div>
+          <div class="stat-card reveal">
+            <span class="stat-number" data-count>3</span>
+            <span class="stat-label">Asset Classes</span>
+          </div>
+          <div class="stat-card reveal">
+            <span class="stat-number" data-stat="quiz" data-count>98</span>
+            <span class="stat-label">Quiz Questions</span>
+          </div>
         </div>
+      </div>
+
+      <div class="home-section">
+        <span class="eyebrow" style="display:table;margin:0 auto var(--space-md)">The big picture</span>
+        <h2 class="section-title">What are Structured Products?</h2>
+        <p class="section-intro">A structured product is a bond and one or more options sold together as a single note. The combination produces a payoff you can't get from either part alone.</p>
+        <div class="intro-cards">
+          <div class="intro-card reveal">
+            <div class="intro-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <h3>Customized Solutions</h3>
+            <p>Pre-packaged investments combining traditional assets with derivatives to create specific payoff profiles tailored to a market view and risk tolerance.</p>
+          </div>
+          <div class="intro-card reveal">
+            <div class="intro-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg></div>
+            <h3>Defined Outcomes</h3>
+            <p>Clear payoff rules at maturity based on the underlying, with features like capital protection, enhanced yield or leveraged participation.</p>
+          </div>
+          <div class="intro-card reveal">
+            <div class="intro-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 006 0L5 7z"/><path d="M19 7l-3 7a3 3 0 006 0l-3-7z"/></svg></div>
+            <h3>Risk-Return Trade-offs</h3>
+            <p>Exchange one exposure for another: give up some upside for downside protection, or accept more risk for a higher coupon.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-section" id="journey">
+        <span class="eyebrow" style="display:table;margin:0 auto var(--space-md)"><i data-lucide="trophy"></i> Your progress</span>
+        <h2 class="section-title">Your Learning Journey</h2>
+        <p class="section-intro">Progress is saved in your browser. Read lessons, open instrument pages, play the quiz and unlock badges.</p>
+        <div class="journey reveal">
+          <div>
+            <div class="journey-ring">
+              <svg viewBox="0 0 120 120">
+                <defs><linearGradient id="ringGrad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+                <circle class="ring-bg" cx="60" cy="60" r="52" fill="none" stroke-width="12"/>
+                <circle class="ring-fg" id="journeyRing" cx="60" cy="60" r="52" fill="none" stroke-width="12" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+              </svg>
+              <div class="journey-ring-label"><strong id="journeyPct">0%</strong><span>completed</span></div>
+            </div>
+            <div class="journey-level" id="journeyLevel">Level 1 · Rookie</div>
+          </div>
+          <div>
+            <div class="journey-bars" id="journeyBars"></div>
+            <div class="badge-grid" id="badgeGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-section">
+        <span class="eyebrow" style="display:table;margin:0 auto var(--space-md)">Three markets</span>
+        <h2 class="section-title">Asset Classes</h2>
+        <p class="section-intro">The same toolbox (bonds plus options) applied to three different types of risk.</p>
+        <div class="asset-class-cards">
+          <div class="asset-card reveal" onclick="filterByAssetClass('EQD')">
+            <div class="card-image"><img src="assets/img/nyse-floor.jpg" alt="Trading floor of the New York Stock Exchange" loading="lazy"></div>
+            <div class="asset-icon eqd">EQD</div>
+            <h3>Equity Derivatives</h3>
+            <p>Products linked to stocks, indices and equity baskets: autocalls, bonus certificates, participation notes.</p>
+            <span class="asset-count"><span data-asset-count="EQD"></span> Products</span>
+          </div>
+          <div class="asset-card reveal" onclick="filterByAssetClass('Rate')">
+            <div class="card-image"><img src="assets/img/palais-brongniart.jpg" alt="Palais Brongniart, the former Paris stock exchange" loading="lazy"></div>
+            <div class="asset-icon rate">Rate</div>
+            <h3>Interest Rates</h3>
+            <p>Products linked to interest rates and yield curves: TARNs, digital callables, steepeners.</p>
+            <span class="asset-count"><span data-asset-count="Rate"></span> Products</span>
+          </div>
+          <div class="asset-card reveal" onclick="filterByAssetClass('Credit')">
+            <div class="card-image"><img src="assets/img/bond-certificate.jpg" alt="Historic bond certificate with coupons" loading="lazy"></div>
+            <div class="asset-icon credit">Credit</div>
+            <h3>Credit</h3>
+            <p>Products linked to credit events and spreads: credit-linked notes and leveraged credit structures.</p>
+            <span class="asset-count"><span data-asset-count="Credit"></span> Products</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-section">
+        <span class="eyebrow" style="display:table;margin:0 auto var(--space-md)">Lego bricks</span>
+        <h2 class="section-title">The Building Blocks</h2>
+        <p class="section-intro">Every structured product combines a bond with options. Explore each component with interactive payoff plots, pricing and formulas.</p>
+        <div class="asset-class-cards">
+          <div class="asset-card reveal" onclick="openInstrumentFamily('vanilla,strategy')">
+            <div class="card-image"><img src="assets/img/tulip-mania.jpg" alt="Satire of the 1637 tulip mania by Jan Brueghel the Younger" loading="lazy"></div>
+            <div class="asset-icon">Call</div>
+            <h3>Vanilla Options &amp; Strategies</h3>
+            <p>Calls, puts, spreads, straddles, collars. Payoffs, Black-Scholes pricing and Greeks.</p>
+            <span class="asset-count"><span data-family-total="vanilla,strategy"></span> Instruments</span>
+          </div>
+          <div class="asset-card reveal" onclick="openInstrumentFamily('exotic')">
+            <div class="card-image"><img src="assets/img/brownian.png" alt="Simulated Brownian motion paths" loading="lazy"></div>
+            <div class="asset-icon">Exo</div>
+            <h3>Exotic Options</h3>
+            <p>Barriers, digitals, Asians, worst-of, quanto. Monte Carlo prices and simulated paths.</p>
+            <span class="asset-count"><span data-family-total="exotic"></span> Instruments</span>
+          </div>
+          <div class="asset-card reveal" onclick="openInstrumentFamily('bond')">
+            <div class="card-image"><img src="assets/img/amsterdam-exchange.jpg" alt="The Amsterdam stock exchange in 1612" loading="lazy"></div>
+            <div class="asset-icon">Bond</div>
+            <h3>Bonds</h3>
+            <p>Fixed, zero-coupon, FRN, callable, convertible, CLN. Cash flows, yield, duration, credit.</p>
+            <span class="asset-count"><span data-family-total="bond"></span> Instruments</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-section">
+        <span class="eyebrow" style="display:table;margin:0 auto var(--space-md)"><i data-lucide="scroll"></i> 2,600 years of history</span>
+        <h2 class="section-title">A Short History of Derivatives</h2>
+        <p class="section-intro">Options and bonds are much older than modern markets. Here are some of the milestones.</p>
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <span class="timeline-year gradient-text">~600 BC</span>
+            <div class="timeline-card">
+              <img src="assets/img/thales.jpg" alt="Engraving of Thales of Miletus" loading="lazy">
+              <div>
+                <h4>Thales and the olive presses</h4>
+                <p>According to Aristotle, Thales paid small deposits for the right to use olive presses at harvest time. The harvest was large and he rented them out at a profit. It is often cited as the first call option.</p>
+                <span class="img-credit">Guillaume Rouillé, <i>Promptuarii Iconum</i> (1553) · Public domain</span>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item reveal">
+            <span class="timeline-year gradient-text">1611</span>
+            <div class="timeline-card">
+              <img src="assets/img/amsterdam-exchange.jpg" alt="Amsterdam exchange by Claes Jansz. Visscher" loading="lazy">
+              <div>
+                <h4>The Amsterdam Exchange</h4>
+                <p>VOC (Dutch East India Company) shares traded at the new Amsterdam bourse, along with forwards, calls and puts. Short-selling bans followed soon after.</p>
+                <span class="img-credit">Claes Jansz. Visscher, c.1612 · Public domain</span>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item reveal">
+            <span class="timeline-year gradient-text">1637</span>
+            <div class="timeline-card">
+              <img src="assets/img/tulip-mania.jpg" alt="Satire of tulip mania" loading="lazy">
+              <div>
+                <h4>Tulip mania</h4>
+                <p>Dutch traders bought forward contracts on tulip bulbs. When prices collapsed, the contracts were converted into options-like agreements with a small cancellation fee.</p>
+                <span class="img-credit">Jan Brueghel the Younger, c.1640 · Public domain</span>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item reveal">
+            <span class="timeline-year gradient-text">1730</span>
+            <div class="timeline-card">
+              <img src="assets/img/dojima.jpg" alt="Dojima rice exchange in Osaka" loading="lazy">
+              <div>
+                <h4>Dojima rice market</h4>
+                <p>Osaka's Dojima Rice Exchange became the first officially recognised futures market, with standardised contracts and clearing.</p>
+                <span class="img-credit">Yoshimitsu Sasaki · Public domain</span>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item reveal">
+            <span class="timeline-year gradient-text">1826</span>
+            <div class="timeline-card">
+              <img src="assets/img/palais-brongniart.jpg" alt="Palais Brongniart in Paris" loading="lazy">
+              <div>
+                <h4>Palais Brongniart</h4>
+                <p>The Paris Bourse moved into the Palais Brongniart. In 1900, Louis Bachelier's thesis modelled French bond option prices with random walks.</p>
+                <span class="img-credit">Arthur Weidmann · CC BY-SA 4.0</span>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item reveal">
+            <span class="timeline-year gradient-text">1973</span>
+            <div class="timeline-card">
+              <img src="assets/img/myron-scholes.jpg" alt="Myron Scholes in 2008" loading="lazy">
+              <div>
+                <h4>Black-Scholes &amp; the CBOE</h4>
+                <p>Fischer Black and Myron Scholes published their option pricing formula, and the Chicago Board Options Exchange opened. Listed options took off.</p>
+                <span class="img-credit">Myron Scholes, Lindau 2008 · CC BY-SA 3.0</span>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item reveal">
+            <span class="timeline-year gradient-text">1997</span>
+            <div class="timeline-card">
+              <img src="assets/img/robert-merton.jpg" alt="Robert C. Merton" loading="lazy">
+              <div>
+                <h4>The Nobel Prize</h4>
+                <p>Robert Merton and Myron Scholes received the Nobel Memorial Prize in Economics (Black died in 1995). Structured notes were already a major retail market.</p>
+                <span class="img-credit">Robert C. Merton · Public domain</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-section">
+        <div class="fact-card reveal">
+          <div class="fact-emoji" id="factEmoji"><i data-lucide="lightbulb"></i></div>
+          <div>
+            <div class="fact-label">Did you know?</div>
+            <p class="fact-text" id="factText">A zero-coupon bond paying 100 in 5 years at a 3% rate costs about 86 today. The other 14 is the budget used to buy options in a capital-protected note.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="nextFact()">Another one <i data-lucide="refresh-cw"></i></button>
+        </div>
+      </div>
+
+      <div class="home-section featured-section">
+        <span class="eyebrow" style="display:table;margin:0 auto var(--space-md)">Hand-picked</span>
+        <h2 class="section-title">Featured Products</h2>
+        <p class="section-intro">Each product page has an interactive payoff chart, scenarios, risks and its decomposition into building blocks.</p>
+        <div class="featured-products" id="featuredProducts">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="home-section">
+        <div class="cta-band reveal">
+          <div class="cta-content">
+            <h2>Bull or bear? Test yourself.</h2>
+            <p>98 questions, a "Guess the Payoff" game, streaks and XP. How far can you get without a mistake?</p>
+            <div class="hero-actions">
+              <button class="btn btn-secondary" onclick="navigateTo('quiz')"><i data-lucide="gamepad-2"></i> Play now</button>
+            </div>
+          </div>
+          <div class="cta-image">
+            <img src="assets/img/bull-bear.jpg" alt="Bull and bear statues in front of the Frankfurt Stock Exchange" loading="lazy">
+            <span class="img-credit">Bull &amp; bear, Frankfurt · RudolfSimon · CC BY-SA 3.0</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Histoire Section -->
-    <section id="histoire" class="histoire">
-        <div class="container">
-            <h2 class="section-title">
-                <span class="section-subtitle">Notre parcours</span>
-                <span class="section-main-title">L'Histoire des Lions</span>
-            </h2>
-            <div class="timeline">
-                <div class="timeline-item" data-year="1957">
-                    <div class="timeline-content">
-                        <h3>Naissance d'une légende</h3>
-                        <p>Création de la Fédération Royale Marocaine de Football (FRMF) et premiers pas sur la scène internationale.</p>
-                    </div>
-                </div>
-                <div class="timeline-item" data-year="1970">
-                    <div class="timeline-content">
-                        <h3>Première Coupe du Monde</h3>
-                        <p>Le Maroc participe à sa première Coupe du Monde au Mexique, marquant l'histoire du football africain.</p>
-                    </div>
-                </div>
-                <div class="timeline-item" data-year="1986">
-                    <div class="timeline-content">
-                        <h3>Exploit historique</h3>
-                        <p>Première équipe africaine à atteindre les huitièmes de finale d'une Coupe du Monde au Mexique.</p>
-                    </div>
-                </div>
-                <div class="timeline-item" data-year="2022">
-                    <div class="timeline-content">
-                        <h3>Le rêve devenu réalité</h3>
-                        <p>Premier pays africain et arabe à atteindre les demi-finales d'une Coupe du Monde au Qatar. Une performance historique qui a uni tout un continent.</p>
-                    </div>
-                </div>
-            </div>
+    <!-- LEARN PAGE (Products 101) -->
+    <section class="page" id="page-learn">
+      <div class="page-header">
+        <span class="eyebrow"><i data-lucide="book-open"></i> 6 short lessons · ~20 min</span>
+        <h1>Structured Products <span class="gradient-text">101</span></h1>
+        <p>From building blocks to the traps to avoid. Each lesson ends with a quick check worth XP.</p>
+      </div>
+
+      <div class="learn-container">
+        <div class="learn-nav">
+          <button class="learn-nav-btn active" data-section="basics">The Basics</button>
+          <button class="learn-nav-btn" data-section="building-blocks">Building Blocks</button>
+          <button class="learn-nav-btn" data-section="decomposition">Decomposing Products</button>
+          <button class="learn-nav-btn" data-section="key-terms">Key Terms</button>
+          <button class="learn-nav-btn" data-section="path-dependency">Path Dependency</button>
+          <button class="learn-nav-btn" data-section="misconceptions">Common Misconceptions</button>
         </div>
+
+        <div class="learn-content">
+          <!-- Basics Section -->
+          <div class="learn-section active" id="learn-basics">
+            <h2>What is a Structured Product?</h2>
+            <div class="content-block">
+              <p>A <strong>structured product</strong> is a pre-packaged investment strategy that combines:</p>
+              <ul class="styled-list">
+                <li>Traditional investments (like bonds or deposits)</li>
+                <li>Derivative components (options, swaps, forwards)</li>
+              </ul>
+              <p>This combination creates customized risk-return profiles that wouldn't be possible with traditional investments alone.</p>
+            </div>
+
+            <div class="visual-explainer">
+              <div class="explainer-box">
+                <div class="explainer-title">Traditional Investment</div>
+                <div class="explainer-content">
+                  <div class="arrow-container">
+                    <span class="element bond-element">Bond / Deposit</span>
+                    <span class="plus">+</span>
+                    <span class="element option-element">Option(s)</span>
+                  </div>
+                  <div class="arrow-down">↓</div>
+                  <span class="result-element">Structured Product</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="content-block">
+              <h3>Why Use Structured Products?</h3>
+              <div class="benefits-grid">
+                <div class="benefit-item">
+                  <span class="benefit-icon"><i data-lucide="target"></i></span>
+                  <span class="benefit-text">Express specific market views</span>
+                </div>
+                <div class="benefit-item">
+                  <span class="benefit-icon"><i data-lucide="shield-check"></i></span>
+                  <span class="benefit-text">Obtain tailored protection levels</span>
+                </div>
+                <div class="benefit-item">
+                  <span class="benefit-icon"><i data-lucide="coins"></i></span>
+                  <span class="benefit-text">Access enhanced yield opportunities</span>
+                </div>
+                <div class="benefit-item">
+                  <span class="benefit-icon"><i data-lucide="calendar-check"></i></span>
+                  <span class="benefit-text">Gain defined payoff at maturity</span>
+                </div>
+              </div>
+            </div>
+
+            <figure class="figure">
+              <img src="assets/img/nyse-floor.jpg" alt="Traders on the floor of the New York Stock Exchange" loading="lazy">
+              <figcaption>Structured products are built and hedged by bank trading desks, which buy and sell the options inside them on markets like this one. <span class="img-credit">NYSE floor · Carol M. Highsmith, Library of Congress · Public domain</span></figcaption>
+            </figure>
+
+            <div class="quick-check" data-qc="basics"></div>
+          </div>
+
+          <!-- Building Blocks Section -->
+          <div class="learn-section" id="learn-building-blocks">
+            <h2>Building Blocks</h2>
+
+            <div class="building-block-card">
+              <h3>1. The Bond Component (Zero-Coupon Bond)</h3>
+              <p>Provides capital protection by guaranteeing a minimum value at maturity. Every structured note is legally a bond issued by a bank, so it also carries the issuer's credit risk.</p>
+              <div class="formula-card">
+                <div class="formula-label">Price of a zero-coupon bond</div>
+                <div class="formula-tex" data-tex="P = \frac{100}{(1 + y)^{T}}"></div>
+              </div>
+              <div class="block-example">
+                <strong>Example:</strong> Invest $100 in a zero-coupon bond worth $85 today that matures at $100. The $15 "saved" can fund options.
+              </div>
+              <figure class="figure contain">
+                <img src="assets/img/bond-certificate.jpg" alt="Historic 1000-franc bond certificate with detachable coupons" loading="lazy">
+                <figcaption>A historic bond certificate. Investors cut off the small coupons at the bottom and exchanged them for interest, which is where the word "coupon" comes from. <span class="img-credit">Chargeurs Réunis 1000-franc bond · Public domain</span></figcaption>
+              </figure>
+              <div class="block-links">
+                <a href="#instrument-zero-coupon-bond">Zero-Coupon Bond →</a>
+                <a href="#instrument-fixed-rate-bond">Fixed-Rate Bond →</a>
+                <a href="#options-bonds">All bonds →</a>
+              </div>
+            </div>
+
+            <div class="building-block-card">
+              <h3>2. The Option Component</h3>
+              <p>Provides exposure to the underlying asset's performance without owning it directly.</p>
+              <div class="option-types">
+                <a class="option-type" href="#instrument-call">
+                  <span class="option-name">Call Option</span>
+                  <span class="option-desc">Right to benefit from upside</span>
+                </a>
+                <a class="option-type" href="#instrument-put">
+                  <span class="option-name">Put Option</span>
+                  <span class="option-desc">Protection against downside</span>
+                </a>
+                <a class="option-type" href="#instrument-down-and-in-put">
+                  <span class="option-name">Barrier Option</span>
+                  <span class="option-desc">Activates/deactivates at certain levels</span>
+                </a>
+                <a class="option-type" href="#instrument-digital-call">
+                  <span class="option-name">Digital Option</span>
+                  <span class="option-desc">All-or-nothing payoff</span>
+                </a>
+              </div>
+              <div class="formula-grid mt-3">
+                <div class="formula-card">
+                  <div class="formula-label">Call payoff</div>
+                  <div class="formula-tex" data-tex="\max(S_T - K,\ 0)"></div>
+                </div>
+                <div class="formula-card">
+                  <div class="formula-label">Put payoff</div>
+                  <div class="formula-tex" data-tex="\max(K - S_T,\ 0)"></div>
+                </div>
+              </div>
+              <div class="block-links">
+                <a href="#options-bonds">Explore all options with interactive payoff plots →</a>
+              </div>
+            </div>
+
+            <div class="building-block-card">
+              <h3>3. The Underlying</h3>
+              <p>The reference asset that determines the product's returns.</p>
+              <div class="underlying-examples">
+                <span class="underlying-chip">S&P 500</span>
+                <span class="underlying-chip">Euro Stoxx 50</span>
+                <span class="underlying-chip">Single Stocks</span>
+                <span class="underlying-chip">Interest Rates</span>
+                <span class="underlying-chip">Credit Indices</span>
+                <span class="underlying-chip">Commodities</span>
+              </div>
+            </div>
+
+            <div class="building-block-card">
+              <h3><i data-lucide="flask-conical"></i> Try it: build a capital-protected note</h3>
+              <p>Pick the rate, the maturity and the volatility. The zero-coupon bond costs part of the 100; what's left buys at-the-money calls. See how much upside participation you get.</p>
+              <div class="ob-controls" id="cpnControls">
+                <label class="ob-slider">Interest rate <strong id="cpnRateVal">3.0%</strong><input type="range" id="cpnRate" min="0" max="8" step="0.25" value="3"></label>
+                <label class="ob-slider">Maturity <strong id="cpnMatVal">5 years</strong><input type="range" id="cpnMat" min="1" max="10" step="1" value="5"></label>
+                <label class="ob-slider">Volatility <strong id="cpnVolVal">20%</strong><input type="range" id="cpnVol" min="5" max="50" step="1" value="20"></label>
+              </div>
+              <div class="chart-container" style="height:240px"><canvas id="cpnChart"></canvas></div>
+              <div class="ob-metrics" id="cpnMetrics"></div>
+            </div>
+
+            <div class="quick-check" data-qc="building-blocks"></div>
+          </div>
+
+          <!-- Decomposition Section -->
+          <div class="learn-section" id="learn-decomposition">
+            <h2>Decomposing Products</h2>
+            <div class="content-block">
+              <p>Every structured product can be rebuilt from a bond and a few options. Knowing the decomposition tells you where the coupon comes from, what risk you are selling, and why terms change with markets. Click any component to see its payoff and pricing.</p>
+            </div>
+
+            <div class="decomp-card">
+              <h3>Capital-Protected Note</h3>
+              <div class="formula-tex" data-tex="\text{Note} = \underbrace{\frac{100}{(1+y)^T}}_{\text{zero-coupon}} + \ p \times \underbrace{C(K)}_{\text{call}}, \qquad p = \frac{\text{option budget}}{C(K)}"></div>
+              <p>The zero-coupon grows back to 100; the rest of the money buys calls. Higher rates or lower volatility mean higher participation \(p\).</p>
+              <div class="block-links"><a href="#instrument-zero-coupon-bond">Zero-Coupon Bond</a><a href="#instrument-call">Call</a><a href="#instrument-up-and-out-call">Up-and-Out Call (shark fin)</a></div>
+            </div>
+
+            <div class="decomp-card">
+              <h3>Reverse Convertible</h3>
+              <div class="formula-tex" data-tex="\text{Note} = \text{Bond} + \text{Coupon} - P(K)"></div>
+              <p>The investor sells a put: its premium pays the high coupon, and the investor takes the loss if the underlying ends below the strike.</p>
+              <div class="block-links"><a href="#instrument-short-put">Short Put</a><a href="#instrument-covered-call">Covered Call (same profile)</a></div>
+            </div>
+
+            <div class="decomp-card">
+              <h3>Autocall / Phoenix</h3>
+              <div class="formula-tex" data-tex="\text{Note} = \text{Bond} + \sum_{i} \text{Digital}_i(\text{coupon barrier}) - P_{\text{DI}}(K, B) \ \text{with early knock-out at the autocall level}"></div>
+              <p>Coupons are digital options, early redemption is a knock-out, and the capital at risk is a sold down-and-in put. Worst-of baskets make the put more valuable and the coupon higher.</p>
+              <div class="block-links"><a href="#instrument-digital-call">Digital Call</a><a href="#instrument-down-and-in-put">Down-and-In Put</a><a href="#instrument-worst-of-put">Worst-of Put</a><a href="#instrument-up-and-out-call">Knock-out</a></div>
+            </div>
+
+            <div class="decomp-card">
+              <h3>Bonus Certificate</h3>
+              <div class="formula-tex" data-tex="\text{Certificate} = S + P_{\text{DO}}(K = \text{bonus level},\ B)"></div>
+              <p>Holding the underlying plus a down-and-out put guarantees the bonus level unless the barrier is touched.</p>
+              <div class="block-links"><a href="#instrument-down-and-out-put">Down-and-Out Put</a><a href="#instrument-protective-put">Protective Put</a></div>
+            </div>
+
+            <div class="decomp-card">
+              <h3>Credit-Linked Note</h3>
+              <div class="formula-tex" data-tex="\text{CLN} = \text{Funded note} + \text{Sold CDS}, \qquad \text{spread} \approx \lambda\,(1 - R)"></div>
+              <p>The extra coupon is the CDS premium for taking the default risk of a reference entity, on top of the issuer's own credit risk.</p>
+              <div class="block-links"><a href="#instrument-credit-linked-note">Credit-Linked Note</a><a href="#instrument-corporate-bond">Corporate Bond</a></div>
+            </div>
+
+            <div class="decomp-card">
+              <h3>Callable Rates Note / Daily Accrual</h3>
+              <div class="formula-tex" data-tex="\text{Note} = \text{Bond} + \text{Range accrual} - \text{Issuer call (Bermudan)}"></div>
+              <p>The coupon accrues day by day inside a range (a strip of daily digitals), and the issuer can call the note, so the investor is short the call option.</p>
+              <div class="block-links"><a href="#instrument-range-accrual">Range Accrual</a><a href="#instrument-callable-bond">Callable Bond</a><a href="#instrument-frn">FRN</a></div>
+            </div>
+
+            <div class="quick-check" data-qc="decomposition"></div>
+          </div>
+
+          <!-- Key Terms Section -->
+          <div class="learn-section" id="learn-key-terms">
+            <h2>Key Terms Glossary</h2>
+
+            <div class="terms-grid">
+              <div class="term-card">
+                <h4>Barrier</h4>
+                <p>A price level that, when crossed, triggers specific payoff conditions. Can be "knock-in" (activates) or "knock-out" (deactivates).</p>
+              </div>
+              <div class="term-card">
+                <h4>Autocall</h4>
+                <p>Early redemption feature that automatically returns capital plus coupons if the underlying meets certain conditions on observation dates.</p>
+              </div>
+              <div class="term-card">
+                <h4>Coupon</h4>
+                <p>Periodic payment to investors. Can be fixed, conditional (depends on underlying), or memory (accumulates if missed).</p>
+              </div>
+              <div class="term-card">
+                <h4>Participation Rate</h4>
+                <p>The percentage of underlying gains that the investor receives. 100% = full participation in upside.</p>
+              </div>
+              <div class="term-card">
+                <h4>Capital Protection</h4>
+                <p>Feature ensuring return of a minimum percentage (often 100%) of initial investment at maturity.</p>
+              </div>
+              <div class="term-card">
+                <h4>Maturity</h4>
+                <p>The end date when the product terminates and final payoff is determined and paid.</p>
+              </div>
+              <div class="term-card">
+                <h4>Strike</h4>
+                <p>The reference level against which performance is measured, typically 100% of initial underlying level.</p>
+              </div>
+              <div class="term-card">
+                <h4>Worst-of</h4>
+                <p>Payoff determined by the worst performing asset in a basket. Higher risk but enhanced yields.</p>
+              </div>
+              <div class="term-card">
+                <h4>Implied Volatility</h4>
+                <p>The volatility priced into options. Higher volatility makes options more expensive and coupons of yield products higher.</p>
+              </div>
+              <div class="term-card">
+                <h4>Delta</h4>
+                <p>Sensitivity of an option (or product) to a move in the underlying. Also the hedge ratio used by the issuer.</p>
+              </div>
+              <div class="term-card">
+                <h4>Yield</h4>
+                <p>Annualised return of a bond bought at today's price and held to maturity. Bond prices move inversely to yields.</p>
+              </div>
+              <div class="term-card">
+                <h4>Duration</h4>
+                <p>Sensitivity of a bond's price to interest rates: a duration of 5 means about −5% for +1% in yields.</p>
+              </div>
+              <div class="term-card">
+                <h4>Credit Spread</h4>
+                <p>Extra yield over the risk-free rate paid by an issuer for its credit risk. It sets the funding level of structured notes.</p>
+              </div>
+              <div class="term-card">
+                <h4>Correlation</h4>
+                <p>How assets in a basket move together. Worst-of investors are long correlation: they suffer when it falls.</p>
+              </div>
+            </div>
+            <div class="block-links">
+              <a href="#resources">Full glossary →</a>
+              <a href="#options-bonds">Options &amp; Bonds library →</a>
+            </div>
+
+            <div class="building-block-card mt-4">
+              <h3><i data-lucide="chart-spline"></i> The volatility smile</h3>
+              <p>Black-Scholes assumes one volatility for all strikes. In real equity markets, low-strike puts trade at higher implied volatility: investors pay more for crash protection. Barrier and worst-of products are very sensitive to this skew.</p>
+              <div class="chart-container" style="height:240px"><canvas id="smileChart"></canvas></div>
+              <p class="chart-caption text-muted">Illustrative equity index skew (1-year options). Strikes in % of spot.</p>
+            </div>
+
+            <div class="quick-check" data-qc="key-terms"></div>
+          </div>
+
+          <!-- Path Dependency Section -->
+          <div class="learn-section" id="learn-path-dependency">
+            <h2>Path Dependency Explained</h2>
+
+            <div class="content-block">
+              <p><strong>Path dependency</strong> means the final payoff depends not just on where the underlying ends, but on how it got there.</p>
+            </div>
+
+            <div class="building-block-card">
+              <h3><i data-lucide="dices"></i> Try it: same ending, different story</h3>
+              <p>Each click draws a random path for a stock starting at 100. With a 60% knock-in barrier, a path that dips below 60 and recovers is treated differently from one that never touched it, even if both end at the same level.</p>
+              <div class="chart-container" style="height:260px"><canvas id="pathSimChart"></canvas></div>
+              <div class="ob-chart-toolbar">
+                <button class="btn btn-primary btn-sm" id="pathSimBtn"><i data-lucide="dices"></i> Simulate a path</button>
+                <label class="ob-slider" style="flex:1;min-width:200px">Volatility <strong id="pathSimVolVal">30%</strong><input type="range" id="pathSimVol" min="10" max="60" step="5" value="30"></label>
+              </div>
+              <div class="callout mt-2" id="pathSimResult">Click the button to simulate a 3-year path.</div>
+            </div>
+
+            <div class="path-comparison">
+              <div class="path-card">
+                <h4>Path Independent</h4>
+                <p>Only the final level matters</p>
+                <div class="path-visual">
+                  <div class="path-line path-independent"></div>
+                </div>
+                <span class="path-example">Example: <a href="#instrument-call">vanilla call option</a></span>
+              </div>
+              <div class="path-card">
+                <h4>Path Dependent</h4>
+                <p>The journey matters too</p>
+                <div class="path-visual">
+                  <div class="path-line path-dependent"></div>
+                </div>
+                <span class="path-example">Example: <a href="#instrument-down-and-in-put">barrier options</a>, <a href="#instrument-range-accrual">daily accruals</a>, <a href="#instrument-asian">Asian options</a></span>
+              </div>
+            </div>
+
+            <div class="path-examples-detailed">
+              <h3>Examples of Path Dependency</h3>
+              <div class="example-row">
+                <span class="example-type">Continuous Barrier</span>
+                <span class="example-desc">If the underlying touches the barrier at ANY point, protection is lost - even if it recovers by maturity.</span>
+              </div>
+              <div class="example-row">
+                <span class="example-type">Daily Accrual</span>
+                <span class="example-desc">Coupon is earned day-by-day based on each day's closing level. Path matters for total accrual.</span>
+              </div>
+              <div class="example-row">
+                <span class="example-type">Autocall</span>
+                <span class="example-desc">Early redemption depends on levels at specific observation dates throughout the life.</span>
+              </div>
+            </div>
+
+            <figure class="figure contain">
+              <img src="assets/img/brownian.png" alt="Several simulated Brownian motion paths" loading="lazy">
+              <figcaption>Random paths like these (Brownian motion) are the basis of Monte Carlo pricing: the bank simulates thousands of paths and averages the payoff. <span class="img-credit">Larslau, Wikimedia Commons · CC BY-SA 4.0</span></figcaption>
+            </figure>
+
+            <div class="quick-check" data-qc="path-dependency"></div>
+          </div>
+
+          <!-- Misconceptions Section -->
+          <div class="learn-section" id="learn-misconceptions">
+            <h2>Common Misconceptions</h2>
+
+            <div class="misconception-list">
+              <div class="misconception-item">
+                <div class="myth">
+                  <span class="myth-label">Myth</span>
+                  <span class="myth-text">"Structured products are always capital protected"</span>
+                </div>
+                <div class="reality">
+                  <span class="reality-label">Reality</span>
+                  <span class="reality-text">Many structured products have capital at risk. Protection depends on the specific structure and barrier conditions.</span>
+                </div>
+              </div>
+
+              <div class="misconception-item">
+                <div class="myth">
+                  <span class="myth-label">Myth</span>
+                  <span class="myth-text">"Worst-of baskets are diversified"</span>
+                </div>
+                <div class="reality">
+                  <span class="reality-label">Reality</span>
+                  <span class="reality-text">Worst-of means your return depends on the single worst performer. One bad stock can sink the whole investment.</span>
+                </div>
+              </div>
+
+              <div class="misconception-item">
+                <div class="myth">
+                  <span class="myth-label">Myth</span>
+                  <span class="myth-text">"I can sell anytime at full value"</span>
+                </div>
+                <div class="reality">
+                  <span class="reality-label">Reality</span>
+                  <span class="reality-text">Secondary market liquidity is often limited. Mark-to-market value can be significantly below par before maturity.</span>
+                </div>
+              </div>
+
+              <div class="misconception-item">
+                <div class="myth">
+                  <span class="myth-label">Myth</span>
+                  <span class="myth-text">"Higher coupon = better product"</span>
+                </div>
+                <div class="reality">
+                  <span class="reality-label">Reality</span>
+                  <span class="reality-text">Higher coupons compensate for higher risk. There's no free lunch - enhanced yield comes with enhanced risk.</span>
+                </div>
+              </div>
+
+              <div class="misconception-item">
+                <div class="myth">
+                  <span class="myth-label">Myth</span>
+                  <span class="myth-text">"Capital protection means zero risk"</span>
+                </div>
+                <div class="reality">
+                  <span class="reality-label">Reality</span>
+                  <span class="reality-text">Capital protection is subject to issuer credit risk. If the issuer defaults, protection may be worthless.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="quick-check" data-qc="misconceptions"></div>
+          </div>
+
+        </div>
+      </div>
     </section>
 
-    <!-- Joueurs Section -->
-    <section id="joueurs" class="joueurs">
-        <div class="container">
-            <h2 class="section-title">
-                <span class="section-subtitle">Nos héros</span>
-                <span class="section-main-title">Les Joueurs Stars</span>
-            </h2>
-            <div class="players-grid">
-                <div class="player-card">
-                    <div class="player-image">
-                        <div class="player-number">1</div>
-                        <div class="player-overlay">
-                            <button class="player-btn">Voir profil</button>
-                        </div>
-                    </div>
-                    <div class="player-info">
-                        <h3>Yassine Bounou</h3>
-                        <p class="player-position">Gardien</p>
-                        <p class="player-club">Al-Hilal</p>
-                    </div>
-                </div>
-                <div class="player-card">
-                    <div class="player-image">
-                        <div class="player-number">5</div>
-                        <div class="player-overlay">
-                            <button class="player-btn">Voir profil</button>
-                        </div>
-                    </div>
-                    <div class="player-info">
-                        <h3>Achraf Hakimi</h3>
-                        <p class="player-position">Défenseur</p>
-                        <p class="player-club">Paris Saint-Germain</p>
-                    </div>
-                </div>
-                <div class="player-card">
-                    <div class="player-image">
-                        <div class="player-number">8</div>
-                        <div class="player-overlay">
-                            <button class="player-btn">Voir profil</button>
-                        </div>
-                    </div>
-                    <div class="player-info">
-                        <h3>Azzedine Ounahi</h3>
-                        <p class="player-position">Milieu</p>
-                        <p class="player-club">Olympique Marseille</p>
-                    </div>
-                </div>
-                <div class="player-card">
-                    <div class="player-image">
-                        <div class="player-number">7</div>
-                        <div class="player-overlay">
-                            <button class="player-btn">Voir profil</button>
-                        </div>
-                    </div>
-                    <div class="player-info">
-                        <h3>Hakim Ziyech</h3>
-                        <p class="player-position">Attaquant</p>
-                        <p class="player-club">Galatasaray</p>
-                    </div>
-                </div>
-                <div class="player-card">
-                    <div class="player-image">
-                        <div class="player-number">19</div>
-                        <div class="player-overlay">
-                            <button class="player-btn">Voir profil</button>
-                        </div>
-                    </div>
-                    <div class="player-info">
-                        <h3>Youssef En-Nesyri</h3>
-                        <p class="player-position">Attaquant</p>
-                        <p class="player-club">Fenerbahçe</p>
-                    </div>
-                </div>
-                <div class="player-card">
-                    <div class="player-image">
-                        <div class="player-number">4</div>
-                        <div class="player-overlay">
-                            <button class="player-btn">Voir profil</button>
-                        </div>
-                    </div>
-                    <div class="player-info">
-                        <h3>Sofyan Amrabat</h3>
-                        <p class="player-position">Milieu</p>
-                        <p class="player-club">Fiorentina</p>
-                    </div>
-                </div>
-            </div>
+    <!-- OPTIONS & BONDS LIBRARY PAGE -->
+    <section class="page" id="page-options-bonds">
+      <div class="page-header">
+        <span class="eyebrow"><i data-lucide="blocks"></i> 45 interactive fiches</span>
+        <h1>Options <span class="gradient-text">&amp;</span> Bonds</h1>
+        <p>The building blocks of every structured product: vanilla and exotic options, strategies, and the full range of bonds</p>
+      </div>
+
+      <div class="family-cards">
+        <div class="family-card" data-family="vanilla" onclick="filterInstrumentFamily('vanilla')">
+          <div class="family-img"><img src="assets/img/tulip-mania.jpg" alt="Tulip mania satire" loading="lazy"></div>
+          <div class="family-card-body">
+            <span class="asset-badge family-vanilla">Vanilla</span>
+            <h3>Vanilla Options</h3>
+            <p>Calls and puts: the basic rights to buy or sell.</p>
+            <span class="asset-count"><span data-family-count="vanilla"></span> instruments</span>
+          </div>
         </div>
+        <div class="family-card" data-family="strategy" onclick="filterInstrumentFamily('strategy')">
+          <div class="family-img"><img src="assets/img/amsterdam-exchange.jpg" alt="Amsterdam exchange, 1612" loading="lazy"></div>
+          <div class="family-card-body">
+            <span class="asset-badge family-strategy">Strategy</span>
+            <h3>Option Strategies</h3>
+            <p>Spreads, straddles, collars: combining vanillas.</p>
+            <span class="asset-count"><span data-family-count="strategy"></span> instruments</span>
+          </div>
+        </div>
+        <div class="family-card" data-family="exotic" onclick="filterInstrumentFamily('exotic')">
+          <div class="family-img"><img src="assets/img/brownian.png" alt="Brownian motion paths" loading="lazy"></div>
+          <div class="family-card-body">
+            <span class="asset-badge family-exotic">Exotic</span>
+            <h3>Exotic Options</h3>
+            <p>Barriers, digitals, Asians, worst-of, quanto...</p>
+            <span class="asset-count"><span data-family-count="exotic"></span> instruments</span>
+          </div>
+        </div>
+        <div class="family-card" data-family="bond" onclick="filterInstrumentFamily('bond')">
+          <div class="family-img"><img src="assets/img/bond-certificate.jpg" alt="Historic bond certificate" loading="lazy"></div>
+          <div class="family-card-body">
+            <span class="asset-badge family-bond">Bond</span>
+            <h3>Bonds</h3>
+            <p>Fixed, zero, floating, callable, convertible, CLN...</p>
+            <span class="asset-count"><span data-family-count="bond"></span> instruments</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="products-toolbar">
+        <div class="search-container">
+          <input type="text" id="instrumentSearch" class="search-input" placeholder="Search options and bonds...">
+          <span class="search-icon"><i data-lucide="search"></i></span>
+        </div>
+        <div class="filter-container">
+          <select id="instrumentFamilyFilter" class="filter-select">
+            <option value="">All Families</option>
+            <option value="vanilla,strategy">All Vanilla (options + strategies)</option>
+            <option value="vanilla">Vanilla Options</option>
+            <option value="strategy">Option Strategies</option>
+            <option value="exotic">Exotic Options</option>
+            <option value="bond">Bonds</option>
+          </select>
+          <select id="instrumentSort" class="filter-select">
+            <option value="family">Sort: Family</option>
+            <option value="name">Sort: Name</option>
+            <option value="complexity">Sort: Complexity</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="products-grid" id="instrumentsGrid">
+        <!-- Populated by JS -->
+      </div>
     </section>
 
-    <!-- Palmarès Section -->
-    <section id="palmares" class="palmares">
-        <div class="container">
-            <h2 class="section-title light">
-                <span class="section-subtitle">Nos victoires</span>
-                <span class="section-main-title">Palmarès</span>
-            </h2>
-            <div class="achievements-grid">
-                <div class="achievement-card">
-                    <div class="achievement-icon">🏆</div>
-                    <h3>Coupe du Monde 2022</h3>
-                    <p>4ème place - Qatar</p>
-                    <span class="achievement-badge">Historique</span>
-                </div>
-                <div class="achievement-card">
-                    <div class="achievement-icon">🥇</div>
-                    <h3>CAN 1976</h3>
-                    <p>Champions d'Afrique</p>
-                    <span class="achievement-badge">Champion</span>
-                </div>
-                <div class="achievement-card">
-                    <div class="achievement-icon">🥈</div>
-                    <h3>CAN 2004</h3>
-                    <p>Finaliste</p>
-                    <span class="achievement-badge">Finaliste</span>
-                </div>
-                <div class="achievement-card">
-                    <div class="achievement-icon">⭐</div>
-                    <h3>Championnat d'Afrique</h3>
-                    <p>Champions 2018, 2020</p>
-                    <span class="achievement-badge">Champions</span>
-                </div>
-                <div class="achievement-card">
-                    <div class="achievement-icon">🎖️</div>
-                    <h3>Coupe Arabe 2021</h3>
-                    <p>Vainqueur</p>
-                    <span class="achievement-badge">Champion</span>
-                </div>
-                <div class="achievement-card">
-                    <div class="achievement-icon">🌟</div>
-                    <h3>Jeux Méditerranéens</h3>
-                    <p>Or 1983, Argent 2001</p>
-                    <span class="achievement-badge">Médaillés</span>
-                </div>
-            </div>
-        </div>
+    <!-- INSTRUMENT DETAIL PAGE -->
+    <section class="page" id="page-instrument-detail">
+      <div id="instrumentDetailContent">
+        <!-- Populated by JS when viewing an option or bond -->
+      </div>
     </section>
 
-    <!-- Galerie Section -->
-    <section id="galerie" class="galerie">
-        <div class="container">
-            <h2 class="section-title">
-                <span class="section-subtitle">Moments inoubliables</span>
-                <span class="section-main-title">Galerie Photo</span>
-            </h2>
-            <div class="gallery-grid">
-                <div class="gallery-item large">
-                    <div class="gallery-image" style="background: linear-gradient(135deg, #C1272D 0%, #006233 100%);">
-                        <div class="gallery-overlay">
-                            <h3>Qatar 2022</h3>
-                            <p>La célébration historique</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <div class="gallery-image" style="background: linear-gradient(135deg, #006233 0%, #C1272D 100%);">
-                        <div class="gallery-overlay">
-                            <h3>Les supporters</h3>
-                            <p>Le 12ème homme</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <div class="gallery-image" style="background: linear-gradient(135deg, #FFD700 0%, #C1272D 100%);">
-                        <div class="gallery-overlay">
-                            <h3>Trophée CAN 1976</h3>
-                            <p>Champions d'Afrique</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <div class="gallery-image" style="background: linear-gradient(135deg, #C1272D 0%, #FFD700 100%);">
-                        <div class="gallery-overlay">
-                            <h3>L'équipe légendaire</h3>
-                            <p>Fierté nationale</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="gallery-item wide">
-                    <div class="gallery-image" style="background: linear-gradient(135deg, #006233 0%, #FFD700 100%);">
-                        <div class="gallery-overlay">
-                            <h3>Stade de Rabat</h3>
-                            <p>Notre forteresse</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <!-- PRODUCTS LIBRARY PAGE -->
+    <section class="page" id="page-products">
+      <div class="page-header">
+        <span class="eyebrow"><i data-lucide="library"></i> 19 structures</span>
+        <h1>Products <span class="gradient-text">Library</span></h1>
+        <p>Autocalls, reverse convertibles, bonus certificates, CLNs, rates notes. Each with a payoff chart, scenarios and its building blocks.</p>
+      </div>
+
+      <div class="products-toolbar">
+        <div class="search-container">
+          <input type="text" id="productSearch" class="search-input" placeholder="Search products...">
+          <span class="search-icon"><i data-lucide="search"></i></span>
         </div>
+        <div class="filter-container">
+          <select id="assetClassFilter" class="filter-select">
+            <option value="">All Asset Classes</option>
+            <option value="EQD">Equity Derivatives</option>
+            <option value="Rate">Rates</option>
+            <option value="Credit">Credit</option>
+          </select>
+          <select id="protectionFilter" class="filter-select">
+            <option value="">Capital Protection</option>
+            <option value="true">Protected</option>
+            <option value="false">At Risk</option>
+          </select>
+          <select id="payoffFilter" class="filter-select">
+            <option value="">Payoff Family</option>
+            <option value="autocall">Autocall</option>
+            <option value="bonus">Bonus</option>
+            <option value="participation">Participation</option>
+            <option value="orion">Absolute Performance</option>
+            <option value="accrual">Accrual</option>
+            <option value="tarn">TARN</option>
+            <option value="callable">Callable</option>
+            <option value="rates-exotic">Rates Exotic</option>
+            <option value="credit-linked">Credit Linked</option>
+          </select>
+          <select id="sortBy" class="filter-select">
+            <option value="name">Sort: Name</option>
+            <option value="complexity">Sort: Complexity</option>
+            <option value="asset_class">Sort: Asset Class</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- Populated by JS -->
+      </div>
     </section>
 
-    <!-- Actualités Section -->
-    <section id="actualites" class="actualites">
-        <div class="container">
-            <h2 class="section-title">
-                <span class="section-subtitle">Restez informés</span>
-                <span class="section-main-title">Dernières Actualités</span>
-            </h2>
-            <div class="news-grid">
-                <article class="news-card featured">
-                    <div class="news-image" style="background: linear-gradient(135deg, rgba(193,39,45,0.8), rgba(0,98,51,0.8));">
-                        <span class="news-badge">À la une</span>
-                    </div>
-                    <div class="news-content">
-                        <div class="news-meta">
-                            <span class="news-date">21 Oct 2025</span>
-                            <span class="news-category">Compétition</span>
-                        </div>
-                        <h3>Préparation intensive pour la prochaine CAN</h3>
-                        <p>Les Lions de l'Atlas entament leur préparation pour la Coupe d'Afrique des Nations avec un stage de haut niveau.</p>
-                        <a href="#" class="news-link">Lire la suite →</a>
-                    </div>
-                </article>
-                <article class="news-card">
-                    <div class="news-image" style="background: linear-gradient(135deg, rgba(0,98,51,0.8), rgba(193,39,45,0.8));">
-                    </div>
-                    <div class="news-content">
-                        <div class="news-meta">
-                            <span class="news-date">18 Oct 2025</span>
-                            <span class="news-category">Transfert</span>
-                        </div>
-                        <h3>Nouvelles recrues talentueuses</h3>
-                        <p>Plusieurs jeunes talents rejoignent la sélection nationale pour renforcer l'équipe.</p>
-                        <a href="#" class="news-link">Lire la suite →</a>
-                    </div>
-                </article>
-                <article class="news-card">
-                    <div class="news-image" style="background: linear-gradient(135deg, rgba(255,215,0,0.8), rgba(193,39,45,0.8));">
-                    </div>
-                    <div class="news-content">
-                        <div class="news-meta">
-                            <span class="news-date">15 Oct 2025</span>
-                            <span class="news-category">Performance</span>
-                        </div>
-                        <h3>Hakimi meilleur joueur du mois</h3>
-                        <p>Achraf Hakimi est élu meilleur joueur du mois grâce à ses performances exceptionnelles.</p>
-                        <a href="#" class="news-link">Lire la suite →</a>
-                    </div>
-                </article>
-            </div>
-        </div>
+    <!-- PRODUCT DETAIL PAGE -->
+    <section class="page" id="page-product-detail">
+      <div id="productDetailContent">
+        <!-- Populated by JS when viewing a product -->
+      </div>
     </section>
 
-    <!-- Newsletter Section -->
-    <section class="newsletter">
-        <div class="container">
-            <div class="newsletter-content">
-                <h2>Restez connectés avec les Lions</h2>
-                <p>Recevez les dernières nouvelles, résultats et informations exclusives directement dans votre boîte mail</p>
-                <form class="newsletter-form" id="newsletterForm">
-                    <input type="email" placeholder="Votre adresse email" required>
-                    <button type="submit" class="submit-btn">S'abonner</button>
-                </form>
-            </div>
+    <!-- QUIZ PAGE -->
+    <section class="page" id="page-quiz">
+      <div class="page-header">
+        <span class="eyebrow"><i data-lucide="gamepad-2"></i> Quiz &amp; games</span>
+        <h1>Knowledge <span class="gradient-text">Quiz</span></h1>
+        <p>Earn XP, build streaks and unlock badges. Every answer comes with an explanation and a link to the right fiche.</p>
+      </div>
+
+      <div class="quiz-container" id="quizContainer">
+        <!-- Quiz Start Screen -->
+        <div class="quiz-hud">
+          <div class="hud-item"><span class="hud-icon" style="color:#f59e0b"><i data-lucide="star"></i></span><div><strong id="hudXp">0</strong><span>Total XP</span></div></div>
+          <div class="hud-item"><span class="hud-icon" style="color:#ef4444"><i data-lucide="flame"></i></span><div><strong id="hudStreak">0</strong><span>Best streak</span></div></div>
+          <div class="hud-item"><span class="hud-icon" style="color:#4f46e5"><i data-lucide="trophy"></i></span><div><strong id="hudBest">–</strong><span>Best score</span></div></div>
+          <div class="hud-item"><span class="hud-icon" style="color:#0d9488"><i data-lucide="circle-check"></i></span><div><strong id="hudAnswered">0</strong><span>Correct answers</span></div></div>
         </div>
+
+        <div class="quiz-start" id="quizStart">
+          <div class="quiz-modes">
+            <h3>Select Quiz Mode</h3>
+            <div class="quiz-mode-cards">
+              <div class="quiz-mode-card featured" onclick="startPayoffGame()">
+                <span class="mode-icon"><i data-lucide="chart-spline"></i></span>
+                <div>
+                  <h4>Guess the Payoff</h4>
+                  <p>A payoff diagram appears. Which instrument is it? 10 rounds, faster answers score more.</p>
+                  <span class="mode-best" id="gameBest"></span>
+                </div>
+                <span class="btn btn-secondary btn-sm">Play <i data-lucide="arrow-right"></i></span>
+              </div>
+              <div class="quiz-mode-card" onclick="startQuiz('quick')">
+                <span class="mode-icon"><i data-lucide="zap"></i></span>
+                <h4>Quick 10</h4>
+                <p>10 random questions</p>
+              </div>
+              <div class="quiz-mode-card" onclick="startQuiz('beginner')">
+                <span class="mode-icon"><i data-lucide="sprout"></i></span>
+                <h4>Beginner</h4>
+                <p>Start with the basics</p>
+              </div>
+              <div class="quiz-mode-card" onclick="startQuiz('intermediate')">
+                <span class="mode-icon"><i data-lucide="brain"></i></span>
+                <h4>Intermediate</h4>
+                <p>Test core concepts</p>
+              </div>
+              <div class="quiz-mode-card" onclick="startQuiz('advanced')">
+                <span class="mode-icon"><i data-lucide="crown"></i></span>
+                <h4>Advanced</h4>
+                <p>Expert-level questions</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-topics">
+            <h3>Or Select by Topic</h3>
+            <div class="topic-chips">
+              <button class="topic-chip" onclick="startQuiz('topic', 'autocall')">Autocall</button>
+              <button class="topic-chip" onclick="startQuiz('topic', 'barriers')">Barriers</button>
+              <button class="topic-chip" onclick="startQuiz('topic', 'credit')">Credit</button>
+              <button class="topic-chip" onclick="startQuiz('topic', 'rates')">Rates</button>
+              <button class="topic-chip" onclick="startQuiz('topic', 'risks')">Risks</button>
+              <button class="topic-chip" onclick="startQuiz('topic', 'greeks')">Greeks</button>
+              <button class="topic-chip" onclick="startQuiz('topic', 'options')">Options</button>
+              <button class="topic-chip" onclick="startQuiz('topic', 'exotics')">Exotic Options</button>
+              <button class="topic-chip" onclick="startQuiz('topic', 'bonds')">Bonds</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Active Screen -->
+        <div class="quiz-active hidden" id="quizActive">
+          <div class="quiz-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" id="quizProgressBar"></div>
+            </div>
+            <span class="progress-text" id="quizProgressText">1 / 10</span>
+            <span class="streak-flame" id="quizStreak"><i data-lucide="flame"></i> <span>0</span></span>
+          </div>
+
+          <div class="quiz-question-container" id="quizQuestionContainer">
+            <!-- Question content populated by JS -->
+          </div>
+
+          <div class="quiz-controls">
+            <button class="btn btn-secondary" id="quizPrevBtn" onclick="previousQuestion()" disabled>Previous</button>
+            <button class="btn btn-primary" id="quizNextBtn" onclick="nextQuestion()">Next</button>
+          </div>
+        </div>
+
+        <!-- Quiz Results Screen -->
+        <div class="quiz-results hidden" id="quizResults">
+          <div class="results-summary">
+            <div class="score-circle">
+              <span class="score-number" id="quizScore">0</span>
+              <span class="score-label">/ 10</span>
+            </div>
+            <h2 id="resultsMessage">Great job!</h2>
+            <p id="resultsDescription">You have a solid understanding of structured products.</p>
+          </div>
+
+          <div class="results-breakdown" id="resultsBreakdown">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="results-actions">
+            <button class="btn btn-primary" onclick="resetQuiz()">Try Again</button>
+          </div>
+        </div>
+
+        <!-- Guess the Payoff game -->
+        <div class="game-panel hidden" id="gamePanel">
+          <div class="game-header">
+            <h3><i data-lucide="chart-spline"></i> Guess the Payoff</h3>
+            <div class="quiz-progress" style="margin:0;flex:1;max-width:340px">
+              <div class="progress-bar"><div class="progress-fill" id="gameProgress"></div></div>
+              <span class="progress-text" id="gameRound">1 / 10</span>
+              <span class="streak-flame"><i data-lucide="star"></i> <span id="gameScore">0</span></span>
+            </div>
+          </div>
+          <p class="game-hint">Profit or payoff at maturity as a function of the underlying price (strike 100). Which instrument draws this shape?</p>
+          <div class="game-chart"><canvas id="gameChart"></canvas></div>
+          <div class="quiz-choices" id="gameChoices"></div>
+          <div id="gameFeedback"></div>
+          <div class="quiz-controls mt-3">
+            <button class="btn btn-secondary" onclick="quitPayoffGame()">Quit</button>
+            <button class="btn btn-primary" id="gameNextBtn" onclick="nextGameRound()" disabled>Next</button>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>Lions de l'Atlas</h3>
-                    <p>Site non officiel dédié aux supporters de l'équipe nationale du Maroc</p>
-                    <div class="social-links">
-                        <a href="#" aria-label="Facebook">📘</a>
-                        <a href="#" aria-label="Twitter">🐦</a>
-                        <a href="#" aria-label="Instagram">📷</a>
-                        <a href="#" aria-label="YouTube">📺</a>
-                    </div>
-                </div>
-                <div class="footer-section">
-                    <h4>Liens rapides</h4>
-                    <ul>
-                        <li><a href="#home">Accueil</a></li>
-                        <li><a href="#histoire">Histoire</a></li>
-                        <li><a href="#joueurs">Joueurs</a></li>
-                        <li><a href="#palmares">Palmarès</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Suivez-nous</h4>
-                    <ul>
-                        <li><a href="#">Actualités</a></li>
-                        <li><a href="#">Calendrier</a></li>
-                        <li><a href="#">Résultats</a></li>
-                        <li><a href="#">Galerie</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Contact</h4>
-                    <ul>
-                        <li><a href="#">À propos</a></li>
-                        <li><a href="#">Nous contacter</a></li>
-                        <li><a href="#">Mentions légales</a></li>
-                        <li><a href="#">Politique de confidentialité</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Lions de l'Atlas - Fan Site. Tous droits réservés. Site non officiel créé avec passion pour les supporters marocains.</p>
-            </div>
-        </div>
-    </footer>
+    <!-- RESOURCES PAGE -->
+    <section class="page" id="page-resources">
+      <div class="page-header">
+        <span class="eyebrow"><i data-lucide="library"></i> Toolbox</span>
+        <h1><span class="gradient-text">Resources</span></h1>
+        <p>Flashcards, glossary, formula sheet, the people behind the theory, and quick reference cards.</p>
+      </div>
 
-    <script src="script.js"></script>
+      <div class="resources-grid">
+        <div class="resource-section">
+          <h2><i data-lucide="layers"></i> Flashcards</h2>
+          <p class="text-muted mb-3">Click the card to flip it. Mark the ones you know; the others come back later.</p>
+          <div class="flashcard-area">
+            <div class="flashcard" id="flashcard" tabindex="0">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front"><span>TERM</span><h3 id="flashTerm">Barrier</h3><span>click to reveal</span></div>
+                <div class="flashcard-face flashcard-back"><p id="flashDef"></p></div>
+              </div>
+            </div>
+            <div class="flashcard-progress" id="flashProgress"></div>
+            <div class="flashcard-controls">
+              <button class="btn btn-secondary btn-sm" id="flashAgain"><i data-lucide="rotate-ccw"></i> Again</button>
+              <button class="btn btn-secondary btn-sm" id="flashShuffle"><i data-lucide="shuffle"></i> Shuffle</button>
+              <button class="btn btn-primary btn-sm" id="flashKnow"><i data-lucide="check"></i> I know it</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="resource-section">
+          <h2><i data-lucide="book-a"></i> Glossary</h2>
+          <div class="glossary-container" id="glossaryContainer">
+            <div class="glossary-search">
+              <input type="text" id="glossarySearch" placeholder="Search terms...">
+            </div>
+            <div class="glossary-list" id="glossaryList">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+
+        <div class="resource-section">
+          <h2><i data-lucide="clipboard-list"></i> Quick Reference</h2>
+          <div class="quick-ref-cards">
+            <div class="quick-ref-card">
+              <h4>Payoff Families</h4>
+              <ul>
+                <li><strong>Autocall:</strong> Early redemption on positive performance</li>
+                <li><strong>Bonus:</strong> Minimum return unless barrier touched</li>
+                <li><strong>Participation:</strong> Leverage on upside, limited downside</li>
+                <li><strong>Accrual:</strong> Daily coupon accumulation</li>
+              </ul>
+            </div>
+            <div class="quick-ref-card">
+              <h4>Building Blocks</h4>
+              <ul>
+                <li><strong>Capital protected:</strong> <a href="#instrument-zero-coupon-bond">zero-coupon</a> + <a href="#instrument-call">call</a></li>
+                <li><strong>Reverse convertible:</strong> bond + coupon − <a href="#instrument-short-put">put</a></li>
+                <li><strong>Autocall:</strong> bond + <a href="#instrument-digital-call">digitals</a> − <a href="#instrument-down-and-in-put">down-and-in put</a></li>
+                <li><strong>CLN:</strong> note + sold CDS (<a href="#instrument-credit-linked-note">details</a>)</li>
+              </ul>
+            </div>
+            <div class="quick-ref-card">
+              <h4>Risk Categories</h4>
+              <ul>
+                <li><strong>Market Risk:</strong> Underlying performance</li>
+                <li><strong>Issuer Risk:</strong> Credit quality of issuer</li>
+                <li><strong>Liquidity Risk:</strong> Secondary market availability</li>
+                <li><strong>Complexity Risk:</strong> Understanding the product</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="resource-section resource-wide">
+          <h2><i data-lucide="sigma"></i> Formula Sheet</h2>
+          <div class="formula-grid">
+            <div class="formula-card">
+              <div class="formula-label">Black-Scholes call</div>
+              <div class="formula-tex" data-tex="C = S_0 e^{-qT} N(d_1) - K e^{-rT} N(d_2)"></div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-label">d1 and d2</div>
+              <div class="formula-tex" data-tex="d_{1,2} = \frac{\ln(S_0/K) + (r - q \pm \tfrac{1}{2}\sigma^2)T}{\sigma\sqrt{T}}"></div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-label">Put-call parity</div>
+              <div class="formula-tex" data-tex="C - P = S_0 e^{-qT} - K e^{-rT}"></div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-label">Greeks</div>
+              <div class="formula-tex" data-tex="\Delta = \frac{\partial V}{\partial S},\ \Gamma = \frac{\partial^2 V}{\partial S^2},\ \nu = \frac{\partial V}{\partial \sigma},\ \Theta = \frac{\partial V}{\partial t}"></div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-label">Barrier in-out parity</div>
+              <div class="formula-tex" data-tex="V_{\text{knock-in}} + V_{\text{knock-out}} = V_{\text{vanilla}}"></div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-label">Digital call</div>
+              <div class="formula-tex" data-tex="D = Q\, e^{-rT} N(d_2)"></div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-label">Bond price</div>
+              <div class="formula-tex" data-tex="P = \sum_{k=1}^{n} \frac{C}{(1+y)^{k}} + \frac{100}{(1+y)^{n}}"></div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-label">Duration &amp; convexity</div>
+              <div class="formula-tex" data-tex="\frac{\Delta P}{P} \approx -D_{\text{Mod}}\,\Delta y + \tfrac{1}{2}\,\text{Cx}\,(\Delta y)^2"></div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-label">Credit triangle</div>
+              <div class="formula-tex" data-tex="s \approx \lambda\,(1 - R), \qquad Q(t) = e^{-\lambda t}"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="resource-section">
+          <h2><i data-lucide="graduation-cap"></i> The People Behind the Theory</h2>
+          <div class="people-grid">
+            <div class="person-card reveal">
+              <img src="assets/img/thales.jpg" alt="Thales of Miletus" loading="lazy">
+              <div><h4>Thales of Miletus</h4><p>Greek philosopher (c.626–548 BC). Aristotle's story of his olive-press deal is the oldest known option trade.</p><span class="img-credit">Guillaume Rouillé (1553) · Public domain</span></div>
+            </div>
+            <div class="person-card reveal">
+              <img src="assets/img/myron-scholes.jpg" alt="Myron Scholes" loading="lazy">
+              <div><h4>Myron Scholes</h4><p>Co-author with Fischer Black of the 1973 option pricing formula. Nobel Memorial Prize in Economics, 1997.</p><span class="img-credit">Lindau 2008 · CC BY-SA 3.0</span></div>
+            </div>
+            <div class="person-card reveal">
+              <img src="assets/img/robert-merton.jpg" alt="Robert C. Merton" loading="lazy">
+              <div><h4>Robert C. Merton</h4><p>Gave the model its continuous-time foundations and built the "Merton model" linking equity, debt and credit risk. Nobel 1997.</p><span class="img-credit">Digarnick · Public domain</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="resource-section">
+          <h2><i data-lucide="image"></i> Image Credits</h2>
+          <p class="text-muted mb-2">All images come from Wikimedia Commons and are public domain or under Creative Commons licences.</p>
+          <ul class="credits-list">
+            <li><strong>Thales of Miletus:</strong> Guillaume Rouillé, <i>Promptuarii Iconum Insigniorum</i> (1553). Public domain.</li>
+            <li><strong>Amsterdam exchange:</strong> Claes Jansz. Visscher, c.1612. Public domain.</li>
+            <li><strong>Satire of tulip mania:</strong> Jan Brueghel the Younger, c.1640. Public domain.</li>
+            <li><strong>Dojima rice market:</strong> Yoshimitsu Sasaki. Public domain.</li>
+            <li><strong>Palais Brongniart:</strong> Arthur Weidmann. <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>
+            <li><strong>Myron Scholes, Lindau 2008:</strong> Nobellaureates. <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</li>
+            <li><strong>Robert C. Merton:</strong> Digarnick at en.wikipedia. Public domain.</li>
+            <li><strong>Chargeurs Réunis bond certificate:</strong> Public domain.</li>
+            <li><strong>Bull and bear, Frankfurt:</strong> RudolfSimon. <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</li>
+            <li><strong>Brownian motion paths:</strong> Larslau. <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>
+            <li><strong>NYSE trading floor:</strong> Carol M. Highsmith, Library of Congress. Public domain.</li>
+            <li><strong>Chicago Board of Trade:</strong> Richie Diesterheft. <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>.</li>
+            <li><strong>About page:</strong> La Défense from the Eiffel Tower (Gugalcrom123, CC BY 4.0); La Défense from the Esplanade (Daniel Case, CC BY-SA 4.0); Place Vendôme (Bahnfrend, CC BY-SA 4.0); Lanyon Building, Belfast (Nick Birse, CC BY-SA 4.0); Marseille Vieux-Port (Tiia Monto, CC BY-SA 3.0); Constantia Nek (Michael Rowe, CC BY-SA 4.0); Nasdaq MarketSite (Luca Marfè, CC BY 2.0); ECB and Frankfurt skyline (DXR, CC BY-SA 4.0); semiconductor wafer (DrHughManning, CC BY-SA 4.0); view to Paris (Bretwa, CC0).</li>
+            <li><strong>Icons:</strong> <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a>, ISC licence.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section class="page" id="page-about">
+      <div class="about-hero">
+        <img class="about-hero-bg" src="assets/img/about/defense2.jpg" alt="La Défense skyline seen from the Eiffel Tower">
+        <div class="about-hero-overlay"></div>
+        <div class="about-hero-inner">
+          <div class="about-avatar">RS</div>
+          <div>
+            <span class="about-status"><span class="status-dot"></span> Open to structuring roles from April 2027</span>
+            <h1>Reda Salhi</h1>
+            <p class="about-tagline">Structuring, quant and Python. Paris.</p>
+            <p class="about-lead">I turn ideas into payoffs that can be priced, hedged and issued. Applied mathematics at Centrale Méditerranée, a year on the structuring desks of Société Générale CIB, and a habit of writing the code that makes a desk faster.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="mailto:salhi.reda47@gmail.com"><i data-lucide="mail"></i> Get in touch</a>
+              <a class="btn btn-secondary" href="#about-projects" onclick="event.preventDefault();document.getElementById('about-projects').scrollIntoView({behavior:'smooth'})"><i data-lucide="folder-kanban"></i> See my projects</a>
+            </div>
+          </div>
+        </div>
+        <span class="img-credit about-hero-credit">La Défense from the Eiffel Tower · Gugalcrom123 · CC BY 4.0</span>
+      </div>
+
+      <div class="home-section">
+        <div class="hero-stats about-stats">
+          <div class="stat-card reveal"><span class="stat-number" data-count>12</span><span class="stat-label">months on structuring desks at SG CIB</span></div>
+          <div class="stat-card reveal"><span class="stat-number" data-count>9</span><span class="stat-label">quant and data projects</span></div>
+          <div class="stat-card reveal"><span class="stat-number">Top 10</span><span class="stat-label">SSRN Financial Crises eJournal</span></div>
+          <div class="stat-card reveal"><span class="stat-number"><span data-count>90</span>%</span><span class="stat-label">less time on the desk's operational tasks</span></div>
+        </div>
+      </div>
+
+      <div class="home-section">
+        <div class="about-grid">
+          <div class="about-story reveal">
+            <span class="eyebrow"><i data-lucide="user-round"></i> About me</span>
+            <h2>Mathematics first, then markets</h2>
+            <p>I came to finance through mathematics. Two years of classes préparatoires at Lycée Blaise Pascal taught me to sit with a hard problem until it gives way. Centrale Méditerranée then gave me the tools: stochastic calculus, numerical methods, optimisation and machine learning.</p>
+            <p>A semester at Queen's University Belfast turned those tools toward markets. I stayed on as a research assistant, measuring how banks fall together when things go wrong, and the work became a paper that reached the SSRN top ten in its eJournal.</p>
+            <p>Then came a year at Société Générale CIB, first in Cross-Asset Structuring, then in Global Repack &amp; SPV. What I like most is the moment a client's idea becomes a payoff that can be priced, documented and issued. And whenever a task repeats, I write the script that does it.</p>
+            <p>Away from the desk I run, ride and hike. The long efforts are where I do my best thinking.</p>
+            <p class="text-muted"><i data-lucide="sparkles"></i> I built this catalogue to explain the products I work with, from the bond and the options inside them to the final payoff.</p>
+          </div>
+          <div class="about-side reveal">
+            <figure class="about-photo">
+              <img src="assets/img/about/hike.jpg" alt="Hikers walking up a mountain trail" loading="lazy">
+              <figcaption>Off duty: trails, long rides, travel <span class="img-credit">Walking up Constantia Nek · Michael Rowe · CC BY-SA 4.0</span></figcaption>
+            </figure>
+            <dl class="about-facts">
+              <div><dt><i data-lucide="map-pin"></i> Based in</dt><dd>Paris, France</dd></div>
+              <div><dt><i data-lucide="target"></i> Looking for</dt><dd>Structuring, from April 2027 (Paris or London)</dd></div>
+              <div><dt><i data-lucide="building-2"></i> Desks</dt><dd>Cross-Asset Structuring, Global Repack &amp; SPV</dd></div>
+              <div><dt><i data-lucide="blocks"></i> Products</dt><dd>
+                <a href="#product-phoenix_autocall">Autocalls</a>, reverse convertibles, <a href="#instrument-range-accrual">range accruals</a>, <a href="#product-tarn-slope">TARNs</a>, <a href="#product-cln">CLNs</a>, bond repacks, twin wins, <a href="#instrument-worst-of-put">worst-ofs</a></dd></div>
+              <div><dt><i data-lucide="code-xml"></i> Tools</dt><dd>Python (NumPy, Pandas, SciPy, scikit-learn, XGBoost, PyTorch), VBA, SQL, Git, LaTeX, Bloomberg, Refinitiv</dd></div>
+              <div><dt><i data-lucide="languages"></i> Languages</dt><dd>French and English (bilingual), Arabic (native), Italian (beginner)</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-section">
+        <span class="eyebrow" style="display:table;margin:0 auto var(--space-md)"><i data-lucide="briefcase"></i> Experience</span>
+        <h2 class="section-title">Where I have worked and studied</h2>
+        <p class="section-intro">From prépa to the trading floor.</p>
+        <div class="xp-list">
+          <article class="xp-card reveal">
+            <div class="xp-img"><img src="assets/img/about/defense.jpg" alt="La Défense business district" loading="lazy"></div>
+            <div class="xp-body">
+              <div class="xp-meta"><span class="xp-date">Feb – Jul 2026</span><span><i data-lucide="map-pin"></i> Paris</span></div>
+              <h3>Global Repack &amp; SPV Structuring</h3>
+              <div class="xp-org">Société Générale CIB</div>
+              <ul class="styled-list">
+                <li>Structured bond repacks and puttable or callable note payoffs on fixed and floating-rate collateral.</li>
+                <li>Supported bespoke CLNs, Sharia-compliant and bi-credit repack structures.</li>
+                <li>Monitored the daily P&amp;L of several SPVs, including SPIRE, across primary and secondary markets.</li>
+                <li>Built a Python pipeline for the weekly report of notional issued by the desk, sent to management.</li>
+                <li>Prototyped an AI agent that answers Sales questions on repack products, cutting the desk's response time.</li>
+              </ul>
+              <div class="xp-tags"><a href="#instrument-credit-linked-note">CLN</a><a href="#instrument-callable-bond">Callable notes</a><a href="#instrument-puttable-bond">Puttable notes</a><a href="#instrument-frn">FRN collateral</a></div>
+            </div>
+          </article>
+          <article class="xp-card reveal">
+            <div class="xp-img"><img src="assets/img/about/vendome.jpg" alt="Place Vendôme in Paris" loading="lazy"></div>
+            <div class="xp-body">
+              <div class="xp-meta"><span class="xp-date">Aug 2025 – Jan 2026</span><span><i data-lucide="map-pin"></i> Paris</span></div>
+              <h3>Cross-Asset Structuring</h3>
+              <div class="xp-org">Société Générale CIB</div>
+              <ul class="styled-list">
+                <li>Coherence checks on Rates (range accruals, TARNs, CLNs) and Equity (autocalls, reverse convertibles, Orions).</li>
+                <li>Ran the issuance cycle end to end: termsheets, final terms, KIDs and clearing submission.</li>
+                <li>Automated most of the desk's operational tasks in Python, cutting processing time by about 90%.</li>
+                <li>Built an internal product-brochure website run by an AI agent, used by Marketing, Sales and new joiners.</li>
+              </ul>
+              <div class="xp-tags"><a href="#product-phoenix_autocall">Autocalls</a><a href="#product-orion">Orion</a><a href="#product-tarn-slope">TARN</a><a href="#product-daily-accrual">Range accruals</a></div>
+            </div>
+          </article>
+          <article class="xp-card reveal">
+            <div class="xp-img"><img src="assets/img/about/belfast.jpg" alt="Lanyon Building, Queen's University Belfast" loading="lazy"></div>
+            <div class="xp-body">
+              <div class="xp-meta"><span class="xp-date">Aug 2025 – Nov 2026</span><span><i data-lucide="map-pin"></i> Belfast, United Kingdom</span></div>
+              <h3>Quantitative Research Assistant</h3>
+              <div class="xp-org">Queen's University Belfast</div>
+              <ul class="styled-list">
+                <li>Quantified systemic risk in banking (tail beta) with the Hill estimator and tail dependence, plus Random Forest early-warning models.</li>
+                <li>Collected and scraped market data from Bloomberg, Refinitiv Eikon and the web.</li>
+                <li>Publication: "Systemic Risk in Global Banking Institutions", top 10 in the SSRN Financial Crises eJournal.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="xp-card reveal">
+            <div class="xp-img"><img src="assets/img/about/marseille.jpg" alt="The Vieux-Port of Marseille" loading="lazy"></div>
+            <div class="xp-body">
+              <div class="xp-meta"><span class="xp-date">2021 – 2027</span><span><i data-lucide="graduation-cap"></i> Education</span></div>
+              <h3>Engineering degree, Applied Mathematics</h3>
+              <div class="xp-org">École Centrale Méditerranée, 2023 – 2027</div>
+              <ul class="styled-list">
+                <li>Stochastic calculus, derivatives pricing, numerical methods, portfolio theory, optimisation, machine learning.</li>
+                <li>Exchange semester in Quantitative Finance at Queen's University Belfast (Feb – Jul 2025): derivatives pricing, financial modelling, ARIMA and GARCH, volatility.</li>
+                <li>CPGE MPSI – MP* at Lycée Blaise Pascal (2021 – 2023).</li>
+                <li>Certifications: Bloomberg Market Concepts, Finance Fundamentals, McKinsey Forward.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="home-section">
+        <div class="publication-card reveal">
+          <div class="publication-badge"><strong>Top 10</strong><span>SSRN Financial Crises eJournal</span></div>
+          <div>
+            <span class="eyebrow"><i data-lucide="file-text"></i> Publication</span>
+            <h2>Systemic Risk in Global Banking Institutions</h2>
+            <p>When one large bank falls, which others fall with it? We measured tail co-movement between global banks with extreme-value tools and trained early-warning models on the results.</p>
+            <a class="btn btn-secondary btn-sm mt-2" href="https://papers.ssrn.com/sol3/results.cfm?txtKey_Words=Systemic+Risk+in+Global+Banking+Institutions" target="_blank" rel="noopener">Find the paper on SSRN <i data-lucide="external-link"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-section" id="about-projects">
+        <span class="eyebrow" style="display:table;margin:0 auto var(--space-md)"><i data-lucide="folder-kanban"></i> Projects</span>
+        <h2 class="section-title">Things I have built</h2>
+        <p class="section-intro">Index design, option pricing, machine learning and equity research. Every chart is drawn from the project's own outputs: hover it for the numbers.</p>
+
+        <div class="project-filters" id="projectFilters">
+          <button class="topic-chip active" data-filter="all">All</button>
+          <button class="topic-chip" data-filter="structuring">Structuring</button>
+          <button class="topic-chip" data-filter="index">Index design</button>
+          <button class="topic-chip" data-filter="ml">Machine learning</button>
+          <button class="topic-chip" data-filter="finance">Corporate finance</button>
+        </div>
+
+        <div class="projects-list">
+          <article class="project-card reveal" data-cat="index structuring">
+            <div class="project-head">
+              <span class="project-kicker">Index design · Portfolio management</span>
+              <h3>A tech index that keeps its volatility at 5.5%</h3>
+              <p>Built as the underlying of capital-protected notes, then turned into a product with a full handbook and pitch.</p>
+            </div>
+            <div class="project-chart">
+              <div class="project-chart-toolbar">
+                <span>Growth of $100, net of costs</span>
+                <div class="seg" id="tvToggle"><button class="active" data-v="g">Growth</button><button data-v="v">Vol control</button></div>
+              </div>
+              <div class="chart-container" style="height:280px"><canvas id="aboutTv"></canvas></div>
+            </div>
+            <div class="project-text">
+              <p>A rules-based index on 20 US tech stocks. Four sector sub-indices are weighted for equal risk contribution; the exposure is then set so the estimated volatility stays at 5.5%, with the rest in T-bills and no leverage.</p>
+              <p>The product on top: a two-year capital-protected <strong>twin win</strong>, priced by Monte Carlo on 200,000 antithetic paths. Issued monthly from 2016 to 2024, 85% of the notes paid more than the capital. The same note on the Nasdaq-100 would have done so only 5% of the time: its barriers break too often.</p>
+            </div>
+            <div class="ob-metrics">
+              <div class="mini-stat"><span class="mini-stat-label">Realised vol 2016–2026</span><span class="mini-stat-value">5.6%</span></div>
+              <div class="mini-stat"><span class="mini-stat-label">Max drawdown</span><span class="mini-stat-value">−8.5%</span><span class="mini-stat-sub">against −35.1%</span></div>
+              <div class="mini-stat"><span class="mini-stat-label">Twin-win participation</span><span class="mini-stat-value">210%</span></div>
+            </div>
+            <div class="xp-tags"><span>ERC optimisation</span><span>Vol targeting</span><span>Monte Carlo</span><span>Python</span><a href="#instrument-zero-coupon-bond">Zero-coupon</a></div>
+          </article>
+
+          <article class="project-card reveal" data-cat="index structuring">
+            <div class="project-head">
+              <span class="project-kicker">Index replication · Optimisation</span>
+              <h3>US Dynamic Uptrend: 50 stocks chosen for upside volatility</h3>
+              <p>A US version of a Solactive eurozone index, designed as an underlying for autocalls and reverse convertibles.</p>
+            </div>
+            <div class="project-chart">
+              <div class="project-chart-toolbar"><span>Index level, base 1,000 in 2010 (log scale)</span></div>
+              <div class="chart-container" style="height:280px"><canvas id="aboutUp"></canvas></div>
+            </div>
+            <div class="project-text">
+              <p>Every quarter the engine picks 50 S&amp;P 500 stocks that maximise upside volatility, under weight, dividend-yield, sector and industry-group caps. It is solved as a sequential MILP with HiGHS, on point-in-time data. Higher return comes with higher volatility (23.8% against 17.1%): exactly what an autocall issuer wants to buy.</p>
+            </div>
+            <div class="ob-metrics">
+              <div class="mini-stat"><span class="mini-stat-label">Gross TR since 2010</span><span class="mini-stat-value">15.7% / yr</span></div>
+              <div class="mini-stat"><span class="mini-stat-label">S&amp;P 500 TR</span><span class="mini-stat-value">14.0% / yr</span></div>
+              <div class="mini-stat"><span class="mini-stat-label">Upside capture</span><span class="mini-stat-value">128%</span><span class="mini-stat-sub">beta 1.27</span></div>
+            </div>
+            <div class="xp-tags"><span>MILP</span><span>HiGHS</span><span>Backtesting</span><span>pytest</span><a href="#product-phoenix_autocall">Autocalls</a></div>
+          </article>
+
+          <article class="project-card reveal" data-cat="structuring">
+            <div class="project-head">
+              <span class="project-kicker">R&amp;D project · Exotic options</span>
+              <h3>How correlation prices a worst-of put</h3>
+              <p>Pricing and hedging a worst-of put on AAPL, MSFT and NVDA, under constant and stochastic correlation.</p>
+            </div>
+            <div class="project-chart">
+              <div class="project-chart-toolbar"><span>Price against correlation, by strike (% of notional)</span></div>
+              <div class="chart-container" style="height:280px"><canvas id="aboutWo"></canvas></div>
+            </div>
+            <div class="project-text">
+              <p>The less the three stocks move together, the more likely one of them falls: the worst-of gets dearer as correlation drops. Making correlation stochastic (Ornstein–Uhlenbeck, calibrated on 63-day windows) barely moves the price, but widens the hedging P&amp;L by about 16 to 18%. Correlation risk shows up in the hedge, not in the premium.</p>
+            </div>
+            <div class="ob-metrics">
+              <div class="mini-stat"><span class="mini-stat-label">ATM price, ρ 0 → 0.9</span><span class="mini-stat-value">−32%</span></div>
+              <div class="mini-stat"><span class="mini-stat-label">Hedging P&amp;L dispersion</span><span class="mini-stat-value">+16%</span></div>
+              <div class="mini-stat"><span class="mini-stat-label">Calibrated mean ρ</span><span class="mini-stat-value">0.51</span></div>
+            </div>
+            <div class="xp-tags"><span>Monte Carlo</span><span>Stochastic correlation</span><span>Delta hedging</span><a href="#instrument-worst-of-put">Worst-of put</a></div>
+          </article>
+
+          <article class="project-card reveal" data-cat="structuring">
+            <div class="project-head">
+              <span class="project-kicker">Applied finance · Excel and VBA</span>
+              <h3>Protecting a Euro Stoxx 50 portfolio</h3>
+              <p>Two hedges compared over one year: the index plus a 90% put, and the index plus a 90/80 put spread.</p>
+            </div>
+            <div class="project-chart">
+              <div class="project-chart-toolbar"><span>P&amp;L at maturity, % of the index level</span></div>
+              <div class="chart-container" style="height:280px"><canvas id="aboutPf"></canvas></div>
+              <label class="ob-slider">VSTOXX at inception <strong id="aboutVxVal">20</strong><input type="range" id="aboutVx" min="12" max="45" step="1" value="20"></label>
+              <p class="chart-caption text-muted" id="aboutPfCaption"></p>
+            </div>
+            <div class="project-text">
+              <p>Black–Scholes pricing with a skew driven by VSTOXX, Greeks, daily backtests and spot-vol stress grids, in Python and mirrored in an Excel workbook run by a VBA pricing module. Move the slider: protection bought in a nervous market costs much more, and the put spread starts to look smart.</p>
+            </div>
+            <div class="xp-tags"><span>Black–Scholes</span><span>Greeks</span><span>VBA</span><a href="#instrument-protective-put">Protective put</a><a href="#instrument-bear-put-spread">Put spread</a></div>
+          </article>
+
+          <article class="project-card reveal" data-cat="ml">
+            <div class="project-head">
+              <span class="project-kicker">Machine learning · Team of three</span>
+              <h3>MobilityAI: predicting New York taxi trip times</h3>
+              <p>Should Uber's New York operations replace their displayed trip time with a model? Our answer: yes, in stages.</p>
+            </div>
+            <div class="project-chart">
+              <div class="project-chart-toolbar"><span>Mean error by hour of day, minutes</span></div>
+              <div class="chart-container" style="height:280px"><canvas id="aboutMh"></canvas></div>
+            </div>
+            <div class="project-text">
+              <p>Trained on four years of TLC records (January 2022 to October 2025) and tested on 8.2 million rides the model never saw. It beats the 20% threshold the client set and no borough gets worse. Shipped as an API with a map interface, SHAP explanations and monitoring, hosted on Cloud Run.</p>
+            </div>
+            <div class="ob-metrics">
+              <div class="mini-stat"><span class="mini-stat-label">Error vs historical median</span><span class="mini-stat-value">−24.9%</span></div>
+              <div class="mini-stat"><span class="mini-stat-label">MAE, XGBoost</span><span class="mini-stat-value">4.13 min</span></div>
+              <div class="mini-stat"><span class="mini-stat-label">Test rides</span><span class="mini-stat-value">8.2M</span></div>
+            </div>
+            <div class="xp-tags"><span>XGBoost</span><span>SHAP</span><span>DuckDB</span><span>FastAPI</span><a href="https://mobilityai.web.app" target="_blank" rel="noopener">Try the live app ↗</a></div>
+          </article>
+
+          <div class="project-mini-grid">
+            <article class="project-mini reveal" data-cat="structuring">
+              <img src="assets/img/about/nasdaq.jpg" alt="Nasdaq MarketSite in Times Square" loading="lazy">
+              <div>
+                <span class="project-kicker">Structured products · Python</span>
+                <h4>Autocall Structuring Engine</h4>
+                <p>Phoenix, Athena and Twin-win payoffs priced by vectorised Monte Carlo under Black–Scholes and Heston. A Brent solver finds the coupon or barrier that hits a target issue price and margin, like a client quote.</p>
+                <div class="xp-tags"><a href="#product-phoenix_autocall">Phoenix</a><a href="#product-athena">Athena</a><span>Heston</span></div>
+              </div>
+            </article>
+            <article class="project-mini reveal" data-cat="structuring">
+              <img src="assets/img/about/frankfurt.jpg" alt="European Central Bank and Frankfurt skyline at dawn" loading="lazy">
+              <div>
+                <span class="project-kicker">Credit · Python</span>
+                <h4>Credit-Adjusted Bond Repack Pricer</h4>
+                <p>Bootstraps hazard rates from CDS spreads, prices a bond plus asset swap with survival and recovery, solves the fair repack coupon, and reports CS01, recovery, DV01 and maturity sensitivities.</p>
+                <div class="xp-tags"><a href="#instrument-credit-linked-note">Credit triangle</a><span>Asset swaps</span></div>
+              </div>
+            </article>
+            <article class="project-mini reveal" data-cat="finance">
+              <img src="assets/img/about/vendome.jpg" alt="Place Vendôme in Paris" loading="lazy">
+              <div>
+                <span class="project-kicker">Corporate finance · Team of four</span>
+                <h4>Equity research on Kering, LVMH and SAP</h4>
+                <p>Ratios, WACC, DCF, scenarios and Monte Carlo stress tests. For Kering, the share price implies a 16.3% operating margin when it was 11.1% in 2025: target €109, SELL.</p>
+                <div class="xp-tags"><span>DCF</span><span>WACC</span><span>Excel</span></div>
+              </div>
+            </article>
+            <article class="project-mini reveal" data-cat="ml">
+              <img src="assets/img/about/wafer.jpg" alt="Semiconductor wafer" loading="lazy">
+              <div>
+                <span class="project-kicker">Statistical modelling</span>
+                <h4>A better proxy for an insurance hedge portfolio</h4>
+                <p>A varying-coefficient GAM replaces a three-term formula for a variable-annuity hedge. Test R² rises from 0.944 to 0.974 on 220 unseen scenarios; RMSE falls from 4.4m to 3.0m.</p>
+                <div class="xp-tags"><span>GAM</span><span>P-splines</span><span>PCA</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-section">
+        <div class="cta-band reveal">
+          <div class="cta-content">
+            <h2>Let's talk structuring.</h2>
+            <p>I am looking for a structuring role from April 2027, in Paris or London. If you are building a team, or just want to argue about barrier levels, write to me.</p>
+            <div class="hero-actions">
+              <a class="btn btn-secondary" href="mailto:salhi.reda47@gmail.com"><i data-lucide="mail"></i> salhi.reda47@gmail.com</a>
+              <button class="btn btn-secondary" id="copyEmailBtn"><i data-lucide="copy"></i> Copy my email</button>
+            </div>
+          </div>
+          <div class="cta-image">
+            <img src="assets/img/about/paris.jpg" alt="View over Paris from La Défense" loading="lazy">
+            <span class="img-credit">View to Paris from La Défense · Bretwa · CC0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLIANCE PAGE -->
+    <section class="page" id="page-compliance">
+      <div class="page-header">
+        <span class="eyebrow"><i data-lucide="shield-check"></i> Read before investing</span>
+        <h1>Compliance &amp; <span class="gradient-text">Disclosures</span></h1>
+        <p>Important regulatory information and risk disclosures</p>
+      </div>
+
+      <div class="compliance-content">
+        <div class="compliance-section">
+          <h2>Important Notice</h2>
+          <div class="disclosure-box warning">
+            <p><strong>This website is for educational purposes only.</strong></p>
+            <p>The information provided does not constitute investment advice, a recommendation, or an offer to buy or sell any financial instruments. Past performance is not indicative of future results.</p>
+          </div>
+        </div>
+
+        <div class="compliance-section">
+          <h2>Risk Warnings</h2>
+          <div class="risk-list">
+            <div class="risk-item">
+              <h4>Capital at Risk</h4>
+              <p>Many structured products do not guarantee return of capital. You may lose some or all of your investment depending on the performance of the underlying and whether barrier conditions are met.</p>
+            </div>
+            <div class="risk-item">
+              <h4>Issuer Credit Risk</h4>
+              <p>Structured products are debt obligations of the issuer. If the issuer becomes insolvent, you may lose your investment regardless of the performance of the underlying assets.</p>
+            </div>
+            <div class="risk-item">
+              <h4>Liquidity Risk</h4>
+              <p>There may be limited or no secondary market for structured products. If you need to sell before maturity, you may receive significantly less than your original investment.</p>
+            </div>
+            <div class="risk-item">
+              <h4>Complexity Risk</h4>
+              <p>Structured products can be complex and may not be suitable for all investors. Ensure you fully understand the terms, payoff conditions, and risks before investing.</p>
+            </div>
+            <div class="risk-item">
+              <h4>Market Risk</h4>
+              <p>The value of structured products is linked to the performance of underlying assets which can be volatile and unpredictable.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="compliance-section">
+          <h2>Suitability</h2>
+          <div class="suitability-grid">
+            <div class="suitability-card suitable">
+              <h4>May Be Suitable For</h4>
+              <ul>
+                <li>Investors with a clear understanding of the product mechanics</li>
+                <li>Those with specific market views they wish to express</li>
+                <li>Investors seeking defined outcomes at maturity</li>
+                <li>Those who can hold until maturity if needed</li>
+                <li>Investors comfortable with issuer credit risk</li>
+              </ul>
+            </div>
+            <div class="suitability-card unsuitable">
+              <h4>May Not Be Suitable For</h4>
+              <ul>
+                <li>Investors who need immediate liquidity</li>
+                <li>Those who do not understand the product terms</li>
+                <li>Investors who cannot afford to lose their capital</li>
+                <li>Those seeking simple, transparent investments</li>
+                <li>Investors not comfortable with issuer credit exposure</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="compliance-section">
+          <h2>Regulatory Information</h2>
+          <p>Structured products may be subject to various regulatory requirements depending on your jurisdiction. Please consult with your financial advisor and review all relevant documentation before making any investment decisions.</p>
+          <p>The illustrative examples on this website are for educational purposes only. Actual terms, conditions, and payoffs will be specified in the official term sheet and offering documents for each product.</p>
+        </div>
+
+        <div class="compliance-footer">
+          <p>© 2026 StructuredPro. All rights reserved. For educational use only.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fixed Disclosure Footer -->
+  <footer class="disclosure-footer">
+    <p>For educational purposes only. Not investment advice. Capital at risk. <a href="#compliance" onclick="navigateTo('compliance')">Full disclosures</a> · Built by <a href="#about" onclick="navigateTo('about')">Reda Salhi</a></p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="data/products.js"></script>
+  <script src="data/quiz.js"></script>
+  <script src="charts.js"></script>
+  <script src="data/instruments.js"></script>
+  <script src="fundamentals.js"></script>
+  <script src="script.js"></script>
+  <script src="experience.js"></script>
+  <script src="data/about-data.js"></script>
+  <script src="about.js"></script>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <canvas id="confettiCanvas"></canvas>
 </body>
 </html>

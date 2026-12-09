@@ -1,431 +1,1012 @@
-// ===========================
-// NAVIGATION SCROLL EFFECT
-// ===========================
+// ============================================
+// STRUCTURED PRODUCTS - MAIN APPLICATION
+// ============================================
 
-const navbar = document.getElementById('navbar');
-const navToggle = document.getElementById('navToggle');
-const navMenu = document.getElementById('navMenu');
-const navLinks = document.querySelectorAll('.nav-link');
-
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 100) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
-    }
-});
-
-// ===========================
-// MOBILE MENU TOGGLE
-// ===========================
-
-navToggle.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
-
-    // Animate hamburger menu
-    const spans = navToggle.querySelectorAll('span');
-    if (navMenu.classList.contains('active')) {
-        spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
-        spans[1].style.opacity = '0';
-        spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
-    } else {
-        spans[0].style.transform = 'none';
-        spans[1].style.opacity = '1';
-        spans[2].style.transform = 'none';
-    }
-});
-
-// Close mobile menu when clicking on a link
-navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
-        const spans = navToggle.querySelectorAll('span');
-        spans[0].style.transform = 'none';
-        spans[1].style.opacity = '1';
-        spans[2].style.transform = 'none';
-    });
-});
-
-// ===========================
-// ACTIVE NAVIGATION LINK
-// ===========================
-
-const sections = document.querySelectorAll('section[id]');
-
-function updateActiveLink() {
-    const scrollY = window.pageYOffset;
-
-    sections.forEach(section => {
-        const sectionHeight = section.offsetHeight;
-        const sectionTop = section.offsetTop - 100;
-        const sectionId = section.getAttribute('id');
-        const navLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
-
-        if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-            navLinks.forEach(link => link.classList.remove('active'));
-            if (navLink) {
-                navLink.classList.add('active');
-            }
-        }
-    });
-}
-
-window.addEventListener('scroll', updateActiveLink);
-
-// ===========================
-// SMOOTH SCROLL
-// ===========================
-
-navLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const targetId = link.getAttribute('href');
-        const targetSection = document.querySelector(targetId);
-
-        if (targetSection) {
-            const offsetTop = targetSection.offsetTop - 80;
-            window.scrollTo({
-                top: offsetTop,
-                behavior: 'smooth'
-            });
-        }
-    });
-});
-
-// ===========================
-// SCROLL ANIMATIONS
-// ===========================
-
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
+// Application State
+const state = {
+  currentPage: 'home',
+  currentProduct: null,
+  quiz: {
+    active: false,
+    questions: [],
+    currentIndex: 0,
+    answers: [],
+    mode: null
+  }
 };
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
-    });
-}, observerOptions);
+// Glossary Data
+const GLOSSARY = [
+  { term: "Autocall", definition: "A feature that automatically redeems the product early if certain conditions are met on observation dates." },
+  { term: "Barrier", definition: "A price level that triggers specific payoff conditions when crossed by the underlying." },
+  { term: "Capital Protection", definition: "A feature ensuring return of a minimum percentage of initial investment at maturity." },
+  { term: "Coupon", definition: "A periodic payment made to investors, which can be fixed, conditional, or variable." },
+  { term: "Credit Event", definition: "An occurrence such as default, failure to pay, or restructuring that triggers settlement in credit-linked products." },
+  { term: "Digital Payoff", definition: "An all-or-nothing payoff based on whether a condition is met." },
+  { term: "European Barrier", definition: "A barrier that is only observed at maturity, not during the product's life." },
+  { term: "Issuer Risk", definition: "The risk that the issuer cannot fulfill payment obligations regardless of underlying performance." },
+  { term: "Knock-In", definition: "A barrier that activates a feature when crossed." },
+  { term: "Knock-Out", definition: "A barrier that deactivates a feature when crossed." },
+  { term: "Maturity", definition: "The date when the product ends and final payoff is determined." },
+  { term: "Memory Feature", definition: "A feature where missed coupons accumulate and are paid when conditions are later met." },
+  { term: "Participation Rate", definition: "The percentage of underlying gains that the investor receives." },
+  { term: "Path Dependency", definition: "When the final payoff depends on the underlying's journey, not just the ending level." },
+  { term: "Recovery Rate", definition: "The percentage of face value returned after a credit event, typically around 40%." },
+  { term: "Strike", definition: "The reference level against which performance is measured." },
+  { term: "TARN", definition: "Target Redemption Note - redeems when accumulated coupons reach a predetermined target." },
+  { term: "Underlying", definition: "The asset, index, or reference that determines the product's returns." },
+  { term: "Worst-of", definition: "Payoff determined by the worst performing asset in a basket.", link: "worst-of-put" },
+  // Options
+  { term: "Call Option", definition: "The right, but not the obligation, to buy the underlying at the strike.", link: "call" },
+  { term: "Put Option", definition: "The right, but not the obligation, to sell the underlying at the strike.", link: "put" },
+  { term: "Premium", definition: "The price paid by the buyer of an option to the seller." },
+  { term: "Moneyness", definition: "Position of the spot versus the strike: in-the-money, at-the-money or out-of-the-money." },
+  { term: "Intrinsic Value", definition: "What an option would pay if exercised now, e.g. max(S − K, 0) for a call." },
+  { term: "Time Value", definition: "Part of the premium above intrinsic value, reflecting the chance of further gains. It decays to zero at expiry." },
+  { term: "Implied Volatility", definition: "The volatility that makes a pricing model match the market price of an option." },
+  { term: "Volatility Skew", definition: "Implied volatility varying by strike; on equities, low-strike puts trade at higher volatility.", link: "risk-reversal" },
+  { term: "Delta", definition: "Change in an option's value for a one-point move in the underlying; also the hedge ratio." },
+  { term: "Gamma", definition: "Change in delta for a move in the underlying. Highest at-the-money near expiry." },
+  { term: "Vega", definition: "Change in an option's value for a one-point change in implied volatility." },
+  { term: "Theta", definition: "Daily loss of option value due to the passage of time (time decay)." },
+  { term: "Put-Call Parity", definition: "C − P = S·e^(−qT) − K·e^(−rT) for European options with the same strike and expiry.", link: "put" },
+  { term: "Straddle", definition: "Long call and long put at the same strike: a bet on a large move in either direction.", link: "straddle" },
+  { term: "Digital Option", definition: "Pays a fixed amount if a condition is met, nothing otherwise. The building block of conditional coupons.", link: "digital-call" },
+  { term: "Asian Option", definition: "Option whose payoff depends on the average price over a period.", link: "asian" },
+  { term: "Quanto", definition: "Feature paying a foreign underlying's performance in another currency at a fixed exchange rate.", link: "quanto" },
+  { term: "Correlation", definition: "Degree to which assets move together. Worst-of investors suffer when correlation falls." },
+  // Bonds
+  { term: "Par (Face Value)", definition: "Amount repaid at maturity, typically 100%. Bond prices are quoted as a percentage of par." },
+  { term: "Yield to Maturity", definition: "Discount rate that equates the present value of a bond's cash flows to its price.", link: "fixed-rate-bond" },
+  { term: "Zero-Coupon Bond", definition: "Bond paying no coupon, issued at a discount and redeemed at par.", link: "zero-coupon-bond" },
+  { term: "Duration", definition: "Weighted average time of a bond's cash flows; modified duration gives the % price change for a 1% move in yields.", link: "fixed-rate-bond" },
+  { term: "Convexity", definition: "Curvature of the price-yield relationship; improves the duration estimate for large moves." },
+  { term: "DV01", definition: "Change in a bond's price for a one basis point (0.01%) change in yield." },
+  { term: "Credit Spread", definition: "Extra yield over the risk-free rate demanded for an issuer's credit risk.", link: "corporate-bond" },
+  { term: "Floating-Rate Note", definition: "Bond whose coupon resets to a reference rate plus a margin.", link: "frn" },
+  { term: "Callable Bond", definition: "Bond the issuer can redeem early; the investor is short a call option.", link: "callable-bond" },
+  { term: "Convertible Bond", definition: "Bond convertible into the issuer's shares: bond floor plus a call on the stock.", link: "convertible-bond" },
+  { term: "Investment Grade", definition: "Credit rating of BBB− / Baa3 or above. Below is high yield." },
+  { term: "Seniority", definition: "Rank of a debt claim in the repayment order if the issuer defaults." },
+  { term: "Accrued Interest", definition: "Coupon earned since the last payment date, paid by the buyer to the seller on top of the clean price." }
+];
 
-// Observe all elements that should fade in
-const fadeElements = document.querySelectorAll('.player-card, .achievement-card, .news-card, .gallery-item');
-fadeElements.forEach(el => {
-    el.classList.add('fade-in');
-    observer.observe(el);
+// ============================================
+// INITIALIZATION
+// ============================================
+
+document.addEventListener('DOMContentLoaded', () => {
+  initNavigation();
+  initMobileMenu();
+  initLearnNavigation();
+  renderFeaturedProducts();
+  renderProductsGrid();
+  renderGlossary();
+  renderSiteCounts();
+  if (typeof renderMath === 'function') {
+    ['page-learn', 'page-resources'].forEach(id => renderMath(document.getElementById(id)));
+  }
+
+  // Handle initial hash
+  const hash = window.location.hash.replace('#', '') || 'home';
+  navigateTo(hash);
 });
 
-// ===========================
-// PLAYER CARDS INTERACTION
-// ===========================
-
-const playerCards = document.querySelectorAll('.player-card');
-
-playerCards.forEach(card => {
-    card.addEventListener('mouseenter', function() {
-        this.style.setProperty('--rotate-x', '0deg');
-        this.style.setProperty('--rotate-y', '0deg');
+// Counts shown on the home page come from the data files
+function renderSiteCounts() {
+  const counts = {
+    products: PRODUCTS.length,
+    instruments: typeof INSTRUMENTS !== 'undefined' ? INSTRUMENTS.length : 0,
+    quiz: QUIZ_QUESTIONS.length
+  };
+  document.querySelectorAll('[data-stat]').forEach(el => { el.textContent = counts[el.dataset.stat]; });
+  document.querySelectorAll('[data-asset-count]').forEach(el => {
+    el.textContent = PRODUCTS.filter(p => p.asset_class === el.dataset.assetCount).length;
+  });
+  if (typeof INSTRUMENTS !== 'undefined') {
+    document.querySelectorAll('[data-family-total]').forEach(el => {
+      const fams = el.dataset.familyTotal.split(',');
+      el.textContent = INSTRUMENTS.filter(i => fams.includes(i.family)).length;
     });
-
-    card.addEventListener('mousemove', function(e) {
-        const rect = this.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-
-        const rotateX = (y - centerY) / 10;
-        const rotateY = (centerX - x) / 10;
-
-        this.style.transform = `translateY(-10px) perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-    });
-
-    card.addEventListener('mouseleave', function() {
-        this.style.transform = 'translateY(0) perspective(1000px) rotateX(0deg) rotateY(0deg)';
-    });
-});
-
-// ===========================
-// NEWSLETTER FORM
-// ===========================
-
-const newsletterForm = document.getElementById('newsletterForm');
-
-newsletterForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const email = newsletterForm.querySelector('input[type="email"]').value;
-
-    // Create success message
-    const successMessage = document.createElement('div');
-    successMessage.style.cssText = `
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        background: linear-gradient(135deg, #C1272D, #006233);
-        color: white;
-        padding: 30px 50px;
-        border-radius: 15px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-        z-index: 10000;
-        text-align: center;
-        animation: fadeIn 0.3s ease;
-    `;
-    successMessage.innerHTML = `
-        <h3 style="margin-bottom: 10px; font-size: 1.5rem;">Merci de votre inscription!</h3>
-        <p style="opacity: 0.9;">Vous recevrez bientôt nos actualités sur ${email}</p>
-    `;
-
-    document.body.appendChild(successMessage);
-
-    // Reset form
-    newsletterForm.reset();
-
-    // Remove message after 3 seconds
-    setTimeout(() => {
-        successMessage.style.opacity = '0';
-        successMessage.style.transform = 'translate(-50%, -50%) scale(0.8)';
-        successMessage.style.transition = 'all 0.3s ease';
-        setTimeout(() => {
-            document.body.removeChild(successMessage);
-        }, 300);
-    }, 3000);
-});
-
-// ===========================
-// STATS COUNTER ANIMATION
-// ===========================
-
-const statNumbers = document.querySelectorAll('.stat-number');
-let hasAnimated = false;
-
-function animateStats() {
-    if (hasAnimated) return;
-
-    const heroSection = document.querySelector('.hero');
-    const heroRect = heroSection.getBoundingClientRect();
-
-    if (heroRect.top < window.innerHeight && heroRect.bottom > 0) {
-        hasAnimated = true;
-
-        statNumbers.forEach((stat, index) => {
-            const text = stat.textContent;
-            const isNumber = !isNaN(text);
-
-            if (isNumber) {
-                const targetNumber = parseInt(text);
-                let currentNumber = 0;
-                const increment = targetNumber / 50;
-                const duration = 2000;
-                const stepTime = duration / 50;
-
-                const counter = setInterval(() => {
-                    currentNumber += increment;
-                    if (currentNumber >= targetNumber) {
-                        stat.textContent = targetNumber;
-                        clearInterval(counter);
-                    } else {
-                        stat.textContent = Math.floor(currentNumber);
-                    }
-                }, stepTime);
-            }
-        });
-    }
+  }
 }
 
-window.addEventListener('scroll', animateStats);
-window.addEventListener('load', animateStats);
+function openInstrumentFamily(family) {
+  navigateTo('options-bonds');
+  const select = document.getElementById('instrumentFamilyFilter');
+  if (select) {
+    select.value = family;
+    renderInstrumentsGrid();
+  }
+}
 
-// ===========================
-// GALLERY LIGHTBOX
-// ===========================
+// ============================================
+// NAVIGATION
+// ============================================
 
-const galleryItems = document.querySelectorAll('.gallery-item');
+function initNavigation() {
+  document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const page = link.dataset.page;
+      navigateTo(page);
+      closeMobileMenu();
+    });
+  });
 
-galleryItems.forEach(item => {
-    item.addEventListener('click', function() {
-        const overlay = this.querySelector('.gallery-overlay');
-        const title = overlay.querySelector('h3').textContent;
-        const description = overlay.querySelector('p').textContent;
+  window.addEventListener('hashchange', () => {
+    const hash = window.location.hash.replace('#', '') || 'home';
+    if (hash !== state.currentPage) {
+      navigateTo(hash);
+    }
+  });
+}
 
-        // Create lightbox
-        const lightbox = document.createElement('div');
-        lightbox.style.cssText = `
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.95);
-            z-index: 10000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            padding: 20px;
-            cursor: pointer;
-            animation: fadeIn 0.3s ease;
-        `;
+function navigateTo(page) {
+  // Handle product detail
+  if (page.startsWith('product-')) {
+    const productId = page.replace('product-', '');
+    showProductDetail(productId);
+    return;
+  }
 
-        lightbox.innerHTML = `
-            <div style="max-width: 900px; text-align: center;">
-                <h2 style="color: white; font-size: 2.5rem; margin-bottom: 15px;">${title}</h2>
-                <p style="color: rgba(255, 255, 255, 0.8); font-size: 1.2rem; margin-bottom: 30px;">${description}</p>
-                <div style="width: 100%; height: 500px; background: ${this.querySelector('.gallery-image').style.background}; border-radius: 15px; margin-bottom: 20px;"></div>
-                <p style="color: rgba(255, 255, 255, 0.6);">Cliquez n'importe où pour fermer</p>
+  // Handle option / bond detail
+  if (page.startsWith('instrument-')) {
+    showInstrumentDetail(page.replace('instrument-', ''));
+    return;
+  }
+
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+
+  // Show target page
+  const targetPage = document.getElementById(`page-${page}`);
+  if (targetPage) {
+    targetPage.classList.add('active');
+    state.currentPage = page;
+    window.location.hash = page;
+
+    // Update nav links
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.classList.toggle('active', link.dataset.page === page);
+    });
+
+    // Scroll to top
+    window.scrollTo(0, 0);
+    document.dispatchEvent(new CustomEvent('pagechange', { detail: { page } }));
+  }
+}
+
+// ============================================
+// MOBILE MENU
+// ============================================
+
+// Sidebar navigation (hamburger menu)
+function initMobileMenu() {
+  const toggle = document.getElementById('menuToggle');
+  const overlay = document.getElementById('sidebarOverlay');
+  const search = document.getElementById('sidebarSearch');
+
+  toggle.addEventListener('click', () => {
+    document.body.classList.contains('sidebar-open') ? closeSidebar() : openSidebar();
+  });
+  overlay.addEventListener('click', closeSidebar);
+  document.getElementById('sidebarClose').addEventListener('click', closeSidebar);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('sidebar-open')) closeSidebar();
+    const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+    if (e.key === '/' && !typing) { e.preventDefault(); openSidebar(); }
+  });
+
+  // Shortcuts that open a page and start something on it
+  document.querySelectorAll('.side-link[data-action]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeSidebar();
+      if (link.dataset.action === 'game') {
+        navigateTo('quiz');
+        if (typeof startPayoffGame === 'function') startPayoffGame();
+      } else if (link.dataset.action === 'flashcards') {
+        navigateTo('resources');
+        setTimeout(() => document.getElementById('flashcard')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+      }
+    });
+  });
+
+  // Counts next to the links
+  const counts = {
+    products: PRODUCTS.length,
+    instruments: typeof INSTRUMENTS !== 'undefined' ? INSTRUMENTS.length : 0,
+    quiz: QUIZ_QUESTIONS.length
+  };
+  document.querySelectorAll('[data-side-count]').forEach(el => { el.textContent = counts[el.dataset.sideCount]; });
+
+  search.addEventListener('input', () => renderSidebarSearch(search.value));
+  search.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const first = document.querySelector('#sidebarResults a, #sidebarNav .side-link:not(.hidden)');
+      if (first) first.click();
+    }
+  });
+
+  document.addEventListener('pagechange', (e) => updateNavCurrent(e.detail || {}));
+}
+
+function openSidebar() {
+  document.body.classList.add('sidebar-open');
+  document.getElementById('menuToggle').setAttribute('aria-expanded', 'true');
+  document.getElementById('sidebar').setAttribute('aria-hidden', 'false');
+  setTimeout(() => document.getElementById('sidebarSearch').focus(), 250);
+}
+
+function closeSidebar() {
+  document.body.classList.remove('sidebar-open');
+  document.getElementById('menuToggle').setAttribute('aria-expanded', 'false');
+  document.getElementById('sidebar').setAttribute('aria-hidden', 'true');
+  const search = document.getElementById('sidebarSearch');
+  if (search.value) { search.value = ''; renderSidebarSearch(''); }
+}
+
+const closeMobileMenu = closeSidebar;
+
+// Search filters the menu links and also finds products and instruments
+function renderSidebarSearch(query) {
+  const q = query.trim().toLowerCase();
+  const nav = document.getElementById('sidebarNav');
+  nav.querySelectorAll('.side-link').forEach(link => {
+    link.classList.toggle('hidden', q && !link.textContent.toLowerCase().includes(q));
+  });
+  nav.querySelectorAll('.side-group').forEach(group => {
+    group.classList.toggle('hidden', q && !group.querySelector('.side-link:not(.hidden)'));
+  });
+
+  const box = document.getElementById('sidebarResults');
+  if (q.length < 2) { box.innerHTML = ''; return; }
+  const items = [
+    ...PRODUCTS.map(p => ({ name: p.name, hash: `product-${p.id}`, kind: 'Product', text: `${p.name} ${p.short_pitch || ''} ${p.asset_class}` })),
+    ...(typeof INSTRUMENTS !== 'undefined' ? INSTRUMENTS.map(i => ({ name: i.name, hash: `instrument-${i.id}`, kind: i.family === 'bond' ? 'Bond' : 'Option', text: `${i.name} ${i.tag || ''} ${i.short_pitch || ''}` })) : [])
+  ].filter(it => it.text.toLowerCase().includes(q));
+
+  const byName = items.filter(it => it.name.toLowerCase().includes(q));
+  const rest = items.filter(it => !it.name.toLowerCase().includes(q));
+  const shown = byName.concat(rest).slice(0, 7);
+  box.innerHTML = shown.length
+    ? `<div class="side-group-title">Results</div>` + shown.map(it => `
+        <a href="#${it.hash}" class="side-result" onclick="closeSidebar()">
+          <span class="side-result-kind kind-${it.kind.toLowerCase()}">${it.kind}</span>
+          <span>${it.name}</span>
+        </a>`).join('')
+    : (nav.querySelector('.side-link:not(.hidden)') ? '' : '<div class="side-empty">Nothing found. Try "barrier", "autocall" or "bond".</div>');
+}
+
+function updateNavCurrent(detail) {
+  const el = document.getElementById('navCurrent');
+  if (!el) return;
+  let label = '';
+  if (detail.product) {
+    label = (PRODUCTS.find(p => p.id === detail.product) || {}).name || '';
+  } else if (detail.instrument && typeof INSTRUMENTS !== 'undefined') {
+    label = (INSTRUMENTS.find(i => i.id === detail.instrument) || {}).name || '';
+  } else {
+    const link = document.querySelector(`.side-link[data-page="${detail.page}"] .side-label`);
+    label = link ? link.textContent : '';
+  }
+  el.textContent = label;
+  el.classList.toggle('hidden', !label);
+  el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+}
+
+
+// ============================================
+// PRODUCTS GRID
+// ============================================
+
+function renderProductsGrid(filters = {}) {
+  const grid = document.getElementById('productsGrid');
+  if (!grid) return;
+
+  let products = [...PRODUCTS];
+
+  // Apply filters
+  if (filters.assetClass) {
+    products = products.filter(p => p.asset_class === filters.assetClass);
+  }
+  if (filters.protection !== undefined) {
+    products = products.filter(p => p.capital_protected === (filters.protection === 'true'));
+  }
+  if (filters.payoffFamily) {
+    products = products.filter(p => p.payoff_family === filters.payoffFamily);
+  }
+  if (filters.search) {
+    const search = filters.search.toLowerCase();
+    products = products.filter(p =>
+      p.name.toLowerCase().includes(search) ||
+      p.short_pitch.toLowerCase().includes(search)
+    );
+  }
+
+  // Apply sorting
+  if (filters.sortBy === 'complexity') {
+    products.sort((a, b) => a.complexity - b.complexity);
+  } else if (filters.sortBy === 'asset_class') {
+    products.sort((a, b) => a.asset_class.localeCompare(b.asset_class));
+  } else {
+    products.sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  grid.innerHTML = products.map(product => createProductCard(product)).join('');
+
+  // Add click handlers
+  grid.querySelectorAll('.product-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const productId = card.dataset.productId;
+      navigateTo(`product-${productId}`);
+    });
+  });
+}
+
+function createProductCard(product) {
+  const complexityDots = Array(5).fill(0).map((_, i) =>
+    `<span class="complexity-dot ${i < product.complexity ? 'active' : ''}"></span>`
+  ).join('');
+
+  return `
+    <div class="product-card" data-product-id="${product.id}">
+      <div class="product-card-header">
+        <h3>
+          ${product.name}
+          <span class="asset-badge ${product.asset_class.toLowerCase()}">${product.asset_class}</span>
+        </h3>
+        <p class="product-pitch">${product.short_pitch}</p>
+      </div>
+      <div class="product-card-body">
+        <div class="product-meta">
+          <span class="meta-chip">${product.payoff_family}</span>
+          <span class="meta-chip">${product.coupon_type} coupon</span>
+          ${product.capital_protected ? '<span class="meta-chip">Protected</span>' : ''}
+        </div>
+      </div>
+      <div class="product-card-footer">
+        <div class="complexity-meter" title="Complexity: ${product.complexity}/5">
+          ${complexityDots}
+        </div>
+        <span class="btn btn-sm btn-secondary">View Details</span>
+      </div>
+    </div>
+  `;
+}
+
+function renderFeaturedProducts() {
+  const container = document.getElementById('featuredProducts');
+  if (!container) return;
+
+  const featured = PRODUCTS.slice(0, 4);
+  container.innerHTML = featured.map(product => createProductCard(product)).join('');
+
+  container.querySelectorAll('.product-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const productId = card.dataset.productId;
+      navigateTo(`product-${productId}`);
+    });
+  });
+}
+
+// Initialize filter event listeners
+document.addEventListener('DOMContentLoaded', () => {
+  const searchInput = document.getElementById('productSearch');
+  const assetClassFilter = document.getElementById('assetClassFilter');
+  const protectionFilter = document.getElementById('protectionFilter');
+  const payoffFilter = document.getElementById('payoffFilter');
+  const sortBy = document.getElementById('sortBy');
+
+  const applyFilters = () => {
+    renderProductsGrid({
+      search: searchInput?.value || '',
+      assetClass: assetClassFilter?.value || '',
+      protection: protectionFilter?.value || undefined,
+      payoffFamily: payoffFilter?.value || '',
+      sortBy: sortBy?.value || 'name'
+    });
+  };
+
+  searchInput?.addEventListener('input', applyFilters);
+  assetClassFilter?.addEventListener('change', applyFilters);
+  protectionFilter?.addEventListener('change', applyFilters);
+  payoffFilter?.addEventListener('change', applyFilters);
+  sortBy?.addEventListener('change', applyFilters);
+});
+
+function filterByAssetClass(assetClass) {
+  navigateTo('products');
+  setTimeout(() => {
+    const filter = document.getElementById('assetClassFilter');
+    if (filter) {
+      filter.value = assetClass;
+      filter.dispatchEvent(new Event('change'));
+    }
+  }, 100);
+}
+
+// ============================================
+// PRODUCT DETAIL
+// ============================================
+
+function showProductDetail(productId) {
+  const product = PRODUCTS.find(p => p.id === productId);
+  if (!product) {
+    navigateTo('products');
+    return;
+  }
+
+  state.currentProduct = product;
+
+  // Hide all pages and show product detail
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const detailPage = document.getElementById('page-product-detail');
+  detailPage.classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.toggle('active', l.dataset.page === 'products'));
+  state.currentPage = `product-${productId}`;
+
+  const container = document.getElementById('productDetailContent');
+  container.innerHTML = renderProductDetail(product);
+
+  initProductChart(product);
+  if (typeof renderMath === 'function') renderMath(container);
+
+  // Initialize FAQ accordions
+  initFAQAccordions();
+
+  window.scrollTo(0, 0);
+  document.dispatchEvent(new CustomEvent('pagechange', { detail: { page: `product-${productId}`, product: productId } }));
+}
+
+function renderProductDetail(product) {
+  const keyTermsHtml = Object.entries(product.key_terms).map(([key, value]) =>
+    `<span class="term-chip"><strong>${formatLabel(key)}:</strong> ${value}</span>`
+  ).join('');
+
+  const mechanicsHtml = product.payoff_mechanics.map((step, i) =>
+    `<div class="mechanics-step">
+      <span class="step-number">${i + 1}</span>
+      <p>${step}</p>
+    </div>`
+  ).join('');
+
+  const risksHtml = product.risks.map(risk =>
+    `<li><span class="risk-icon"><i data-lucide="triangle-alert"></i></span> ${risk}</li>`
+  ).join('');
+
+  const faqHtml = product.faq.map(item =>
+    `<div class="faq-item">
+      <button class="faq-question">
+        ${item.q}
+        <span class="faq-toggle">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>${item.a}</p>
+      </div>
+    </div>`
+  ).join('');
+
+  return `
+    <div class="product-detail">
+      <!-- Hero Section -->
+      <div class="product-hero">
+        <div class="product-hero-header">
+          <div>
+            <h1>
+              ${product.name}
+              <span class="asset-badge ${product.asset_class.toLowerCase()}">${product.asset_class}</span>
+            </h1>
+            <p class="product-pitch">${product.short_pitch}</p>
+          </div>
+          <div class="hero-actions-right">
+            <button class="btn btn-secondary" onclick="shareProduct('${product.id}')">Share</button>
+          </div>
+        </div>
+
+        <div class="suitable-for">
+          <h4>Best For</h4>
+          <ul class="suitable-list">
+            ${product.suitable_for.map(s => `<li>${s}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="key-terms-chips">
+          ${keyTermsHtml}
+        </div>
+      </div>
+
+      <!-- How It Works -->
+      <div class="product-section">
+        <h2>How It Works</h2>
+        <div class="mechanics-timeline">
+          ${mechanicsHtml}
+        </div>
+
+        <!-- Scenarios -->
+        <div class="scenarios-section mt-4">
+          <h3>Performance Scenarios</h3>
+          <div class="scenarios-grid">
+            <div class="scenario-card bull">
+              <div class="scenario-header">
+                <span class="scenario-icon"> </span>
+                <h4>Bull Case</h4>
+              </div>
+              <div class="scenario-body">
+                <div class="scenario-metric"><strong>Underlying:</strong> ${product.scenarios.bull.underlying}</div>
+                <div class="scenario-metric"><strong>Return:</strong> ${product.scenarios.bull.return}</div>
+                <p class="scenario-desc">${product.scenarios.bull.description}</p>
+              </div>
             </div>
-        `;
+            <div class="scenario-card base">
+              <div class="scenario-header">
+                <span class="scenario-icon"> </span>
+                <h4>Base Case</h4>
+              </div>
+              <div class="scenario-body">
+                <div class="scenario-metric"><strong>Underlying:</strong> ${product.scenarios.base.underlying}</div>
+                <div class="scenario-metric"><strong>Return:</strong> ${product.scenarios.base.return}</div>
+                <p class="scenario-desc">${product.scenarios.base.description}</p>
+              </div>
+            </div>
+            <div class="scenario-card bear">
+              <div class="scenario-header">
+                <span class="scenario-icon"> </span>
+                <h4>Bear Case</h4>
+              </div>
+              <div class="scenario-body">
+                <div class="scenario-metric"><strong>Underlying:</strong> ${product.scenarios.bear.underlying}</div>
+                <div class="scenario-metric"><strong>Return:</strong> ${product.scenarios.bear.return}</div>
+                <p class="scenario-desc">${product.scenarios.bear.description}</p>
+              </div>
+            </div>
+          </div>
+        </div>
 
-        document.body.appendChild(lightbox);
-        document.body.style.overflow = 'hidden';
+        <!-- Client/Sales Explanations -->
+        <div class="content-block mt-4">
+          <h4>Client Explanation</h4>
+          <p>${product.client_explanation}</p>
+        </div>
 
-        lightbox.addEventListener('click', () => {
-            lightbox.style.opacity = '0';
-            setTimeout(() => {
-                document.body.removeChild(lightbox);
-                document.body.style.overflow = 'auto';
-            }, 300);
-        });
-    });
-});
+        ${product.sales_explanation || product.sales_talking_points ? `
+        <div class="sales-only">
+          ${product.sales_explanation ? `<h4>Sales Explanation</h4>
+          <p>${product.sales_explanation}</p>` : ''}
+          ${product.sales_talking_points ? `<h4 class="mt-3">Talking Points</h4>
+          <ul>
+            ${product.sales_talking_points.map(t => `<li>${t}</li>`).join('')}
+          </ul>` : ''}
+        </div>` : ''}
+      </div>
 
-// ===========================
-// PARALLAX EFFECT ON HERO
-// ===========================
+      <!-- Payoff Plot -->
+      <div class="product-section" id="productPayoffSection">
+        <h2>Payoff Plot</h2>
+        <div class="chart-container">
+          <canvas id="productPayoffChart"></canvas>
+        </div>
+        <p class="text-muted text-center chart-caption">
+          Illustrative payoff at maturity based on the defined scenarios.
+        </p>
+      </div>
 
-const hero = document.querySelector('.hero');
+      ${renderBuildingBlocks(product)}
 
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const heroContent = document.querySelector('.hero-content');
+      <!-- Risks -->
+      <div class="product-section">
+        <h2>Key Risks & Considerations</h2>
+        <div class="risk-meter">
+          <div class="risk-category">
+            <h4>Complexity</h4>
+            <div class="risk-bar">
+              <div class="risk-bar-fill ${product.complexity <= 2 ? 'low' : product.complexity <= 3 ? 'medium' : 'high'}" style="width: ${product.complexity * 20}%"></div>
+            </div>
+          </div>
+          <div class="risk-category">
+            <h4>Capital Risk</h4>
+            <div class="risk-bar">
+              <div class="risk-bar-fill ${product.capital_protected ? 'low' : 'high'}" style="width: ${product.capital_protected ? '20%' : '80%'}"></div>
+            </div>
+          </div>
+          <div class="risk-category">
+            <h4>Issuer Risk</h4>
+            <div class="risk-bar">
+              <div class="risk-bar-fill medium" style="width: 60%"></div>
+            </div>
+          </div>
+        </div>
+        <ul class="risks-list">
+          ${risksHtml}
+        </ul>
+      </div>
 
-    if (heroContent && scrolled < window.innerHeight) {
-        heroContent.style.transform = `translateY(${scrolled * 0.5}px)`;
-        heroContent.style.opacity = 1 - (scrolled / window.innerHeight);
-    }
-});
+      <!-- FAQ -->
+      <div class="product-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          ${faqHtml}
+        </div>
+      </div>
 
-// ===========================
-// TIMELINE SCROLL ANIMATION
-// ===========================
+      <!-- Disclosure -->
+      <div class="disclosure-box warning">
+        <p><strong>Important:</strong> This is for educational and marketing purposes only. Not investment advice.
+        Capital is at risk. Please review the full term sheet.</p>
+        <a href="#compliance" onclick="navigateTo('compliance')">View full disclosures</a>
+      </div>
 
-const timelineItems = document.querySelectorAll('.timeline-item');
-
-const timelineObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
-    });
-}, {
-    threshold: 0.2
-});
-
-timelineItems.forEach(item => {
-    timelineObserver.observe(item);
-});
-
-// ===========================
-// RANDOM ACHIEVEMENT SPARKLE
-// ===========================
-
-const achievementCards = document.querySelectorAll('.achievement-card');
-
-function createSparkle(card) {
-    const sparkle = document.createElement('div');
-    sparkle.style.cssText = `
-        position: absolute;
-        width: 4px;
-        height: 4px;
-        background: #FFD700;
-        border-radius: 50%;
-        pointer-events: none;
-        animation: sparkleAnimation 1s ease-out forwards;
-    `;
-
-    const x = Math.random() * card.offsetWidth;
-    const y = Math.random() * card.offsetHeight;
-    sparkle.style.left = x + 'px';
-    sparkle.style.top = y + 'px';
-
-    card.appendChild(sparkle);
-
-    setTimeout(() => {
-        card.removeChild(sparkle);
-    }, 1000);
+      <!-- Back Button -->
+      <div class="mt-4">
+        <button class="btn btn-secondary" onclick="navigateTo('products')">← Back to Products</button>
+      </div>
+    </div>
+  `;
 }
 
-// Add sparkle animation CSS
-const style = document.createElement('style');
-style.textContent = `
-    @keyframes sparkleAnimation {
-        0% {
-            transform: scale(0) translateY(0);
-            opacity: 1;
-        }
-        100% {
-            transform: scale(1) translateY(-30px);
-            opacity: 0;
-        }
+// Options and bonds each payoff family is built from (ids in data/instruments.js)
+const PAYOFF_BUILDING_BLOCKS = {
+  autocall: {
+    formula: String.raw`\text{Bond} + \sum_i \text{Digital}_i - P_{\text{DI}}(K, B)\ \text{(early knock-out at the autocall level)}`,
+    ids: ['fixed-rate-bond', 'digital-call', 'down-and-in-put', 'up-and-out-call', 'worst-of-put']
+  },
+  bonus: {
+    formula: String.raw`S + P_{\text{DO}}(K = \text{bonus level},\ B)`,
+    ids: ['down-and-out-put', 'protective-put', 'call']
+  },
+  participation: {
+    formula: String.raw`\text{Bond} + p \times C(K)`,
+    ids: ['call', 'bull-call-spread', 'best-of-call', 'zero-coupon-bond']
+  },
+  orion: {
+    formula: String.raw`\frac{100}{(1+y)^T} + \frac{1}{n}\sum_j \left|\frac{S^{(j)}_T}{S^{(j)}_0} - 1\right| \mathbb{1}_{\{\text{no barrier hit}\}}`,
+    ids: ['zero-coupon-bond', 'straddle', 'up-and-out-call', 'down-and-out-put']
+  },
+  accrual: {
+    formula: String.raw`\text{Bond} + \sum_d \frac{c}{N}\,\mathbb{1}_{\{S_d \ge B\}}`,
+    ids: ['range-accrual', 'digital-call', 'fixed-rate-bond']
+  },
+  tarn: {
+    formula: String.raw`\text{Bond} + \text{Coupons until } \textstyle\sum c_i \ge \text{target}`,
+    ids: ['frn', 'range-accrual', 'callable-bond']
+  },
+  callable: {
+    formula: String.raw`\text{Zero-coupon} + \text{Digital on rates} - \text{Issuer call}`,
+    ids: ['zero-coupon-bond', 'callable-bond', 'digital-call']
+  },
+  'rates-exotic': {
+    formula: String.raw`\text{Bond} + \text{Digitals on rates} - \text{Knock-out}`,
+    ids: ['frn', 'digital-put', 'callable-bond']
+  },
+  'credit-linked': {
+    formula: String.raw`\text{Funded note} + \text{Sold CDS},\quad s \approx \lambda(1 - R)`,
+    ids: ['credit-linked-note', 'corporate-bond', 'frn']
+  }
+};
+
+function renderBuildingBlocks(product) {
+  const blocks = PAYOFF_BUILDING_BLOCKS[product.payoff_family];
+  if (!blocks || typeof INSTRUMENTS === 'undefined') return '';
+  const cards = blocks.ids
+    .map(id => INSTRUMENTS.find(i => i.id === id))
+    .filter(Boolean)
+    .map(i => `
+      <a class="block-chip" href="#instrument-${i.id}">
+        <span class="asset-badge family-${i.family}">${INSTRUMENT_FAMILIES[i.family].short}</span>
+        <strong>${i.name}</strong>
+        <span>${i.short_pitch}</span>
+      </a>`).join('');
+  return `
+      <div class="product-section">
+        <h2>Building Blocks</h2>
+        <p class="text-muted">How this product is put together. Click a component for its payoff, pricing and formulas.</p>
+        <div class="formula-card mt-3"><div class="formula-tex" data-tex="${blocks.formula.replace(/"/g, '&quot;')}"></div></div>
+        <div class="block-chips">${cards}</div>
+      </div>`;
+}
+
+function formatLabel(key) {
+  return key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+}
+
+function initFAQAccordions() {
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      item.classList.toggle('active');
+    });
+  });
+}
+
+// ============================================
+// LEARN NAVIGATION
+// ============================================
+
+function initLearnNavigation() {
+  document.querySelectorAll('.learn-nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const section = btn.dataset.section;
+      // Scope to this page's container so each learn-style page keeps its own state
+      const container = btn.closest('.learn-container');
+
+      container.querySelectorAll('.learn-nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      container.querySelectorAll('.learn-section').forEach(s => s.classList.remove('active'));
+      document.getElementById(`learn-${section}`).classList.add('active');
+    });
+  });
+}
+
+// ============================================
+// QUIZ
+// ============================================
+
+function startQuiz(mode, topic = null) {
+  let questions = [...QUIZ_QUESTIONS];
+
+  // Filter by mode/topic
+  if (mode === 'beginner') {
+    questions = questions.filter(q => q.difficulty === 'beginner');
+  } else if (mode === 'intermediate') {
+    questions = questions.filter(q => q.difficulty === 'intermediate');
+  } else if (mode === 'advanced') {
+    questions = questions.filter(q => q.difficulty === 'advanced');
+  } else if (mode === 'topic' && topic) {
+    questions = questions.filter(q => q.tags.includes(topic));
+  }
+
+  // Shuffle and take 10
+  questions = shuffleArray(questions).slice(0, 10);
+
+  state.quiz = {
+    active: true,
+    questions,
+    currentIndex: 0,
+    answers: new Array(questions.length).fill(null),
+    xp: [],
+    mode
+  };
+  if (window.SP) SP.onQuizStart();
+
+  document.getElementById('quizStart').classList.add('hidden');
+  document.getElementById('quizActive').classList.remove('hidden');
+  document.getElementById('quizResults').classList.add('hidden');
+
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const { questions, currentIndex, answers } = state.quiz;
+  const question = questions[currentIndex];
+
+  // Update progress
+  const progress = ((currentIndex + 1) / questions.length) * 100;
+  document.getElementById('quizProgressBar').style.width = `${progress}%`;
+  document.getElementById('quizProgressText').textContent = `${currentIndex + 1} / ${questions.length}`;
+
+  // Update buttons
+  document.getElementById('quizPrevBtn').disabled = currentIndex === 0;
+  document.getElementById('quizNextBtn').textContent = currentIndex === questions.length - 1 ? 'Finish' : 'Next';
+
+  // Render question
+  const container = document.getElementById('quizQuestionContainer');
+  const selectedAnswer = answers[currentIndex];
+  const isAnswered = selectedAnswer !== null;
+
+  const choicesHtml = question.choices.map((choice, i) => {
+    let classes = 'quiz-choice';
+    if (selectedAnswer === i) {
+      classes += ' selected';
+      if (isAnswered) {
+        classes += i === question.correct ? ' correct' : ' incorrect';
+      }
+    } else if (isAnswered && i === question.correct) {
+      classes += ' correct';
     }
-`;
-document.head.appendChild(style);
 
-achievementCards.forEach(card => {
-    card.addEventListener('mouseenter', function() {
-        const interval = setInterval(() => {
-            createSparkle(this);
-        }, 200);
+    return `<button class="${classes}" data-index="${i}" data-letter="${'ABCDEF'[i]}" ${isAnswered ? 'disabled' : ''}>${choice}</button>`;
+  }).join('');
 
-        this.addEventListener('mouseleave', () => {
-            clearInterval(interval);
-        }, { once: true });
+  const related = question.link && typeof INSTRUMENTS !== 'undefined'
+    ? INSTRUMENTS.find(i => i.id === question.link)
+    : null;
+  const explanationHtml = isAnswered ? `
+    <div class="quiz-explanation">
+      <h4>${selectedAnswer === question.correct ? '<i data-lucide="circle-check"></i> Correct!' : '<i data-lucide="circle-x"></i> Not quite'}${state.quiz.xp && state.quiz.xp[currentIndex] ? `<span class="xp-gain">+${state.quiz.xp[currentIndex]} XP</span>` : ''}</h4>
+      <p>${question.explanation}</p>
+      ${related ? `<a class="quiz-learn-more" href="#instrument-${related.id}">Learn more: ${related.name} →</a>` : ''}
+    </div>
+  ` : '';
+
+  container.innerHTML = `
+    <div class="quiz-question">${question.question}</div>
+    <div class="quiz-choices">${choicesHtml}</div>
+    ${explanationHtml}
+  `;
+  renderInlineMath(container);
+
+  // Add choice handlers
+  container.querySelectorAll('.quiz-choice').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (answers[currentIndex] === null) {
+        answers[currentIndex] = parseInt(btn.dataset.index);
+        const isCorrect = answers[currentIndex] === question.correct;
+        if (window.SP) {
+          state.quiz.xp = state.quiz.xp || [];
+          state.quiz.xp[currentIndex] = SP.onQuizAnswer(isCorrect);
+        }
+        renderQuizQuestion();
+        if (!isCorrect) {
+          container.classList.remove('shake');
+          void container.offsetWidth;
+          container.classList.add('shake');
+        }
+      }
     });
-});
+  });
+}
 
-// ===========================
-// NEWS CARDS HOVER EFFECT
-// ===========================
+function nextQuestion() {
+  const { questions, currentIndex, answers } = state.quiz;
 
-const newsCards = document.querySelectorAll('.news-card');
+  if (answers[currentIndex] === null) {
+    const container = document.getElementById('quizQuestionContainer');
+    container.classList.remove('shake');
+    void container.offsetWidth;
+    container.classList.add('shake');
+    return;
+  }
 
-newsCards.forEach(card => {
-    card.addEventListener('mouseenter', function() {
-        const otherCards = Array.from(newsCards).filter(c => c !== this);
-        otherCards.forEach(c => {
-            c.style.opacity = '0.6';
-            c.style.transform = 'scale(0.98)';
-        });
+  if (currentIndex < questions.length - 1) {
+    state.quiz.currentIndex++;
+    renderQuizQuestion();
+  } else {
+    showQuizResults();
+  }
+}
+
+function previousQuestion() {
+  if (state.quiz.currentIndex > 0) {
+    state.quiz.currentIndex--;
+    renderQuizQuestion();
+  }
+}
+
+function showQuizResults() {
+  const { questions, answers } = state.quiz;
+
+  let correct = 0;
+  questions.forEach((q, i) => {
+    if (answers[i] === q.correct) correct++;
+  });
+
+  document.getElementById('quizActive').classList.add('hidden');
+  document.getElementById('quizResults').classList.remove('hidden');
+
+  document.getElementById('quizScore').textContent = correct;
+  document.querySelector('.score-label').textContent = `/ ${questions.length}`;
+
+  const percentage = (correct / questions.length) * 100;
+  let message, description;
+
+  if (percentage >= 80) {
+    message = 'Excellent!';
+    description = 'You have a strong understanding of structured products.';
+  } else if (percentage >= 60) {
+    message = 'Good Job!';
+    description = 'You have solid knowledge, but there\'s room to improve.';
+  } else {
+    message = 'Keep Learning!';
+    description = 'Review Products 101 and the Options & Bonds pages to strengthen your understanding.';
+  }
+
+  document.getElementById('resultsMessage').textContent = message;
+  document.getElementById('resultsDescription').textContent = description;
+
+  // Render breakdown
+  const breakdownHtml = questions.map((q, i) => {
+    const isCorrect = answers[i] === q.correct;
+    return `
+      <div class="result-item${isCorrect ? '' : ' wrong'}">
+        <span class="result-icon">${isCorrect ? '✓' : '✗'}</span>
+        <div>
+          <div class="result-question">${q.question}</div>
+          <div class="result-answer">Your answer: ${q.choices[answers[i]]} ${isCorrect ? '' : `(Correct: ${q.choices[q.correct]})`}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const breakdown = document.getElementById('resultsBreakdown');
+  breakdown.innerHTML = breakdownHtml;
+  renderInlineMath(breakdown);
+  if (window.SP) SP.onQuizComplete(correct, questions.length, state.quiz.mode);
+}
+
+function resetQuiz() {
+  state.quiz = {
+    active: false,
+    questions: [],
+    currentIndex: 0,
+    answers: [],
+    mode: null
+  };
+
+  document.getElementById('quizStart').classList.remove('hidden');
+  document.getElementById('quizActive').classList.add('hidden');
+  document.getElementById('quizResults').classList.add('hidden');
+}
+
+// Render LaTeX written between \\( \\) (KaTeX auto-render, loaded in index.html)
+function renderInlineMath(el) {
+  if (el && typeof renderMathInElement !== 'undefined') {
+    renderMathInElement(el, {
+      delimiters: [{ left: '\\(', right: '\\)', display: false }],
+      throwOnError: false
     });
+  }
+}
 
-    card.addEventListener('mouseleave', function() {
-        newsCards.forEach(c => {
-            c.style.opacity = '1';
-            c.style.transform = 'scale(1)';
-        });
+function shuffleArray(array) {
+  const shuffled = [...array];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+// ============================================
+// GLOSSARY
+// ============================================
+
+function renderGlossary() {
+  const container = document.getElementById('glossaryList');
+  if (!container) return;
+
+  const renderItems = (items) => {
+    container.innerHTML = items.map(item => `
+      <div class="glossary-item">
+        <div class="glossary-term">${item.term}</div>
+        <p class="glossary-definition">${item.definition}
+          ${item.link ? `<a class="glossary-link" href="#instrument-${item.link}">See details →</a>` : ''}</p>
+      </div>
+    `).join('');
+  };
+
+  GLOSSARY.sort((a, b) => a.term.localeCompare(b.term));
+  renderItems(GLOSSARY);
+
+  // Search functionality
+  const searchInput = document.getElementById('glossarySearch');
+  searchInput?.addEventListener('input', (e) => {
+    const search = e.target.value.toLowerCase();
+    const filtered = GLOSSARY.filter(item =>
+      item.term.toLowerCase().includes(search) ||
+      item.definition.toLowerCase().includes(search)
+    );
+    renderItems(filtered);
+  });
+}
+
+// ============================================
+// UTILITIES
+// ============================================
+
+function shareProduct(productId) {
+  const url = `${window.location.origin}${window.location.pathname}#product-${productId}`;
+
+  if (navigator.share) {
+    navigator.share({
+      title: 'Structured Product',
+      url: url
     });
-});
-
-// ===========================
-// PAGE LOAD ANIMATION
-// ===========================
-
-window.addEventListener('load', () => {
-    document.body.style.opacity = '0';
-    document.body.style.transition = 'opacity 0.5s ease';
-
-    setTimeout(() => {
-        document.body.style.opacity = '1';
-    }, 100);
-});
-
-// ===========================
-// CONSOLE MESSAGE
-// ===========================
-
-console.log('%c⚽ LIONS DE L\'ATLAS ⚽', 'color: #C1272D; font-size: 24px; font-weight: bold; text-shadow: 2px 2px 4px #006233;');
-console.log('%cDév Dima Maghrib! 🇲🇦', 'color: #006233; font-size: 16px; font-weight: bold;');
-console.log('%cSite créé avec passion pour les supporters marocains', 'color: #666; font-size: 12px;');
+  } else {
+    navigator.clipboard.writeText(url).then(() => {
+      alert('Link copied to clipboard!');
+    });
+  }
+}

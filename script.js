@@ -685,8 +685,8 @@ const PAYOFF_BUILDING_BLOCKS = {
     ids: ['corporate-bond', 'frn', 'zero-coupon-bond']
   },
   'reverse-convertible': {
-    formula: String.raw`\text{Bond} + \text{Coupon} - P_{\text{DI}}(K = 100\%,\ B = 60\%)`,
-    ids: ['zero-coupon-bond', 'short-put', 'down-and-in-put']
+    formula: String.raw`\text{Bond} + \text{Coupon} - P(K = 100\%)`,
+    ids: ['zero-coupon-bond', 'short-put', 'put']
   }
 };
 

@@ -198,10 +198,11 @@ function getPayoffConfig(product) {
       };
 
     case 'reverse-convertible':
+      // Short vanilla put at 100%: below the strike the investor takes the fall
       return {
         type: 'reverse_convertible',
         coupon: coupon,
-        barrier: barrier
+        strike: 100
       };
 
     case 'credit-linked':
@@ -522,11 +523,11 @@ function payoffCapitalProtected(underlying, config) {
 }
 
 // Credit Linked Note
-// Coupon always paid; capital follows the underlying below the barrier (European observation)
+// Coupon always paid; capital follows the underlying below the strike (short put)
 function payoffReverseConvertible(underlying, config) {
-  const { coupon, barrier } = config;
+  const { coupon, strike } = config;
   const finalLevel = 100 + underlying;
-  return finalLevel >= barrier ? coupon : coupon + underlying;
+  return coupon - Math.max(strike - finalLevel, 0);
 }
 
 function payoffCLN(underlying, config) {

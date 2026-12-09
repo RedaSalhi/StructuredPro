@@ -1395,7 +1395,7 @@ const QUIZ_QUESTIONS = [
     choices: ["0.48%", "1.2%", "2%", "3%"],
     correct: 2,
     explanation: "Credit triangle: \\(\\lambda \\approx \\frac{s}{1-R} = \\frac{1.2\\%}{0.6} = 2\\%\\) per year.",
-    link: "credit-linked-note"
+    link: "cln"
   },
   {
     id: 96,

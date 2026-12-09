@@ -7,7 +7,7 @@ A premium, client-ready onboarding and marketing website for Structured Products
 ### Pages
 - **Home**: Overview of structured products with featured products and asset class navigation
 - **Products 101**: Educational content covering basics, building blocks, key terms, path dependency, and common misconceptions
-- **Options & Bonds**: Library of 45 vanilla options, strategies, exotic options and bonds, each with interactive payoff plots, pricing (Black-Scholes, Monte Carlo, bond analytics) and LaTeX formulas
+- **Options & Bonds**: Library of 44 vanilla options, strategies, exotic options and bonds, each with interactive payoff plots, pricing (Black-Scholes, Monte Carlo, bond analytics) and LaTeX formulas
 - **Products Library**: Full catalog with search, filters, and sorting (20 products across EQD, Rates, Credit)
 - **Product Detail**: Comprehensive product pages with payoff charts, scenarios, risks, FAQs, and downloads
 - **Compare**: Side-by-side comparison of up to 4 products
@@ -50,9 +50,9 @@ python -m http.server 8000
 ├── about.js                # About me page: project charts, filters
 ├── assets/                 # favicon.svg and img/ (Wikimedia Commons images)
 ├── data/
-│   ├── products.js         # 19 structured products data model
+│   ├── products.js         # 20 structured products data model
 │   ├── about-data.js       # Chart data of my projects (copied from site-reda/data.js)
-│   ├── instruments.js      # 45 options, strategies, exotics and bonds
+│   ├── instruments.js      # 44 options, strategies, exotics and bonds
 │   └── quiz.js             # 98 quiz questions
 └── README.md               # This file
 ```

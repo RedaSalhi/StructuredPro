@@ -197,6 +197,13 @@ function getPayoffConfig(product) {
         participation: 1
       };
 
+    case 'reverse-convertible':
+      return {
+        type: 'reverse_convertible',
+        coupon: coupon,
+        barrier: barrier
+      };
+
     case 'credit-linked':
       return {
         type: 'cln',
@@ -336,6 +343,8 @@ function calculatePayoff(underlying, config) {
       return payoffCapitalProtected(underlying, config);
     case 'cln':
       return payoffCLN(underlying, config);
+    case 'reverse_convertible':
+      return payoffReverseConvertible(underlying, config);
     case 'rates':
       return payoffRates(underlying, config);
     default:
@@ -513,6 +522,13 @@ function payoffCapitalProtected(underlying, config) {
 }
 
 // Credit Linked Note
+// Coupon always paid; capital follows the underlying below the barrier (European observation)
+function payoffReverseConvertible(underlying, config) {
+  const { coupon, barrier } = config;
+  const finalLevel = 100 + underlying;
+  return finalLevel >= barrier ? coupon : coupon + underlying;
+}
+
 function payoffCLN(underlying, config) {
   const { coupon, recovery, leveraged } = config;
 

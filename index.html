@@ -579,7 +579,7 @@
               <h3>Reverse Convertible</h3>
               <div class="formula-tex" data-tex="\text{Note} = \text{Bond} + \text{Coupon} - P(K)"></div>
               <p>The investor sells a put: its premium pays the high coupon, and the investor takes the loss if the underlying ends below the strike.</p>
-              <div class="block-links"><a href="#instrument-short-put">Short Put</a><a href="#instrument-covered-call">Covered Call (same profile)</a></div>
+              <div class="block-links"><a href="#product-reverse-convertible">Reverse Convertible (product)</a><a href="#instrument-short-put">Short Put</a><a href="#instrument-down-and-in-put">Down-and-In Put (barrier version)</a><a href="#instrument-covered-call">Covered Call (same profile)</a></div>
             </div>
 
             <div class="decomp-card">
@@ -600,7 +600,7 @@
               <h3>Credit-Linked Note</h3>
               <div class="formula-tex" data-tex="\text{CLN} = \text{Funded note} + \text{Sold CDS}, \qquad \text{spread} \approx \lambda\,(1 - R)"></div>
               <p>The extra coupon is the CDS premium for taking the default risk of a reference entity, on top of the issuer's own credit risk.</p>
-              <div class="block-links"><a href="#instrument-credit-linked-note">Credit-Linked Note</a><a href="#instrument-corporate-bond">Corporate Bond</a></div>
+              <div class="block-links"><a href="#product-cln">CLN (product)</a><a href="#product-leveraged-cln">Leveraged CLN</a><a href="#instrument-corporate-bond">Corporate Bond</a></div>
             </div>
 
             <div class="decomp-card">
@@ -823,7 +823,7 @@
     <!-- OPTIONS & BONDS LIBRARY PAGE -->
     <section class="page" id="page-options-bonds">
       <div class="page-header">
-        <span class="eyebrow"><i data-lucide="blocks"></i> 45 interactive fiches</span>
+        <span class="eyebrow"><i data-lucide="blocks"></i> <span data-stat="instruments">44</span> interactive fiches</span>
         <h1>Options <span class="gradient-text">&amp;</span> Bonds</h1>
         <p>The building blocks of every structured product: vanilla and exotic options, strategies, and the full range of bonds</p>
       </div>
@@ -904,7 +904,7 @@
     <!-- PRODUCTS LIBRARY PAGE -->
     <section class="page" id="page-products">
       <div class="page-header">
-        <span class="eyebrow"><i data-lucide="library"></i> 19 structures</span>
+        <span class="eyebrow"><i data-lucide="library"></i> <span data-stat="products">20</span> structures</span>
         <h1>Products <span class="gradient-text">Library</span></h1>
         <p>Autocalls, reverse convertibles, bonus certificates, CLNs, rates notes. Each with a payoff chart, scenarios and its building blocks.</p>
       </div>
@@ -936,6 +936,7 @@
             <option value="tarn">TARN</option>
             <option value="callable">Callable</option>
             <option value="rates-exotic">Rates Exotic</option>
+            <option value="reverse-convertible">Reverse Convertible</option>
             <option value="credit-linked">Credit Linked</option>
           </select>
           <select id="sortBy" class="filter-select">
@@ -1146,9 +1147,9 @@
               <h4>Building Blocks</h4>
               <ul>
                 <li><strong>Capital protected:</strong> <a href="#instrument-zero-coupon-bond">zero-coupon</a> + <a href="#instrument-call">call</a></li>
-                <li><strong>Reverse convertible:</strong> bond + coupon − <a href="#instrument-short-put">put</a></li>
+                <li><strong><a href="#product-reverse-convertible">Reverse convertible</a>:</strong> bond + coupon − <a href="#instrument-short-put">put</a></li>
                 <li><strong>Autocall:</strong> bond + <a href="#instrument-digital-call">digitals</a> − <a href="#instrument-down-and-in-put">down-and-in put</a></li>
-                <li><strong>CLN:</strong> note + sold CDS (<a href="#instrument-credit-linked-note">details</a>)</li>
+                <li><strong>CLN:</strong> note + sold CDS (<a href="#product-cln">details</a>)</li>
               </ul>
             </div>
             <div class="quick-ref-card">
@@ -1297,7 +1298,7 @@
               <div><dt><i data-lucide="target"></i> Looking for</dt><dd>Structuring, from April 2027 (Paris or London)</dd></div>
               <div><dt><i data-lucide="building-2"></i> Desks</dt><dd>Cross-Asset Structuring, Global Repack &amp; SPV</dd></div>
               <div><dt><i data-lucide="blocks"></i> Products</dt><dd>
-                <a href="#product-phoenix_autocall">Autocalls</a>, reverse convertibles, <a href="#instrument-range-accrual">range accruals</a>, <a href="#product-tarn-slope">TARNs</a>, <a href="#product-cln">CLNs</a>, bond repacks, twin wins, <a href="#instrument-worst-of-put">worst-ofs</a></dd></div>
+                <a href="#product-phoenix_autocall">Autocalls</a>, <a href="#product-reverse-convertible">reverse convertibles</a>, <a href="#instrument-range-accrual">range accruals</a>, <a href="#product-tarn-slope">TARNs</a>, <a href="#product-cln">CLNs</a>, bond repacks, twin wins, <a href="#instrument-worst-of-put">worst-ofs</a></dd></div>
               <div><dt><i data-lucide="code-xml"></i> Tools</dt><dd>Python (NumPy, Pandas, SciPy, scikit-learn, XGBoost, PyTorch), VBA, SQL, Git, LaTeX, Bloomberg, Refinitiv</dd></div>
               <div><dt><i data-lucide="languages"></i> Languages</dt><dd>French and English (bilingual), Arabic (native), Italian (beginner)</dd></div>
             </dl>
@@ -1313,7 +1314,7 @@
           <article class="xp-card reveal">
             <div class="xp-img"><img src="assets/img/about/defense.jpg" alt="La Défense business district" loading="lazy"></div>
             <div class="xp-body">
-              <div class="xp-meta"><span class="xp-date">Feb – Jul 2026</span><span><i data-lucide="map-pin"></i> Paris</span></div>
+              <div class="xp-meta"><span class="xp-date">Feb – Jul 2026</span></div>
               <h3>Global Repack &amp; SPV Structuring</h3>
               <div class="xp-org">Société Générale CIB</div>
               <ul class="styled-list">
@@ -1323,13 +1324,13 @@
                 <li>Built a Python pipeline for the weekly report of notional issued by the desk, sent to management.</li>
                 <li>Prototyped an AI agent that answers Sales questions on repack products, cutting the desk's response time.</li>
               </ul>
-              <div class="xp-tags"><a href="#instrument-credit-linked-note">CLN</a><a href="#instrument-callable-bond">Callable notes</a><a href="#instrument-puttable-bond">Puttable notes</a><a href="#instrument-frn">FRN collateral</a></div>
+              <div class="xp-tags"><a href="#product-cln">CLN</a><a href="#instrument-callable-bond">Callable notes</a><a href="#instrument-puttable-bond">Puttable notes</a><a href="#instrument-frn">FRN collateral</a></div>
             </div>
           </article>
           <article class="xp-card reveal">
             <div class="xp-img"><img src="assets/img/about/vendome.jpg" alt="Place Vendôme in Paris" loading="lazy"></div>
             <div class="xp-body">
-              <div class="xp-meta"><span class="xp-date">Aug 2025 – Jan 2026</span><span><i data-lucide="map-pin"></i> Paris</span></div>
+              <div class="xp-meta"><span class="xp-date">Aug 2025 – Jan 2026</span></div>
               <h3>Cross-Asset Structuring</h3>
               <div class="xp-org">Société Générale CIB</div>
               <ul class="styled-list">
@@ -1338,13 +1339,13 @@
                 <li>Automated most of the desk's operational tasks in Python, cutting processing time by about 90%.</li>
                 <li>Built an internal product-brochure website run by an AI agent, used by Marketing, Sales and new joiners.</li>
               </ul>
-              <div class="xp-tags"><a href="#product-phoenix_autocall">Autocalls</a><a href="#product-orion">Orion</a><a href="#product-tarn-slope">TARN</a><a href="#product-daily-accrual">Range accruals</a></div>
+              <div class="xp-tags"><a href="#product-phoenix_autocall">Autocalls</a><a href="#product-orion">Orion</a><a href="#product-reverse-convertible">Reverse convertibles</a><a href="#product-tarn-slope">TARN</a><a href="#product-daily-accrual">Range accruals</a><a href="#product-cln">CLN</a></div>
             </div>
           </article>
           <article class="xp-card reveal">
             <div class="xp-img"><img src="assets/img/about/belfast.jpg" alt="Lanyon Building, Queen's University Belfast" loading="lazy"></div>
             <div class="xp-body">
-              <div class="xp-meta"><span class="xp-date">Aug 2025 – Nov 2026</span><span><i data-lucide="map-pin"></i> Belfast, United Kingdom</span></div>
+              <div class="xp-meta"><span class="xp-date">Aug 2025 – Nov 2026</span></div>
               <h3>Quantitative Research Assistant</h3>
               <div class="xp-org">Queen's University Belfast</div>
               <ul class="styled-list">
@@ -1519,7 +1520,7 @@
                 <span class="project-kicker">Credit · Python</span>
                 <h4>Credit-Adjusted Bond Repack Pricer</h4>
                 <p>Bootstraps hazard rates from CDS spreads, prices a bond plus asset swap with survival and recovery, solves the fair repack coupon, and reports CS01, recovery, DV01 and maturity sensitivities.</p>
-                <div class="xp-tags"><a href="#instrument-credit-linked-note">Credit triangle</a><span>Asset swaps</span></div>
+                <div class="xp-tags"><a href="#product-cln">CLN</a><span>Asset swaps</span></div>
               </div>
             </article>
             <article class="project-mini reveal" data-cat="finance">

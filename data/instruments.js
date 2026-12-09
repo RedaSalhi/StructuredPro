@@ -1205,31 +1205,6 @@ const INSTRUMENTS = [
     chart: { kind: 'bond', type: 'stepup', coupon: 2, maturity: 8, freq: 1, yield: 3.5, steps: [2, 2, 3, 3, 4, 4, 5, 5] }
   },
   {
-    id: 'credit-linked-note',
-    name: 'Credit-Linked Note (CLN)',
-    family: 'bond',
-    tag: 'Credit derivative',
-    short_pitch: 'A note that pays an enhanced coupon unless a reference entity suffers a credit event.',
-    complexity: 3,
-    view: 'Earn a credit spread on a chosen name',
-    key_terms: { reference: 'Single company or index', coupon: 'Rate + CDS spread', credit_event: 'Bankruptcy, failure to pay, restructuring', recovery: '≈ 40%' },
-    formulas: [
-      { label: 'Decomposition', tex: String.raw`\text{CLN} = \text{Funded note} + \text{Sold CDS protection}` },
-      { label: 'Survival probability', tex: String.raw`Q(t) = e^{-\lambda t}, \qquad \lambda \approx \frac{s_{\text{CDS}}}{1 - R}` },
-      { label: 'Value', tex: String.raw`V = \sum_k c\,Q(t_k)\,DF_k + 100\,Q(T)\,DF_T + 100\,R\sum_k \left[Q(t_{k-1}) - Q(t_k)\right] DF_k` }
-    ],
-    mechanics: ['Investor pays 100 to the issuer.', 'Receives a coupon including the CDS spread of the reference entity.', 'If no credit event: par at maturity.', 'If a credit event: coupons stop and the investor receives the recovery value.'],
-    scenarios: {
-      bull: { underlying: 'No credit event', return: 'Full coupons + 100', description: 'Enhanced yield.' },
-      base: { underlying: 'Spread widens', return: 'Mark-to-market loss', description: 'Recovered if no default.' },
-      bear: { underlying: 'Credit event year 3', return: '≈ 40 + coupons received', description: 'Loss of 60% of capital.' }
-    },
-    sp_usage: 'See CLN products in the library: double credit exposure (reference entity + issuer).',
-    risks: ['Reference entity default', 'Issuer default', 'Liquidity'],
-    faq: [{ q: 'Why two credit risks?', a: 'You lose if the reference entity defaults, and also if the issuing bank defaults.' }],
-    chart: { kind: 'bond', type: 'cln', coupon: 5, maturity: 5, freq: 1, yield: 3, hazard: 2, recovery: 40 }
-  },
-  {
     id: 'green-bond',
     name: 'Green / Sustainability Bond',
     family: 'bond',

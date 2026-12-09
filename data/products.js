@@ -1227,6 +1227,45 @@ const PRODUCTS = [
     sales_talking_points: ["Contrarian rate play", "Benefits from easing cycles", "Good for rate cut expectations"]
   },
   {
+    id: "reverse-convertible",
+    name: "Reverse Convertible",
+    asset_class: "EQD",
+    short_pitch: "A high guaranteed coupon in exchange for taking the downside of a stock below a barrier at maturity.",
+    suitable_for: ["Yield seekers", "Neutral to moderately bullish investors", "Investors who would accept owning the stock at a discount"],
+    complexity: 2,
+    capital_protected: false,
+    coupon_type: "fixed (guaranteed)",
+    payoff_family: "reverse-convertible",
+    key_terms: {
+      maturity: "1 year",
+      coupon: "10% p.a., paid whatever happens",
+      strike: "100% of initial level",
+      barrier: "60% (barrier version, observed at maturity)",
+      underlying: "Single stock, index or worst-of basket",
+      settlement: "Cash, or delivery of shares at the strike"
+    },
+    payoff_mechanics: [
+      "The investor receives the coupon in all scenarios",
+      "At maturity, if the underlying is at or above the barrier: 100% of capital is repaid",
+      "If the underlying is below the barrier: the investor receives the underlying's performance (or the equivalent number of shares)",
+      "The classic version has no barrier: any fall below the strike is passed on to the investor"
+    ],
+    scenarios: {
+      bull: { underlying: "+15%", return: "+10%", description: "Coupon plus capital back: the upside of the stock is given up" },
+      base: { underlying: "-25%", return: "+10%", description: "Above the 60% barrier: capital back plus the coupon" },
+      bear: { underlying: "-50%", return: "-40%", description: "Below the barrier: -50% on the capital, partly offset by the 10% coupon" }
+    },
+    risks: ["Full downside below the barrier", "Upside capped at the coupon", "Issuer credit risk", "Physical delivery of falling shares", "Worst-of versions depend on correlation"],
+    faq: [
+      { q: "Why is the coupon so high?", a: "The investor sells a put on the underlying. Its premium, plus the bond interest, pays the coupon. Higher volatility means a higher coupon." },
+      { q: "What is the difference with a barrier reverse convertible?", a: "The classic version loses as soon as the stock ends below the strike. The barrier version only loses if the stock ends below the barrier, in exchange for a lower coupon." },
+      { q: "Can I receive shares instead of cash?", a: "Yes, with physical settlement you receive the shares at the strike price. You keep them, with their potential to recover, but also their risk." }
+    ],
+    client_explanation: "You receive a fixed coupon, for example 10% a year, whatever the market does. In return, if the stock falls a lot (below 60% of its starting level at maturity), you take that fall on your capital. You do not benefit if the stock rises.",
+    sales_explanation: "Reverse convertible = bond + coupon - put. Barrier version: short down-and-in put (European barrier). Investor is short volatility and long the stock below the barrier. Greeks: short vega, positive delta, short gamma near the barrier at maturity.",
+    sales_talking_points: ["Guaranteed coupon, paid in all scenarios", "40% buffer before any capital loss", "Higher coupons when volatility is high", "Simple, one-year building block of autocalls"]
+  },
+  {
     id: "cln",
     name: "CLN (Credit Linked Note)",
     asset_class: "Credit",

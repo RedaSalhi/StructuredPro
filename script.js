@@ -682,7 +682,11 @@ const PAYOFF_BUILDING_BLOCKS = {
   },
   'credit-linked': {
     formula: String.raw`\text{Funded note} + \text{Sold CDS},\quad s \approx \lambda(1 - R)`,
-    ids: ['credit-linked-note', 'corporate-bond', 'frn']
+    ids: ['corporate-bond', 'frn', 'zero-coupon-bond']
+  },
+  'reverse-convertible': {
+    formula: String.raw`\text{Bond} + \text{Coupon} - P_{\text{DI}}(K = 100\%,\ B = 60\%)`,
+    ids: ['zero-coupon-bond', 'short-put', 'down-and-in-put']
   }
 };
 
@@ -810,14 +814,19 @@ function renderQuizQuestion() {
     return `<button class="${classes}" data-index="${i}" data-letter="${'ABCDEF'[i]}" ${isAnswered ? 'disabled' : ''}>${choice}</button>`;
   }).join('');
 
-  const related = question.link && typeof INSTRUMENTS !== 'undefined'
-    ? INSTRUMENTS.find(i => i.id === question.link)
-    : null;
+  // A question can link to an option/bond fiche or to a structured product
+  let related = null;
+  if (question.link) {
+    const inst = typeof INSTRUMENTS !== 'undefined' ? INSTRUMENTS.find(i => i.id === question.link) : null;
+    const prod = PRODUCTS.find(p => p.id === question.link);
+    if (inst) related = { name: inst.name, href: `#instrument-${inst.id}` };
+    else if (prod) related = { name: prod.name, href: `#product-${prod.id}` };
+  }
   const explanationHtml = isAnswered ? `
     <div class="quiz-explanation">
       <h4>${selectedAnswer === question.correct ? '<i data-lucide="circle-check"></i> Correct!' : '<i data-lucide="circle-x"></i> Not quite'}${state.quiz.xp && state.quiz.xp[currentIndex] ? `<span class="xp-gain">+${state.quiz.xp[currentIndex]} XP</span>` : ''}</h4>
       <p>${question.explanation}</p>
-      ${related ? `<a class="quiz-learn-more" href="#instrument-${related.id}">Learn more: ${related.name} →</a>` : ''}
+      ${related ? `<a class="quiz-learn-more" href="${related.href}">Learn more: ${related.name} →</a>` : ''}
     </div>
   ` : '';
 

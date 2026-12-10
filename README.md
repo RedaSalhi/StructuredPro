@@ -50,7 +50,7 @@ python -m http.server 8000
 ├── experience.js           # Icons, animations, XP/badges, quick checks, games, flashcards
 ├── interview.js            # Interview Prep: question browser, tracking, mock interview
 ├── about.js                # About me page: project charts, filters
-├── assets/                 # favicon.svg and img/ (Wikimedia Commons images)
+├── assets/                 # favicon.svg and img/ (Wikimedia Commons images, logos/, interview/, about/)
 ├── data/
 │   ├── products.js         # 20 structured products data model
 │   ├── about-data.js       # Chart data of my projects (copied from site-reda/data.js)

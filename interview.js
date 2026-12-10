@@ -320,6 +320,14 @@
       if (e.detail && e.detail.page !== 'interview' && mock.timer) quitMock();
     });
 
+    // Round cards jump to a topic in the browser
+    document.querySelectorAll('[data-iv-topic]').forEach(btn => btn.addEventListener('click', () => {
+      filters.topic = btn.dataset.ivTopic;
+      renderTopics();
+      renderList();
+      document.getElementById('ivBrowse').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+
     updateHud();
     renderTopics();
     renderList();

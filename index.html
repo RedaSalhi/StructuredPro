@@ -116,13 +116,13 @@
       <div class="hero hero-network">
         <div class="hero-inner">
           <div class="hero-content">
-            <h1 class="hero-title">Every structured product is a line. Its bond and options are the stations.</h1>
-            <p class="hero-subtitle">Ride the Reverse Convertible: a zero-coupon bond, a coupon, a short put at 100%. Stop at any station to open its fiche, price it and see its payoff. Lines that share a station share a risk.</p>
+            <h1 class="hero-title">Learn structured products the way a desk builds them.</h1>
+            <p class="hero-subtitle">Every product on the map is a line, and its bond and options are the stations. Price each one, take a 16-module desk course with live labs, then rehearse the interview. Free, in your browser, no sign-up.</p>
             <div class="hero-actions">
-              <button type="button" class="btn btn-primary" onclick="showProductDetail('reverse-convertible')">Ride the first line <i data-lucide="arrow-right"></i></button>
-              <button class="btn btn-secondary" onclick="navigateTo('learn')">Start with the basics</button>
+              <button type="button" class="btn btn-primary" onclick="navigateTo('course')">Start the Desk Course <i data-lucide="arrow-right"></i></button>
+              <button type="button" class="btn btn-secondary" onclick="showProductDetail('reverse-convertible')">Ride the first line</button>
             </div>
-            <p class="hero-zone"><b data-stat="products">20</b>&nbsp;products<span class="zone-sep"></span><b data-stat="instruments">44</b>&nbsp;components<span class="zone-sep"></span><b data-stat="quiz">98</b>&nbsp;questions</p>
+            <p class="hero-zone"><b data-stat="products">20</b>&nbsp;products<span class="zone-sep"></span><b data-stat="instruments">44</b>&nbsp;components<span class="zone-sep"></span><b data-stat="lessons">77</b>&nbsp;lessons<span class="zone-sep"></span><b data-stat="labs">35</b>&nbsp;labs<span class="zone-sep"></span><b data-stat="interview">60</b>&nbsp;interview questions</p>
             <ul class="network-legend" id="networkLegend" aria-label="Line colours by asset class"></ul>
             <p class="network-key"><span class="key-dot key-seen"></span>opened <span class="key-dot"></span>not yet <span class="key-dot key-int"></span>interchange <svg class="key-flag" viewBox="0 0 18 22" aria-hidden="true"><line x1="2" y1="1" x2="2" y2="21"/><path d="M2 1 H16 L12 6 L16 11 H2 Z"/></svg>last stop</p>
           </div>
@@ -131,26 +131,111 @@
         </div>
       </div>
 
-      <div class="home-section">
-        <h2 class="section-title">What are Structured Products?</h2>
-        <p class="section-intro">A structured product is a bond and one or more options sold together as a single note. The combination produces a payoff you can't get from either part alone.</p>
-        <div class="intro-cards">
-          <div class="intro-card reveal">
-            <div class="intro-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
-            <h3>Customized Solutions</h3>
-            <p>Pre-packaged investments combining traditional assets with derivatives to create specific payoff profiles tailored to a market view and risk tolerance.</p>
-          </div>
-          <div class="intro-card reveal">
-            <div class="intro-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg></div>
-            <h3>Defined Outcomes</h3>
-            <p>Clear payoff rules at maturity based on the underlying, with features like capital protection, enhanced yield or leveraged participation.</p>
-          </div>
-          <div class="intro-card reveal">
-            <div class="intro-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 006 0L5 7z"/><path d="M19 7l-3 7a3 3 0 006 0l-3-7z"/></svg></div>
-            <h3>Risk-Return Trade-offs</h3>
-            <p>Exchange one exposure for another: give up some upside for downside protection, or accept more risk for a higher coupon.</p>
-          </div>
+      <div class="home-section showcase" id="showcase">
+        <h2 class="section-title">The whole desk, on one site</h2>
+        <p class="section-intro">Each part of StructuredPro is live below. Drag, click and answer: this is exactly what you get inside.</p>
+        <div class="bento">
+          <article class="bento-tile bento-course" style="--c:#7a3ea0">
+            <div class="bento-top">
+              <span class="line-pill">Desk Course</span>
+              <span class="bento-stats"><b data-stat="modules">16</b> modules · <b data-stat="lessons">77</b> lessons · <b data-stat="labs">35</b> labs · <b data-stat="figures">42</b> figures</span>
+            </div>
+            <h3>A market-finance course written for interviews</h3>
+            <p>From put-call parity to Longstaff-Schwartz, Dupire local vol, Hull-White and CMS replication. Every derivation is there, and most stops come with a model you can play with, like this autocall:</p>
+            <div class="bento-demo" style="--c:#c98a00"><figure class="fig" data-fig="autocall-life"></figure></div>
+            <div class="bento-lines" id="bentoLines" aria-label="The six lines of the course"></div>
+            <div class="bento-cta"><a class="btn btn-primary" href="#course">Open the course map <i data-lucide="arrow-right"></i></a></div>
+          </article>
+
+          <article class="bento-tile bento-products" style="--c:#e8730f">
+            <div class="bento-top">
+              <span class="line-pill">Products Library</span>
+              <span class="bento-stats"><b data-stat="products">20</b> products</span>
+            </div>
+            <h3>Every product, taken apart</h3>
+            <div class="bento-mini" id="bentoPayoff" aria-hidden="true"></div>
+            <p>Reverse convertibles, autocalls, TARNs, credit-linked notes. Each page has the payoff, scenarios, risks and the bond and options it is made of.</p>
+            <div class="bento-cta"><a class="bento-link" href="#products">Browse the library <i data-lucide="arrow-right"></i></a></div>
+          </article>
+
+          <article class="bento-tile bento-pricer" style="--c:#1c5fae">
+            <div class="bento-top">
+              <span class="line-pill">Options &amp; Bonds</span>
+              <span class="bento-stats"><b data-stat="instruments">44</b> components</span>
+            </div>
+            <h3>Price any building block</h3>
+            <div class="bento-pricer-ui" id="bentoPricer"></div>
+            <p>Calls to callables: Black-Scholes prices and Greeks, Monte Carlo paths for exotics, cash flows and duration for bonds.</p>
+            <div class="bento-cta"><a class="bento-link" href="#options-bonds">Open the pricers <i data-lucide="arrow-right"></i></a></div>
+          </article>
+
+          <article class="bento-tile bento-interview" style="--c:#c91f28">
+            <div class="bento-top">
+              <span class="line-pill">Interview Prep</span>
+              <span class="bento-stats"><b data-stat="interview">60</b> questions · timed mock interview</span>
+            </div>
+            <h3>Questions candidates actually get asked</h3>
+            <div class="bento-qa" id="bentoQA" aria-live="polite"></div>
+            <div class="bento-topics" id="bentoTopics"></div>
+            <div class="bento-cta">
+              <button type="button" class="btn btn-primary btn-sm" data-home-action="mock"><i data-lucide="timer"></i> Start a mock interview</button>
+              <a class="bento-link" href="#interview">All questions <i data-lucide="arrow-right"></i></a>
+            </div>
+          </article>
+
+          <article class="bento-tile bento-quiz" style="--c:#00784a">
+            <div class="bento-top">
+              <span class="line-pill">Quiz &amp; games</span>
+              <span class="bento-stats"><b data-stat="quiz">98</b> questions</span>
+            </div>
+            <h3>Test yourself</h3>
+            <div class="bento-quizbox" id="bentoQuiz" aria-live="polite"></div>
+            <p class="bento-small">Plus Guess the Payoff, flashcards, streaks, XP and badges.</p>
+            <div class="bento-cta"><button type="button" class="bento-link" data-home-action="game">Play Guess the Payoff <i data-lucide="arrow-right"></i></button></div>
+          </article>
         </div>
+      </div>
+
+      <div class="home-section route-section">
+        <h2 class="section-title">Your route, from first principles to the interview</h2>
+        <p class="section-intro">A structured product is a bond and one or more options sold together as a single note. The route below takes you from that sentence to a desk interview.</p>
+        <ol class="route" aria-label="Suggested route through the site">
+          <li class="route-stop" style="--c:#c91f28">
+            <a href="#learn">
+              <span class="route-dot" aria-hidden="true"></span>
+              <span class="route-name">Products 101</span>
+              <span class="route-text">What the bond and the options each do, in short lessons with quick checks.</span>
+            </a>
+          </li>
+          <li class="route-stop" style="--c:#1c5fae">
+            <a href="#options-bonds">
+              <span class="route-dot" aria-hidden="true"></span>
+              <span class="route-name">Options &amp; Bonds</span>
+              <span class="route-text">Price each component and watch its payoff and Greeks move.</span>
+            </a>
+          </li>
+          <li class="route-stop" style="--c:#e8730f">
+            <a href="#products">
+              <span class="route-dot" aria-hidden="true"></span>
+              <span class="route-name">Products Library</span>
+              <span class="route-text">See how real notes combine them, and which risks they share.</span>
+            </a>
+          </li>
+          <li class="route-stop" style="--c:#7a3ea0">
+            <a href="#course">
+              <span class="route-dot" aria-hidden="true"></span>
+              <span class="route-name">Desk Course</span>
+              <span class="route-text">Go to desk level: models, hedging, rates, with drills and checkpoints.</span>
+            </a>
+          </li>
+          <li class="route-stop route-last" style="--c:#15181f">
+            <a href="#interview">
+              <span class="route-dot" aria-hidden="true"></span>
+              <span class="route-name">Interview Prep</span>
+              <span class="route-text">Rehearse out loud with a timed mock interview.</span>
+            </a>
+          </li>
+        </ol>
       </div>
 
       <div class="home-section" id="journey">
@@ -1790,6 +1875,7 @@
   <script src="course-labs.js"></script>
   <script src="course-figs.js"></script>
   <script src="course.js"></script>
+  <script src="home.js"></script>
 
   <div class="toast-container" id="toastContainer"></div>
   <canvas id="confettiCanvas"></canvas>

@@ -480,5 +480,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderTeasers);
   else renderTeasers();
 
-  window.CourseProgress = { totals, nextStop };
+  window.CourseProgress = { totals, nextStop, parts: PARTS };
 })();

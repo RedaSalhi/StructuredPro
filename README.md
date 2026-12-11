@@ -54,6 +54,7 @@ python -m http.server 8000
 ├── course.js               # Desk Course: course map, module view, drills, checkpoints, progress
 ├── course-labs.js          # Desk Course interactive labs (Chart.js, computed live)
 ├── course-figs.js          # Desk Course figures: inline SVG diagrams, some interactive
+├── home.js                 # Home page showcase: live course figure, payoff, pricer, interview and quiz tiles
 ├── metro.js                # Network map: products as metro lines, components as stations
 ├── about.js                # About me page: project charts, filters
 ├── assets/                 # favicon.svg and img/ (Wikimedia Commons images, logos/, interview/, about/)

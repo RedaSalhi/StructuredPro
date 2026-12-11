@@ -97,7 +97,12 @@ function renderSiteCounts() {
   const counts = {
     products: PRODUCTS.length,
     instruments: typeof INSTRUMENTS !== 'undefined' ? INSTRUMENTS.length : 0,
-    quiz: QUIZ_QUESTIONS.length
+    quiz: QUIZ_QUESTIONS.length,
+    interview: typeof INTERVIEW_QUESTIONS !== 'undefined' ? INTERVIEW_QUESTIONS.length : 0,
+    modules: typeof COURSE !== 'undefined' ? COURSE.length : 0,
+    lessons: typeof COURSE !== 'undefined' ? COURSE.reduce((n, m) => n + m.lessons.length, 0) : 0,
+    labs: window.CourseLabs ? CourseLabs.names().length : 0,
+    figures: window.CourseFigs ? CourseFigs.names().length : 0
   };
   document.querySelectorAll('[data-stat]').forEach(el => { el.textContent = counts[el.dataset.stat]; });
   document.querySelectorAll('[data-asset-count]').forEach(el => {

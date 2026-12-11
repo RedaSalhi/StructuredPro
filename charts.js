@@ -10,6 +10,11 @@ function initProductChart(product) {
   if (!section || !canvas) return;
 
   const payoffConfig = getPayoffConfig(product);
+  if (!payoffConfig && window.ProductSim && ProductSim.has(product.id)) {
+    // Path-dependent note: no single payoff curve; the simulation below draws it instead.
+    section.remove();
+    return;
+  }
   if (!payoffConfig) {
     section.innerHTML = `
       <h2>Payoff Plot</h2>

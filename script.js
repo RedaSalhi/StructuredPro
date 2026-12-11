@@ -512,6 +512,12 @@ function showProductDetail(productId) {
   container.innerHTML = renderProductDetail(product);
 
   initProductChart(product);
+  if (window.ProductSim) {
+    try { ProductSim.mount(container, product, window.Metro ? Metro.lineMeta(product.payoff_family).color : null); }
+    catch (e) { console.error(e); const el = document.getElementById('productSimSection'); if (el) el.remove(); }
+  } else {
+    const el = document.getElementById('productSimSection'); if (el) el.remove();
+  }
   if (typeof renderMath === 'function') renderMath(container);
 
   // Initialize FAQ accordions
@@ -653,6 +659,8 @@ function renderProductDetail(product) {
           Illustrative payoff at maturity based on the defined scenarios.
         </p>
       </div>
+
+      <div class="product-section psim" id="productSimSection"></div>
 
       ${window.Metro ? Metro.lineStrip(product) : renderBuildingBlocks(product)}
 

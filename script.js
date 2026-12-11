@@ -143,6 +143,12 @@ function initNavigation() {
 }
 
 function navigateTo(page) {
+  // Desk Course: map and module views are rendered by course.js
+  if ((page === 'course' || page.startsWith('course-')) && typeof window.showCourse === 'function') {
+    window.showCourse(page);
+    return;
+  }
+
   // Handle product detail
   if (page.startsWith('product-')) {
     const productId = page.replace('product-', '');
@@ -222,7 +228,8 @@ function initMobileMenu() {
     products: PRODUCTS.length,
     instruments: typeof INSTRUMENTS !== 'undefined' ? INSTRUMENTS.length : 0,
     quiz: QUIZ_QUESTIONS.length,
-    interview: typeof INTERVIEW_QUESTIONS !== 'undefined' ? INTERVIEW_QUESTIONS.length : 0
+    interview: typeof INTERVIEW_QUESTIONS !== 'undefined' ? INTERVIEW_QUESTIONS.length : 0,
+    course: typeof COURSE !== 'undefined' ? COURSE.length : ''
   };
   document.querySelectorAll('[data-side-count]').forEach(el => { el.textContent = counts[el.dataset.sideCount]; });
 
@@ -311,7 +318,8 @@ function renderSidebarSearch(query) {
   if (q.length < 2) { box.innerHTML = ''; return; }
   const items = [
     ...PRODUCTS.map(p => ({ name: p.name, hash: `product-${p.id}`, kind: 'Product', text: `${p.name} ${p.short_pitch || ''} ${p.asset_class}` })),
-    ...(typeof INSTRUMENTS !== 'undefined' ? INSTRUMENTS.map(i => ({ name: i.name, hash: `instrument-${i.id}`, kind: i.family === 'bond' ? 'Bond' : 'Option', text: `${i.name} ${i.tag || ''} ${i.short_pitch || ''}` })) : [])
+    ...(typeof INSTRUMENTS !== 'undefined' ? INSTRUMENTS.map(i => ({ name: i.name, hash: `instrument-${i.id}`, kind: i.family === 'bond' ? 'Bond' : 'Option', text: `${i.name} ${i.tag || ''} ${i.short_pitch || ''}` })) : []),
+    ...(typeof COURSE !== 'undefined' ? COURSE.map(m => ({ name: m.title, hash: `course-${m.id}`, kind: 'Course', text: `${m.title} ${m.summary} ${m.lessons.map(l => l.title).join(' ')}` })) : [])
   ].filter(it => it.text.toLowerCase().includes(q));
 
   const byName = items.filter(it => it.name.toLowerCase().includes(q));

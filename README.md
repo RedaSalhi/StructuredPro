@@ -12,6 +12,7 @@ A premium, client-ready onboarding and marketing website for Structured Products
 - **Product Detail**: Comprehensive product pages with payoff charts, scenarios, risks, FAQs, and downloads
 - **Compare**: Side-by-side comparison of up to 4 products
 - **Quiz**: Interactive learning with 98 questions across difficulty levels and topics, including options and bonds
+- **Desk Course**: a market-finance training for interviews, adapted and translated from a French equity and rates derivatives handbook. Six lines (markets and options, vanillas, exotics, volatility modelling, rates, quant toolkit), 16 modules, 77 lessons with full derivations, 35 interactive labs (Black-Scholes, CRR tree, delta hedging, Longstaff-Schwartz step by step, barriers, var swap replication, Breeden-Litzenberger, Dupire/Gatheral, uncertain vol, curve bootstrapping, Hull-White, CMS replication, finite differences), 42 explanatory figures in inline SVG (many interactive: EMTN flow stepper, autocall life simulator, finite-difference stencils, gamma convexity, vol target...), archival photos with credits, 75 interview drills and a checkpoint per module. Progress is saved locally
 - **Interview Prep**: 70 structuring interview questions (paraphrased from candidate reports on Glassdoor, QuantVault, Quantt and CISI) with model answers, filters by topic and level, "I knew it / Review later" tracking, and a timed 5-question mock interview
 - **Resources**: Glossary, downloadable PDFs, and quick reference guides
 - **Compliance**: Full risk disclosures and suitability information
@@ -50,6 +51,9 @@ python -m http.server 8000
 ├── fundamentals.js         # Options & Bonds library: pricing, plots, KaTeX
 ├── experience.js           # Icons, animations, XP/badges, quick checks, games, flashcards
 ├── interview.js            # Interview Prep: question browser, tracking, mock interview
+├── course.js               # Desk Course: course map, module view, drills, checkpoints, progress
+├── course-labs.js          # Desk Course interactive labs (Chart.js, computed live)
+├── course-figs.js          # Desk Course figures: inline SVG diagrams, some interactive
 ├── metro.js                # Network map: products as metro lines, components as stations
 ├── about.js                # About me page: project charts, filters
 ├── assets/                 # favicon.svg and img/ (Wikimedia Commons images, logos/, interview/, about/)
@@ -58,7 +62,8 @@ python -m http.server 8000
 │   ├── about-data.js       # Chart data of my projects (copied from site-reda/data.js)
 │   ├── instruments.js      # 44 options, strategies, exotics and bonds
 │   ├── quiz.js             # 98 quiz questions
-│   └── interview.js        # 70 interview questions, topics and sources
+│   ├── interview.js        # 70 interview questions, topics and sources
+│   └── course-p1..p6.js    # Desk Course content, one file per part
 └── README.md               # This file
 ```
 

@@ -4,7 +4,7 @@
 // ============================================
 
 (function () {
-  const C = { indigo: '#4f46e5', pink: '#ec4899', teal: '#0d9488', amber: '#f59e0b', slate: '#94a3b8', ink: '#334155' };
+  const C = { indigo: '#1c5fae', pink: '#c91f28', teal: '#00784a', amber: '#c98a00', slate: '#94a3b8', ink: '#334155' };
   const charts = {};
   let tvView = 'g';
   let drawn = false;
@@ -45,7 +45,7 @@
         type: 'line',
         data: { datasets: [
           line('Nasdaq-100', pts(x, D.tv.n), C.slate, 1.6),
-          line('Index 5.5% vol', pts(x, D.tv.i), C.indigo, 3, { fill: 'origin', backgroundColor: 'rgba(79,70,229,0.08)' })
+          line('Index 5.5% vol', pts(x, D.tv.i), C.indigo, 3, { fill: 'origin', backgroundColor: 'rgba(28,95,174,0.08)' })
         ] },
         options: base({
           scales: { x: timeX, y: { type: 'logarithmic', grid, ticks: { callback: v => [100, 200, 400].includes(v) ? '$' + v : '' } } },
@@ -57,7 +57,7 @@
       make('aboutTv', {
         type: 'line',
         data: { datasets: [
-          line('Equity exposure', pts(x, D.tvx.e), C.indigo, 1.8, { fill: 'origin', backgroundColor: 'rgba(79,70,229,0.12)' }),
+          line('Equity exposure', pts(x, D.tvx.e), C.indigo, 1.8, { fill: 'origin', backgroundColor: 'rgba(28,95,174,0.12)' }),
           line('Estimated vol', pts(x, D.tvx.v), C.amber, 2)
         ] },
         options: base({
@@ -76,7 +76,7 @@
       type: 'line',
       data: { datasets: [
         line('S&P 500 TR', pts(x, D.up.b), C.slate, 1.6),
-        line('Uptrend GTR', pts(x, D.up.i), C.pink, 2.8, { fill: 'origin', backgroundColor: 'rgba(236,72,153,0.07)' })
+        line('Uptrend GTR', pts(x, D.up.i), C.pink, 2.8, { fill: 'origin', backgroundColor: 'rgba(214,38,46,0.07)' })
       ] },
       options: base({
         scales: {

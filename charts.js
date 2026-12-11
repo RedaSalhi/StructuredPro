@@ -40,14 +40,14 @@ function initProductChart(product) {
 
   if (plotData.autocallCurves) {
     // Multiple curves for different autocall dates
-    const colors = ['#0d9488', '#f59e0b', '#ec4899', '#4f46e5'];
+    const colors = ['#00784a', '#c98a00', '#c91f28', '#1c5fae'];
     plotData.autocallCurves.forEach((curve, i) => {
       datasets.push({
         label: curve.label,
         data: curve.points,
         borderColor: colors[i % colors.length],
         backgroundColor: i === plotData.autocallCurves.length - 1
-          ? 'rgba(79, 70, 229, 0.1)'
+          ? 'rgba(28,95,174, 0.1)'
           : 'transparent',
         borderWidth: i === plotData.autocallCurves.length - 1 ? 3 : 2,
         pointRadius: 0,
@@ -61,8 +61,8 @@ function initProductChart(product) {
     datasets.push({
       label: 'Payoff at Maturity',
       data: plotData.points,
-      borderColor: '#4f46e5',
-      backgroundColor: 'rgba(79, 70, 229, 0.1)',
+      borderColor: '#1c5fae',
+      backgroundColor: 'rgba(28,95,174, 0.1)',
       borderWidth: 3,
       pointRadius: 0,
       fill: true,

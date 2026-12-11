@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T12:50:53+00:00",
+  "title": "Design System: StructuredPro",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "#15181f",
+        "tonalRamp": [
+          "#22242b",
+          "#353c4a",
+          "#48526a",
+          "#5d6a89",
+          "#7f8ca8",
+          "#aab2c5",
+          "#d2d6df",
+          "#f1f2f4"
+        ]
+      },
+      "signage-white": {
+        "role": "neutral",
+        "displayName": "Signage White",
+        "canonical": "#fbfbf8",
+        "tonalRamp": [
+          "#2d2d20",
+          "#4f4f31",
+          "#727241",
+          "#929253",
+          "#b1b177",
+          "#cbcba4",
+          "#e2e2d0",
+          "#f4f4f0"
+        ]
+      },
+      "panel-white": {
+        "role": "neutral",
+        "displayName": "Panel White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#949494",
+          "#b8b8b8",
+          "#d9d9d9",
+          "#f2f2f2"
+        ]
+      },
+      "platform-grey": {
+        "role": "neutral",
+        "displayName": "Platform Grey",
+        "canonical": "#f1f1eb",
+        "tonalRamp": [
+          "#2a2a22",
+          "#494936",
+          "#69694a",
+          "#87875e",
+          "#a7a781",
+          "#c4c4ab",
+          "#deded3",
+          "#f4f4f1"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#dcdcd4",
+        "tonalRamp": [
+          "#292924",
+          "#45453a",
+          "#626250",
+          "#7f7f67",
+          "#9f9f89",
+          "#bfbfb0",
+          "#dcdcd5",
+          "#f3f3f1"
+        ]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Text Secondary",
+        "canonical": "#353a45",
+        "tonalRamp": [
+          "#232529",
+          "#393d47",
+          "#4e5565",
+          "#646d82",
+          "#868fa2",
+          "#aeb4c1",
+          "#d4d7dd",
+          "#f1f2f3"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#5b606b",
+        "tonalRamp": [
+          "#242628",
+          "#3b3e44",
+          "#525760",
+          "#696f7c",
+          "#8b919d",
+          "#b2b5bd",
+          "#d6d8db",
+          "#f2f2f3"
+        ]
+      },
+      "line-equity": {
+        "role": "line",
+        "displayName": "Equity Red",
+        "canonical": "#c91f28",
+        "tonalRamp": [
+          "#371517",
+          "#67181c",
+          "#9b181f",
+          "#c71f28",
+          "#e2454e",
+          "#ec8389",
+          "#f1c1c3",
+          "#f8eded"
+        ]
+      },
+      "line-equity-2": {
+        "role": "line",
+        "displayName": "Equity Orange",
+        "canonical": "#e8730f",
+        "tonalRamp": [
+          "#3a2512",
+          "#6f3c10",
+          "#a8530b",
+          "#d86b0e",
+          "#f28d36",
+          "#f6b379",
+          "#f5d7bc",
+          "#f9f2ec"
+        ]
+      },
+      "line-equity-3": {
+        "role": "line",
+        "displayName": "Equity Magenta",
+        "canonical": "#b5177d",
+        "tonalRamp": [
+          "#38142b",
+          "#6a164c",
+          "#9e146d",
+          "#cc1a8d",
+          "#e741ac",
+          "#ef80c8",
+          "#f2c0e0",
+          "#f8ecf4"
+        ]
+      },
+      "line-equity-4": {
+        "role": "line",
+        "displayName": "Equity Brown",
+        "canonical": "#7b3b1e",
+        "tonalRamp": [
+          "#342118",
+          "#61331f",
+          "#904523",
+          "#b9582d",
+          "#d57b53",
+          "#e3a78c",
+          "#edd1c5",
+          "#f7f0ee"
+        ]
+      },
+      "line-rates": {
+        "role": "line",
+        "displayName": "Rates Blue",
+        "canonical": "#1c5fae",
+        "tonalRamp": [
+          "#162537",
+          "#193d67",
+          "#19549a",
+          "#206cc6",
+          "#468ee1",
+          "#84b3eb",
+          "#c1d7f0",
+          "#edf2f8"
+        ]
+      },
+      "line-rates-2": {
+        "role": "line",
+        "displayName": "Rates Sky",
+        "canonical": "#4a9ad8",
+        "tonalRamp": [
+          "#172835",
+          "#1d4463",
+          "#206193",
+          "#297cbd",
+          "#4f9dd9",
+          "#8abde6",
+          "#c4dbee",
+          "#edf3f7"
+        ]
+      },
+      "line-credit": {
+        "role": "line",
+        "displayName": "Credit Green",
+        "canonical": "#00784a",
+        "tonalRamp": [
+          "#0f3d2c",
+          "#0a764c",
+          "#00b26e",
+          "#00e68e",
+          "#29ffad",
+          "#70ffc8",
+          "#b8f9e0",
+          "#ebfaf4"
+        ]
+      },
+      "line-options": {
+        "role": "line",
+        "displayName": "Options Violet",
+        "canonical": "#7a3ea0",
+        "tonalRamp": [
+          "#291c30",
+          "#452858",
+          "#623281",
+          "#7e40a5",
+          "#9f65c3",
+          "#bf98d7",
+          "#dccae7",
+          "#f3eff6"
+        ]
+      },
+      "line-bonds": {
+        "role": "line",
+        "displayName": "Bonds Ochre",
+        "canonical": "#c98a00",
+        "tonalRamp": [
+          "#3d2f0f",
+          "#76540a",
+          "#b27b00",
+          "#e69e00",
+          "#ffbc29",
+          "#ffd270",
+          "#f9e5b8",
+          "#faf5eb"
+        ]
+      },
+      "rates-deep": {
+        "role": "accent",
+        "displayName": "Rates Deep",
+        "canonical": "#123d70",
+        "tonalRamp": [
+          "#162537",
+          "#193c67",
+          "#19549a",
+          "#206cc6",
+          "#468de1",
+          "#84b3eb",
+          "#c1d7f0",
+          "#edf2f8"
+        ]
+      },
+      "flag-yellow": {
+        "role": "signal",
+        "displayName": "Flag Yellow",
+        "canonical": "#f6c22e",
+        "tonalRamp": [
+          "#3b3011",
+          "#71580e",
+          "#ab8107",
+          "#dca509",
+          "#f6c332",
+          "#f9d776",
+          "#f7e7bb",
+          "#f9f6eb"
+        ]
+      },
+      "selection-yellow": {
+        "role": "signal",
+        "displayName": "Selection Yellow",
+        "canonical": "#f6d34a",
+        "tonalRamp": [
+          "#3b3311",
+          "#715d0f",
+          "#aa8908",
+          "#dbb00b",
+          "#f5cd33",
+          "#f8de77",
+          "#f6eabb",
+          "#f9f6eb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home title only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page header and line header h1."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Home section openers under a station sign."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and panel titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "The serif reading column at 68ch."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Buttons, legend lines, station names."
+      },
+      "sign": {
+        "displayName": "Sign",
+        "purpose": "Uppercase data labels and line pills."
+      }
+    },
+    "lines": [
+      {
+        "family": "autocall",
+        "name": "Autocall",
+        "asset": "Equity",
+        "color": "line-equity",
+        "pattern": "solid"
+      },
+      {
+        "family": "reverse-convertible",
+        "name": "Reverse Convertible",
+        "asset": "Equity",
+        "color": "line-equity-2",
+        "pattern": "cased"
+      },
+      {
+        "family": "participation",
+        "name": "Capital Protected",
+        "asset": "Equity",
+        "color": "line-equity-3",
+        "pattern": "solid"
+      },
+      {
+        "family": "bonus",
+        "name": "Bonus",
+        "asset": "Equity",
+        "color": "line-equity-4",
+        "pattern": "dashed"
+      },
+      {
+        "family": "callable",
+        "name": "ZC Digit Callable",
+        "asset": "Rates",
+        "color": "line-rates-2",
+        "pattern": "cased"
+      },
+      {
+        "family": "tarn",
+        "name": "TARN",
+        "asset": "Rates",
+        "color": "line-rates",
+        "pattern": "solid"
+      },
+      {
+        "family": "credit-linked",
+        "name": "Credit-Linked Note",
+        "asset": "Credit",
+        "color": "line-credit",
+        "pattern": "solid"
+      }
+    ],
+    "stationMarks": {
+      "opened": "ink centre dot in a white ink-ringed station",
+      "notYet": "empty white station with ink ring",
+      "lastStop": "flag-yellow flag on the map; 4px flag-yellow ring on strip stations",
+      "interchange": "heavier ink ring and larger radius"
+    },
+    "shadows": [
+      {
+        "name": "shadow-sm",
+        "value": "0 1px 2px rgba(21, 24, 31, 0.06)",
+        "purpose": "Small lifts on legacy components."
+      },
+      {
+        "name": "shadow-md",
+        "value": "0 3px 8px rgba(21, 24, 31, 0.07)",
+        "purpose": "Card hover, avatars."
+      },
+      {
+        "name": "shadow-lg",
+        "value": "0 10px 24px rgba(21, 24, 31, 0.10)",
+        "purpose": "Open sidebar and toasts."
+      }
+    ],
+    "focus": {
+      "value": "3px solid #1c5fae, offset 2px",
+      "purpose": "Global :focus-visible ring."
+    },
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All transitions."
+      },
+      {
+        "name": "transition-fast",
+        "value": "140ms",
+        "purpose": "Buttons, links."
+      },
+      {
+        "name": "transition-base",
+        "value": "240ms",
+        "purpose": "Larger state changes."
+      },
+      {
+        "name": "station-scale",
+        "value": "200ms, scale 1.12 to 1.3",
+        "purpose": "Station hover and focus."
+      },
+      {
+        "name": "line-focus",
+        "value": "opacity 260ms, others dim to 0.16",
+        "purpose": "Map line focus."
+      },
+      {
+        "name": "line-draw",
+        "value": "1.4s stroke-dashoffset, 80ms stagger; stations and badges fade 500ms after 700ms",
+        "purpose": "Map entrance, reduced-motion gated."
+      },
+      {
+        "name": "press",
+        "value": "scale 0.97",
+        "purpose": "Button active."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "900px"
+      },
+      {
+        "name": "vertical-lines",
+        "value": "700px"
+      },
+      {
+        "name": "narrow",
+        "value": "420px"
+      }
+    ],
+    "layout": {
+      "maxWidth": "1240px",
+      "heroMaxWidth": "1360px",
+      "measure": "68ch",
+      "navHeight": "64px"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink pill for the main action; hover turns Rates Blue.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Ride the first line <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ":host{--ink:#15181f;--bg:#fbfbf8;--surface:#fff;--surface-2:#f1f1eb;--border:#dcdcd4;--muted:#5b606b;--text-2:#353a45;--primary:#1c5fae;--line-equity:#c91f28;--line-credit:#00784a;--line-bonds:#c98a00;--font-sans:'Overpass',-apple-system,sans-serif;--font-read:'Source Serif 4',Georgia,serif;--ease:cubic-bezier(0.16,1,0.3,1);font-family:var(--font-sans);color:var(--ink);} .ds-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:9999px;font:800 0.95rem/1 var(--font-sans);border:2px solid var(--ink);cursor:pointer;transition:background 140ms var(--ease),color 140ms var(--ease),border-color 140ms var(--ease),transform 140ms var(--ease);} .ds-btn:active{transform:scale(0.97);} .ds-btn:focus-visible{outline:3px solid var(--primary);outline-offset:2px;} .ds-btn-primary{background:var(--ink);color:#fff;} .ds-btn-primary:hover{background:var(--primary);border-color:var(--primary);}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "White pill with ink border; hover inverts to ink.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\">See all products</button>",
+      "css": ":host{--ink:#15181f;--bg:#fbfbf8;--surface:#fff;--surface-2:#f1f1eb;--border:#dcdcd4;--muted:#5b606b;--text-2:#353a45;--primary:#1c5fae;--line-equity:#c91f28;--line-credit:#00784a;--line-bonds:#c98a00;--font-sans:'Overpass',-apple-system,sans-serif;--font-read:'Source Serif 4',Georgia,serif;--ease:cubic-bezier(0.16,1,0.3,1);font-family:var(--font-sans);color:var(--ink);} .ds-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:9999px;font:800 0.95rem/1 var(--font-sans);border:2px solid var(--ink);cursor:pointer;transition:background 140ms var(--ease),color 140ms var(--ease),border-color 140ms var(--ease),transform 140ms var(--ease);} .ds-btn:active{transform:scale(0.97);} .ds-btn:focus-visible{outline:3px solid var(--primary);outline-offset:2px;} .ds-btn-secondary{background:#fff;color:var(--ink);} .ds-btn-secondary:hover{background:var(--ink);color:#fff;}"
+    },
+    {
+      "name": "Line Pill",
+      "kind": "chip",
+      "refersTo": "line-pill",
+      "description": "Uppercase sign in the line colour, optionally with its asset class.",
+      "html": "<span class=\"ds-pill\" style=\"--c:#c91f28\">Autocall<span class=\"ds-pill-asset\">Equity</span></span> <span class=\"ds-pill ds-pill-bond\">Bonds</span>",
+      "css": ":host{--ink:#15181f;--bg:#fbfbf8;--surface:#fff;--surface-2:#f1f1eb;--border:#dcdcd4;--muted:#5b606b;--text-2:#353a45;--primary:#1c5fae;--line-equity:#c91f28;--line-credit:#00784a;--line-bonds:#c98a00;--font-sans:'Overpass',-apple-system,sans-serif;--font-read:'Source Serif 4',Georgia,serif;--ease:cubic-bezier(0.16,1,0.3,1);font-family:var(--font-sans);color:var(--ink);} .ds-pill{display:inline-block;background:var(--c,var(--ink));color:#fff;border-radius:3px;font:800 0.72rem/1.2 var(--font-sans);letter-spacing:0.06em;text-transform:uppercase;padding:4px 8px;} .ds-pill-asset{margin-left:7px;padding-left:7px;border-left:1px solid currentColor;opacity:0.9;} .ds-pill-bond{background:var(--line-bonds);color:var(--ink);}"
+    },
+    {
+      "name": "Product Card",
+      "kind": "card",
+      "refersTo": "product-card",
+      "description": "A station on its line: colour rail, ringed station, pill, title, serif pitch, ink-ruled footer.",
+      "html": "<a class=\"ds-pcard\" href=\"#\" style=\"--c:#c91f28\"><div class=\"ds-pcard-line\"><span class=\"ds-pcard-rail\"></span><span class=\"ds-pcard-st\"></span></div><div class=\"ds-pcard-b\"><span class=\"ds-pill\">Autocall</span><h3>Phoenix Memory</h3><p>Regular income with early redemption.</p></div><div class=\"ds-pcard-f\"><span>Complexity</span><span>3 / 5</span></div></a>",
+      "css": ":host{--ink:#15181f;--bg:#fbfbf8;--surface:#fff;--surface-2:#f1f1eb;--border:#dcdcd4;--muted:#5b606b;--text-2:#353a45;--primary:#1c5fae;--line-equity:#c91f28;--line-credit:#00784a;--line-bonds:#c98a00;--font-sans:'Overpass',-apple-system,sans-serif;--font-read:'Source Serif 4',Georgia,serif;--ease:cubic-bezier(0.16,1,0.3,1);font-family:var(--font-sans);color:var(--ink);} .ds-pcard{display:flex;flex-direction:column;width:300px;background:#fff;border:1px solid var(--border);border-top:0;border-radius:3px;color:var(--ink);text-decoration:none;transition:border-color 200ms var(--ease),box-shadow 200ms var(--ease);} .ds-pcard:hover{border-color:var(--ink);box-shadow:0 3px 8px rgba(21,24,31,0.07);} .ds-pcard:focus-visible{outline:3px solid var(--primary);outline-offset:3px;} .ds-pcard-line{position:relative;height:26px;} .ds-pcard-rail{position:absolute;left:-1px;right:-1px;top:0;height:10px;background:var(--c);} .ds-pcard-st{position:absolute;left:22px;top:-6px;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--ink);box-sizing:border-box;transition:transform 200ms var(--ease);} .ds-pcard:hover .ds-pcard-st{transform:scale(1.18);} .ds-pcard-b{padding:4px 24px 0;} .ds-pill{display:inline-block;background:var(--c);color:#fff;border-radius:3px;font:800 0.72rem/1.2 var(--font-sans);letter-spacing:0.06em;text-transform:uppercase;padding:4px 8px;margin-bottom:10px;} .ds-pcard h3{font:800 1.22rem/1.2 var(--font-sans);letter-spacing:-0.02em;margin:0 0 6px;} .ds-pcard p{font:400 0.96rem/1.5 var(--font-read);color:var(--text-2);margin:0;} .ds-pcard-f{display:flex;justify-content:space-between;margin:16px 24px 0;padding:12px 0 16px;border-top:2px solid var(--ink);font:800 0.75rem/1 var(--font-sans);letter-spacing:0.08em;text-transform:uppercase;}"
+    },
+    {
+      "name": "Line Strip",
+      "kind": "custom",
+      "refersTo": "station",
+      "description": "A product's own line, station by station, with opened, not-yet and last-stop marks.",
+      "html": "<ol class=\"ds-strip\" style=\"--c:#e8730f\"><li class=\"seen\"><span class=\"d\"></span><b>Zero-Coupon Bond</b></li><li class=\"last\"><span class=\"d\"></span><b>Short Put</b></li><li><span class=\"d\"></span><b>Coupon</b></li></ol>",
+      "css": ":host{--ink:#15181f;--bg:#fbfbf8;--surface:#fff;--surface-2:#f1f1eb;--border:#dcdcd4;--muted:#5b606b;--text-2:#353a45;--primary:#1c5fae;--line-equity:#c91f28;--line-credit:#00784a;--line-bonds:#c98a00;--font-sans:'Overpass',-apple-system,sans-serif;--font-read:'Source Serif 4',Georgia,serif;--ease:cubic-bezier(0.16,1,0.3,1);font-family:var(--font-sans);color:var(--ink);} .ds-strip{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:150px;position:relative;font-family:var(--font-sans);} .ds-strip::before{content:'';position:absolute;left:13px;right:13px;top:11px;height:12px;border-radius:6px;background:var(--c);} .ds-strip::after{content:'';position:absolute;left:13px;right:13px;top:15px;height:4px;border-radius:2px;background:var(--bg);} .ds-strip li{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;} .ds-strip .d{width:34px;height:34px;border-radius:50%;background:#fff;border:5px solid var(--ink);box-sizing:border-box;transition:transform 200ms var(--ease);} .ds-strip li:hover .d{transform:scale(1.12);} .ds-strip .seen .d{background:radial-gradient(circle,var(--ink) 0 6px,#fff 6.5px);} .ds-strip .last .d{box-shadow:0 0 0 4px #f6c22e;} .ds-strip b{font-weight:800;font-size:1.02rem;}"
+    },
+    {
+      "name": "Sign Table",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Key terms as an ink-ruled sign row: uppercase labels over bold values.",
+      "html": "<dl class=\"ds-sign\"><div><dt>Maturity</dt><dd>5 years</dd></div><div><dt>Barrier</dt><dd>60%</dd></div><div><dt>Coupon</dt><dd>8% p.a.</dd></div></dl>",
+      "css": ":host{--ink:#15181f;--bg:#fbfbf8;--surface:#fff;--surface-2:#f1f1eb;--border:#dcdcd4;--muted:#5b606b;--text-2:#353a45;--primary:#1c5fae;--line-equity:#c91f28;--line-credit:#00784a;--line-bonds:#c98a00;--font-sans:'Overpass',-apple-system,sans-serif;--font-read:'Source Serif 4',Georgia,serif;--ease:cubic-bezier(0.16,1,0.3,1);font-family:var(--font-sans);color:var(--ink);} .ds-sign{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border-top:2px solid var(--ink);} .ds-sign div{padding:12px 16px 12px 0;border-bottom:1px solid var(--border);} .ds-sign dt{font:800 0.72rem/1 var(--font-sans);letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;} .ds-sign dd{margin:0;font:700 0.98rem/1.3 var(--font-sans);color:var(--ink);font-variant-numeric:tabular-nums;}"
+    },
+    {
+      "name": "Masthead",
+      "kind": "nav",
+      "refersTo": "nav-current",
+      "description": "White bar on a 2px ink rule with the current-page sign and XP pill.",
+      "html": "<nav class=\"ds-mast\"><b>Structured<span>Pro</span></b><span class=\"ds-cur\">Home</span><span class=\"ds-xp\">5 XP</span></nav>",
+      "css": ":host{--ink:#15181f;--bg:#fbfbf8;--surface:#fff;--surface-2:#f1f1eb;--border:#dcdcd4;--muted:#5b606b;--text-2:#353a45;--primary:#1c5fae;--line-equity:#c91f28;--line-credit:#00784a;--line-bonds:#c98a00;--font-sans:'Overpass',-apple-system,sans-serif;--font-read:'Source Serif 4',Georgia,serif;--ease:cubic-bezier(0.16,1,0.3,1);font-family:var(--font-sans);color:var(--ink);} .ds-mast{display:flex;align-items:center;gap:12px;height:64px;padding:0 24px;background:#fff;border-bottom:2px solid var(--ink);} .ds-mast b{font:900 1.1rem/1 var(--font-sans);letter-spacing:-0.02em;} .ds-mast b span{color:var(--line-equity);} .ds-cur{background:var(--ink);color:#fff;border-radius:3px;font:800 0.78rem/1 var(--font-sans);letter-spacing:0.06em;text-transform:uppercase;padding:5px 10px;} .ds-xp{margin-left:auto;border:2px solid var(--ink);border-radius:9999px;padding:4px 12px;font:800 0.85rem/1 var(--font-sans);font-variant-numeric:tabular-nums;}"
+    },
+    {
+      "name": "Formula Card",
+      "kind": "card",
+      "refersTo": "formula-card",
+      "description": "Ink-bordered panel holding a KaTeX formula.",
+      "html": "<div class=\"ds-formula\"><div class=\"l\">The line as a formula</div><div class=\"f\">Payoff = ZC + Coupon &minus; Put(K)</div></div>",
+      "css": ":host{--ink:#15181f;--bg:#fbfbf8;--surface:#fff;--surface-2:#f1f1eb;--border:#dcdcd4;--muted:#5b606b;--text-2:#353a45;--primary:#1c5fae;--line-equity:#c91f28;--line-credit:#00784a;--line-bonds:#c98a00;--font-sans:'Overpass',-apple-system,sans-serif;--font-read:'Source Serif 4',Georgia,serif;--ease:cubic-bezier(0.16,1,0.3,1);font-family:var(--font-sans);color:var(--ink);} .ds-formula{background:#fff;border:2px solid var(--ink);border-radius:4px;padding:16px 20px;max-width:420px;} .ds-formula .l{font:800 0.75rem/1 var(--font-sans);letter-spacing:0.08em;text-transform:uppercase;color:var(--ink);margin-bottom:10px;} .ds-formula .f{font:400 1.1rem/1.4 var(--font-read);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Network Map",
+    "overview": "StructuredPro is drawn as a transit diagram. Every structured product is a line, every bond and option it is built from is a station on that line, and where two products share a component the lines cross at an interchange. The home page draws the network live in SVG from the product data; product pages ride a single line station by station; the sidebar, the history timeline, the intro cards and the progress bars all reuse the same vocabulary of thick coloured strokes and white-ringed stops.\n\nThe ground is signage white with ink rules, the way a station wall carries its map. Overpass is the signage voice for every label, heading and line name; Source Serif 4 carries the reading column so explanations read like a printed guide, not an interface. Colour is not decoration: a line's colour names its asset class, and its pattern (solid, cased, dashed) tells lines of the same class apart. Progress is shown as marks on stations (filled, ring, flag), never as colour alone.\n\nThe world rejects the online-course default: no gradient hero, no blue-button course cards, no glass, no glow, no tinted blobs, no dark theme.",
+    "keyCharacteristics": [
+      "Thick round-capped line strokes (12px on the map, 10 to 14px rails on panels) in asset-class colours.",
+      "White stations with ink rings; interchanges get a heavier ring.",
+      "2px ink rules as the primary structural device; 1px hairlines inside.",
+      "Nearly square panels (3px) and full pills for actions.",
+      "Overpass for signs, Source Serif 4 for reading at a 68ch measure.",
+      "Light theme only; Lucide icons, no emoji."
+    ],
+    "rules": [
+      {
+        "name": "The Named Line Rule",
+        "body": "A line colour never travels alone: every coloured stroke, badge or swatch appears with the line or asset-class name beside it, and lines in the same class differ by pattern (solid, cased, dashed), not hue alone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Before Colour Rule",
+        "body": "Structure is drawn in ink; colour is reserved for lines and asset classes. A coloured border on a generic panel is only allowed when it encodes a scenario or status (bull green, base ochre, bear red).",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Overpass signs, Source Serif reads. Anything a student reads as a sentence is serif; anything they scan, click or count is Overpass.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Count Rule",
+        "body": "Every number that is counted or compared (XP, stats, legend counts, HUD figures) uses `font-variant-numeric: tabular-nums`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rule Not Shadow Rule",
+        "body": "Separation is a 2px ink rule or a coloured rail. Shadows are ink-tinted, soft, and never coloured halos or glows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** draw every new grouping as a line: a coloured rail (6 to 14px) with white, ink-ringed stations.",
+      "**Do** pair each line colour with its name and, within an asset class, a distinct pattern (solid, cased, dashed).",
+      "**Do** mark progress on stations: ink centre for opened, empty ring for not yet, flag yellow (#f6c22e) for the last stop.",
+      "**Do** set reading copy in Source Serif 4 at a 68ch measure and everything scanned or clicked in Overpass.",
+      "**Do** separate figures with 2px ink rules and 1px hairlines (#dcdcd4) in sign rows.",
+      "**Do** put ink text on Bonds Ochre (#c98a00).",
+      "**Do** gate line-drawing and fade animations behind `prefers-reduced-motion: no-preference`."
+    ],
+    "donts": [
+      "**Don't** use gradients, glass, backdrop blur, glows or tinted blobs on any surface.",
+      "**Don't** introduce a dark theme or emoji; icons come from Lucide.",
+      "**Don't** use a line colour outside lines, asset-class signs and wayfinding groups (sidebar groups, quiz modes, journey bars), and never as the only signal of state.",
+      "**Don't** round panels beyond 6px or make stations anything but circles.",
+      "**Don't** add coloured or hard-offset shadows; the only shadows are the three soft ink-tinted steps."
+    ]
+  }
+}

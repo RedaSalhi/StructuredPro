@@ -7,8 +7,8 @@
 
 (function () {
   const COLORS = {
-    indigo: '#4f46e5', violet: '#7c3aed', pink: '#ec4899',
-    teal: '#0d9488', amber: '#f59e0b', rose: '#e11d48', slate: '#94a3b8'
+    indigo: '#1c5fae', violet: '#7a3ea0', pink: '#c91f28',
+    teal: '#00784a', amber: '#c98a00', rose: '#c91f28', slate: '#94a3b8'
   };
   const STORE_KEY = 'sp-progress-v1';
   const LESSONS = ['basics', 'building-blocks', 'decomposition', 'key-terms', 'path-dependency', 'misconceptions'];
@@ -446,7 +446,7 @@
       type: 'line',
       data: {
         datasets: [
-          { label: 'Protected note', data: note, borderColor: COLORS.indigo, backgroundColor: 'rgba(79,70,229,0.08)', fill: 'origin', borderWidth: 3, pointRadius: 0 },
+          { label: 'Protected note', data: note, borderColor: COLORS.indigo, backgroundColor: 'rgba(28,95,174,0.08)', fill: 'origin', borderWidth: 3, pointRadius: 0 },
           { label: 'Holding the stock', data: stock, borderColor: COLORS.slate, borderDash: [6, 5], borderWidth: 2, pointRadius: 0 }
         ]
       },
@@ -525,7 +525,7 @@
       type: 'line',
       data: {
         datasets: [
-          { label: 'Market implied volatility (skew)', data: pts, borderColor: COLORS.pink, backgroundColor: 'rgba(236,72,153,0.08)', fill: 'origin', borderWidth: 3, pointRadius: 3, tension: 0.35 },
+          { label: 'Market implied volatility (skew)', data: pts, borderColor: COLORS.pink, backgroundColor: 'rgba(214,38,46,0.08)', fill: 'origin', borderWidth: 3, pointRadius: 3, tension: 0.35 },
           { label: 'Black-Scholes (one volatility)', data: flat, borderColor: COLORS.slate, borderDash: [6, 5], borderWidth: 2, pointRadius: 0 }
         ]
       },
@@ -558,6 +558,7 @@
   }
 
   window.SP = {
+    progress() { return { instruments: P.instruments.slice(), products: P.products.slice(), last: P.lastStation || null }; },
     onQuizStart() { streak = 0; setStreakUi(); },
     onQuizAnswer(correct) {
       if (!correct) { streak = 0; setStreakUi(); return 0; }
@@ -645,7 +646,7 @@
       type: 'line',
       data: {
         datasets: [
-          { data: pts, borderColor: COLORS.violet, backgroundColor: 'rgba(124,58,237,0.1)', fill: 'origin', borderWidth: 3.5, pointRadius: 0, tension: 0 },
+          { data: pts, borderColor: COLORS.violet, backgroundColor: 'rgba(122,62,160,0.1)', fill: 'origin', borderWidth: 3.5, pointRadius: 0, tension: 0 },
           { data: [{ x: 60, y: 0 }, { x: 140, y: 0 }], borderColor: COLORS.slate, borderWidth: 1, pointRadius: 0, borderDash: [4, 4] }
         ]
       },
@@ -686,7 +687,7 @@
     document.getElementById('gameScore').textContent = game.score;
     document.getElementById('gameFeedback').innerHTML = `
       <div class="quiz-explanation">
-        <h4>${ok ? `Correct! <span class="xp-gain">+${pts} pts</span>` : `It was a ${shape.name}`}</h4>
+        <h3>${ok ? `Correct! <span class="xp-gain">+${pts} pts</span>` : `It was a ${shape.name}`}</h3>
         <a class="quiz-learn-more" href="#instrument-${shape.id}">Open the ${shape.name} fiche <i data-lucide="arrow-right"></i></a>
       </div>`;
     refreshIcons();
@@ -772,7 +773,7 @@
   // ------------------------------------------
   function onPageChange(detail) {
     const page = detail.page || '';
-    if (detail.instrument && addUnique('instruments', detail.instrument)) addXp(5, true);
+    if (detail.instrument) { P.lastStation = detail.instrument; if (addUnique('instruments', detail.instrument)) addXp(5, true); }
     if (detail.product && addUnique('products', detail.product)) addXp(5, true);
     if (page === 'learn') {
       const active = document.querySelector('#page-learn .learn-nav-btn.active');

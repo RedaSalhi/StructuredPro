@@ -385,6 +385,7 @@ function renderProductsGrid(filters = {}) {
 
   // Add click handlers
   grid.querySelectorAll('.product-card').forEach(card => {
+    card.addEventListener('keydown', e => { if (e.key === 'Enter') card.click(); });
     card.addEventListener('click', () => {
       const productId = card.dataset.productId;
       navigateTo(`product-${productId}`);
@@ -397,27 +398,26 @@ function createProductCard(product) {
     `<span class="complexity-dot ${i < product.complexity ? 'active' : ''}"></span>`
   ).join('');
 
+  const line = window.Metro ? Metro.lineMeta(product.payoff_family) : { name: product.payoff_family, asset: product.asset_class, color: '#15181f' };
   return `
-    <div class="product-card" data-product-id="${product.id}">
+    <div class="product-card" data-product-id="${product.id}" style="--c:${line.color}" role="link" tabindex="0" aria-label="${product.name}, ${line.name} line">
+      <div class="card-line" aria-hidden="true"><span class="card-line-stub"></span><span class="card-station"></span></div>
       <div class="product-card-header">
-        <h3>
-          ${product.name}
-          <span class="asset-badge ${product.asset_class.toLowerCase()}">${product.asset_class}</span>
-        </h3>
+        <span class="line-pill" style="--c:${line.color}">${line.name}<span class="pill-asset">${line.asset}</span></span>
+        <h3>${product.name}</h3>
         <p class="product-pitch">${product.short_pitch}</p>
       </div>
       <div class="product-card-body">
         <div class="product-meta">
-          <span class="meta-chip">${product.payoff_family}</span>
           <span class="meta-chip">${product.coupon_type} coupon</span>
           ${product.capital_protected ? '<span class="meta-chip">Protected</span>' : ''}
         </div>
       </div>
       <div class="product-card-footer">
-        <div class="complexity-meter" title="Complexity: ${product.complexity}/5">
+        <span class="complexity-label">Complexity</span>
+        <div class="complexity-meter" title="Complexity: ${product.complexity}/5" aria-label="Complexity ${product.complexity} of 5">
           ${complexityDots}
         </div>
-        <span class="btn btn-sm btn-secondary">View Details</span>
       </div>
     </div>
   `;
@@ -431,6 +431,7 @@ function renderFeaturedProducts() {
   container.innerHTML = featured.map(product => createProductCard(product)).join('');
 
   container.querySelectorAll('.product-card').forEach(card => {
+    card.addEventListener('keydown', e => { if (e.key === 'Enter') card.click(); });
     card.addEventListener('click', () => {
       const productId = card.dataset.productId;
       navigateTo(`product-${productId}`);
@@ -502,6 +503,7 @@ function showProductDetail(productId) {
 
   // Initialize FAQ accordions
   initFAQAccordions();
+  if (window.Metro) Metro.wireStrip(container);
 
   window.scrollTo(0, 0);
   document.dispatchEvent(new CustomEvent('pagechange', { detail: { page: `product-${productId}`, product: productId } }));
@@ -509,8 +511,9 @@ function showProductDetail(productId) {
 
 function renderProductDetail(product) {
   const keyTermsHtml = Object.entries(product.key_terms).map(([key, value]) =>
-    `<span class="term-chip"><strong>${formatLabel(key)}:</strong> ${value}</span>`
+    `<div class="sign-row"><dt>${formatLabel(key)}</dt><dd>${value}</dd></div>`
   ).join('');
+  const heroLine = window.Metro ? Metro.lineMeta(product.payoff_family) : { name: product.payoff_family, asset: product.asset_class, color: '#15181f' };
 
   const mechanicsHtml = product.payoff_mechanics.map((step, i) =>
     `<div class="mechanics-step">
@@ -538,14 +541,13 @@ function renderProductDetail(product) {
   return `
     <div class="product-detail">
       <!-- Hero Section -->
-      <div class="product-hero">
+      <div class="product-hero line-header" style="--c:${heroLine.color}">
+        <div class="line-header-rail" aria-hidden="true"><span></span></div>
         <div class="product-hero-header">
           <div>
-            <h1>
-              ${product.name}
-              <span class="asset-badge ${product.asset_class.toLowerCase()}">${product.asset_class}</span>
-            </h1>
+            <h1>${product.name}</h1>
             <p class="product-pitch">${product.short_pitch}</p>
+            <span class="line-pill hero-pill" style="--c:${heroLine.color}">${heroLine.name} line<span class="pill-asset">${heroLine.asset}</span></span>
           </div>
           <div class="hero-actions-right">
             <button class="btn btn-secondary" onclick="shareProduct('${product.id}')">Share</button>
@@ -553,15 +555,15 @@ function renderProductDetail(product) {
         </div>
 
         <div class="suitable-for">
-          <h4>Best For</h4>
+          <h3>Best For</h3>
           <ul class="suitable-list">
             ${product.suitable_for.map(s => `<li>${s}</li>`).join('')}
           </ul>
         </div>
 
-        <div class="key-terms-chips">
+        <dl class="sign-table">
           ${keyTermsHtml}
-        </div>
+        </dl>
       </div>
 
       <!-- How It Works -->
@@ -578,7 +580,7 @@ function renderProductDetail(product) {
             <div class="scenario-card bull">
               <div class="scenario-header">
                 <span class="scenario-icon"> </span>
-                <h4>Bull Case</h4>
+                <h3>Bull Case</h3>
               </div>
               <div class="scenario-body">
                 <div class="scenario-metric"><strong>Underlying:</strong> ${product.scenarios.bull.underlying}</div>
@@ -589,7 +591,7 @@ function renderProductDetail(product) {
             <div class="scenario-card base">
               <div class="scenario-header">
                 <span class="scenario-icon"> </span>
-                <h4>Base Case</h4>
+                <h3>Base Case</h3>
               </div>
               <div class="scenario-body">
                 <div class="scenario-metric"><strong>Underlying:</strong> ${product.scenarios.base.underlying}</div>
@@ -600,7 +602,7 @@ function renderProductDetail(product) {
             <div class="scenario-card bear">
               <div class="scenario-header">
                 <span class="scenario-icon"> </span>
-                <h4>Bear Case</h4>
+                <h3>Bear Case</h3>
               </div>
               <div class="scenario-body">
                 <div class="scenario-metric"><strong>Underlying:</strong> ${product.scenarios.bear.underlying}</div>
@@ -613,15 +615,15 @@ function renderProductDetail(product) {
 
         <!-- Client/Sales Explanations -->
         <div class="content-block mt-4">
-          <h4>Client Explanation</h4>
+          <h3>Client Explanation</h3>
           <p>${product.client_explanation}</p>
         </div>
 
         ${product.sales_explanation || product.sales_talking_points ? `
         <div class="sales-only">
-          ${product.sales_explanation ? `<h4>Sales Explanation</h4>
+          ${product.sales_explanation ? `<h3>Sales Explanation</h3>
           <p>${product.sales_explanation}</p>` : ''}
-          ${product.sales_talking_points ? `<h4 class="mt-3">Talking Points</h4>
+          ${product.sales_talking_points ? `<h3 class="mt-3">Talking Points</h3>
           <ul>
             ${product.sales_talking_points.map(t => `<li>${t}</li>`).join('')}
           </ul>` : ''}
@@ -639,26 +641,26 @@ function renderProductDetail(product) {
         </p>
       </div>
 
-      ${renderBuildingBlocks(product)}
+      ${window.Metro ? Metro.lineStrip(product) : renderBuildingBlocks(product)}
 
       <!-- Risks -->
       <div class="product-section">
         <h2>Key Risks & Considerations</h2>
         <div class="risk-meter">
           <div class="risk-category">
-            <h4>Complexity</h4>
+            <h3>Complexity</h3>
             <div class="risk-bar">
               <div class="risk-bar-fill ${product.complexity <= 2 ? 'low' : product.complexity <= 3 ? 'medium' : 'high'}" style="width: ${product.complexity * 20}%"></div>
             </div>
           </div>
           <div class="risk-category">
-            <h4>Capital Risk</h4>
+            <h3>Capital Risk</h3>
             <div class="risk-bar">
               <div class="risk-bar-fill ${product.capital_protected ? 'low' : 'high'}" style="width: ${product.capital_protected ? '20%' : '80%'}"></div>
             </div>
           </div>
           <div class="risk-category">
-            <h4>Issuer Risk</h4>
+            <h3>Issuer Risk</h3>
             <div class="risk-bar">
               <div class="risk-bar-fill medium" style="width: 60%"></div>
             </div>
@@ -870,7 +872,7 @@ function renderQuizQuestion() {
   }
   const explanationHtml = isAnswered ? `
     <div class="quiz-explanation">
-      <h4>${selectedAnswer === question.correct ? '<i data-lucide="circle-check"></i> Correct!' : '<i data-lucide="circle-x"></i> Not quite'}${state.quiz.xp && state.quiz.xp[currentIndex] ? `<span class="xp-gain">+${state.quiz.xp[currentIndex]} XP</span>` : ''}</h4>
+      <h3>${selectedAnswer === question.correct ? '<i data-lucide="circle-check"></i> Correct!' : '<i data-lucide="circle-x"></i> Not quite'}${state.quiz.xp && state.quiz.xp[currentIndex] ? `<span class="xp-gain">+${state.quiz.xp[currentIndex]} XP</span>` : ''}</h3>
       <p>${question.explanation}</p>
       ${related ? `<a class="quiz-learn-more" href="${related.href}">Learn more: ${related.name} →</a>` : ''}
     </div>

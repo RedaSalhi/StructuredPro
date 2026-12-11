@@ -25,6 +25,7 @@ A premium, client-ready onboarding and marketing website for Structured Products
 - **Client/Sales Mode**: Toggle to show/hide technical details for different audiences
 - **Interactive Charts**: Chart.js-powered payoff profile visualizations
 - **PDF Generation**: Download product one-pagers, sales sheets, and quiz results
+- **Network map design**: every product is a metro line and its bond and options are the stations; lines that share a component meet at an interchange, and stations are marked once opened
 - **Responsive Design**: Desktop-first but fully mobile compatible
 - **Accessibility**: Proper contrast, keyboard navigation support
 
@@ -49,6 +50,7 @@ python -m http.server 8000
 ├── fundamentals.js         # Options & Bonds library: pricing, plots, KaTeX
 ├── experience.js           # Icons, animations, XP/badges, quick checks, games, flashcards
 ├── interview.js            # Interview Prep: question browser, tracking, mock interview
+├── metro.js                # Network map: products as metro lines, components as stations
 ├── about.js                # About me page: project charts, filters
 ├── assets/                 # favicon.svg and img/ (Wikimedia Commons images, logos/, interview/, about/)
 ├── data/
@@ -139,7 +141,7 @@ Add questions to `data/quiz.js`:
 - **Chart.js**: Interactive payoff visualizations
 - **KaTeX**: LaTeX formulas
 - **Lucide**: open-source icon set (CDN)
-- **Google Fonts**: Plus Jakarta Sans (headings) and Inter (body)
+- **Google Fonts**: Overpass (signage voice: UI, headings, line labels) and Source Serif 4 (reading column)
 
 ## Design System
 

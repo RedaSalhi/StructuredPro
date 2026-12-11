@@ -8,11 +8,11 @@ const OB = {
   charts: {},
   current: null,
   seed: 7,
-  RED: '#4f46e5',
-  RED_FILL: 'rgba(79, 70, 229, 0.08)',
+  RED: '#1c5fae',
+  RED_FILL: 'rgba(28,95,174, 0.08)',
   GREY: '#94a3b8',
-  DARK: '#ec4899',
-  PATH_COLORS: ['#4f46e5', '#ec4899', '#0d9488', '#f59e0b', '#64748b'],
+  DARK: '#c91f28',
+  PATH_COLORS: ['#1c5fae', '#c91f28', '#00784a', '#c98a00', '#64748b'],
   MKT: { S: 100, r: 0.03, q: 0, vol: 0.2, T: 1 },   // pricing of vanilla legs
   MC: { r: 0.03, vol: 0.25 }                         // Monte Carlo for exotics
 };
@@ -480,7 +480,8 @@ function showInstrumentDetail(id) {
 
 function renderInstrumentDetail(inst) {
   const fam = INSTRUMENT_FAMILIES[inst.family];
-  const terms = Object.entries(inst.key_terms).map(([k, v]) => `<span class="term-chip"><strong>${formatLabel(k)}:</strong> ${v}</span>`).join('');
+  const terms = Object.entries(inst.key_terms).map(([k, v]) => `<div class="sign-row"><dt>${formatLabel(k)}</dt><dd>${v}</dd></div>`).join('');
+  const famColor = inst.family === 'bond' ? '#c98a00' : '#7a3ea0';
   const formulas = inst.formulas.map(f => `
     <div class="formula-card">
       <div class="formula-label">${f.label}</div>
@@ -489,7 +490,7 @@ function renderInstrumentDetail(inst) {
   const steps = inst.mechanics.map((m, i) => `<div class="mechanics-step"><span class="step-number">${i + 1}</span><p>${m}</p></div>`).join('');
   const scen = (key, title) => `
     <div class="scenario-card ${key}">
-      <div class="scenario-header"><h4>${title}</h4></div>
+      <div class="scenario-header"><h3>${title}</h3></div>
       <div class="scenario-body">
         <div class="scenario-metric"><strong>${inst.family === 'bond' ? 'Market' : 'Underlying'}:</strong> ${inst.scenarios[key].underlying}</div>
         <div class="scenario-metric"><strong>Result:</strong> ${inst.scenarios[key].return}</div>
@@ -504,18 +505,20 @@ function renderInstrumentDetail(inst) {
 
   return `
     <div class="product-detail">
-      <div class="product-hero">
+      <div class="product-hero line-header" style="--c:${famColor}">
+        <div class="line-header-rail" aria-hidden="true"><span></span></div>
         <div class="product-hero-header">
           <div>
-            <h1>${inst.name} <span class="asset-badge family-${inst.family}">${fam.label}</span></h1>
+            <h1>${inst.name}</h1>
             <p class="product-pitch">${inst.short_pitch}</p>
+            <span class="asset-badge hero-pill family-${inst.family}">${fam.label}</span>
           </div>
         </div>
         <div class="suitable-for">
-          <h4>Market view</h4>
+          <h3>Market view</h3>
           <ul class="suitable-list"><li>${inst.view}</li><li>${inst.tag}</li></ul>
         </div>
-        <div class="key-terms-chips">${terms}</div>
+        <dl class="sign-table">${terms}</dl>
       </div>
 
       <div class="product-section">
@@ -549,7 +552,7 @@ function renderInstrumentDetail(inst) {
         <h2>Key Risks</h2>
         <div class="risk-meter">
           <div class="risk-category">
-            <h4>Complexity</h4>
+            <h3>Complexity</h3>
             <div class="risk-bar"><div class="risk-bar-fill ${inst.complexity <= 2 ? 'low' : inst.complexity <= 3 ? 'medium' : 'high'}" style="width:${inst.complexity * 20}%"></div></div>
           </div>
         </div>
